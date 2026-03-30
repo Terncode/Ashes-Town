@@ -1,5 +1,5 @@
 import { ActionLimiter, LimiterResult } from './actionLimiter';
-import { HOUR, TRADE_RANGE, MINUTE, TRADE_SLOTS, MAX_MONEY_TRANSFER, INV_DEFAULT_STACK } from '../../common/constants';
+import { HOUR, MINUTE, MAX_MONEY_TRANSFER, INV_DEFAULT_STACK, TRADE_RANGE, TRADE_SLOTS } from '../../common/constants';
 import { IClient, IClientService } from '../serverInterfaces';
 import { saySystem } from '../chat';
 import { isHiddenBy } from '../playerUtils';
@@ -9,7 +9,10 @@ import { isFriend } from './friends';
 import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } from '../localization/langMisc';
 import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,
 	lYouOfferlTradePlayersBalanceTooLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
-	lTradeSuccess, lTradeYouCanceledTrade, lTradeYouDoNotEnoughSpaceInInventory, lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject, emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
+	lTradeSuccess, lTradeYouCanceledTrade,
+	lTradeYouDoNotEnoughSpaceInInventory,
+	lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject,
+	emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
 import { addOneItemToInventory, cloneInventory, getInventoryItemById, stringifyItems } from '../../common/inventory';
 import { attachDebugMethod, hasFlag, isErrorAlike, sample, times, random } from '../../common/utils';
 import { calculateTradesHash } from '../../common/hash';
@@ -85,8 +88,8 @@ export class PlayerTradeService implements IClientService {
 			message: target.localization.get(lTradeNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
-			accept: notificationId => this.acceptInvitation(notificationId, client, target),
-			reject: notificationId => this.rejectInvitation(notificationId, client, target),
+			accept: () => this.acceptInvitation(requestId, client, target),
+			reject: () => this.rejectInvitation(requestId, client, target),
 		});
 
 		this.expirations.set(requestId, setTimeout(() => {
@@ -104,7 +107,7 @@ export class PlayerTradeService implements IClientService {
 
 	private getRefusal(client: IClient, target: IClient): string | undefined {
 		const notAllowed = client.localization.get(lCannotTrade);
-		const acceptsRequests = !target.accountSettings.ignoreItemGifts || isFriend(client, target);
+		const acceptsRequests = !target.accountSettings.ignoreItmGifts || isFriend(client, target);
 
 		if (!acceptsRequests || isHiddenBy(client, target)) {
 			return notAllowed;

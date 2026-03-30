@@ -14,6 +14,7 @@ import { clearOrigins, taskCollectOriginStats } from './api/origins';
 import { InternalGameServerState, InternalLoginServerState } from '../common/interfaces/apisInterfaces';
 import { taskCollectOtherStats } from './api/admin';
 
+
 async function clearOldIgnores() {
 	const start = Date.now();
 	await updateAccounts({

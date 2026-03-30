@@ -177,13 +177,6 @@ export class PaletteSpriteBatch extends BaseSpriteBatch implements IPaletteSprit
 		}
 	}
 	drawSprite(s: Sprite, color: number, palette: Palette | undefined, x: number, y: number) {
-		let dx = Math.abs(bx - ax);
-		let dy = Math.abs(by - ay);
-		let sx = (ax < bx) ? 1 : -1;
-		let sy = (ay < by) ? 1 : -1;
-		let err = dx - dy;
-			let e2 = 2 * err;
-	drawSprite(s: Sprite, color: number, palette: Palette | undefined, x: number, y: number, isFlipped?: boolean, alpha?: number) {
 		if (s.w !== 0 && s.h !== 0) {
 			if (this.spritesCapacity <= this.spritesCount) {
 				this.flush();
@@ -229,7 +222,7 @@ export class PaletteSpriteBatch extends BaseSpriteBatch implements IPaletteSprit
 				if (w > 0 && h > 0) {
 					this.index = pushQuad(
 						this.vertices,
-						this.transform, this.index, s.type, getColorFloat(color, alpha || this.globalAlpha),
+						this.transform, this.index, s.type, getColorFloat(color, this.globalAlpha),
 						palette || this.defaultPalette, sx, sy, w, h, dx, dy, this.depth, w, h,
 					);
 					this.spritesCount++;
@@ -237,7 +230,7 @@ export class PaletteSpriteBatch extends BaseSpriteBatch implements IPaletteSprit
 			} else {
 				this.index = pushQuad(
 					this.vertices,
-					this.transform, this.index, s.type, getColorFloat(color, alpha || this.globalAlpha),
+					this.transform, this.index, s.type, getColorFloat(color, this.globalAlpha),
 					palette || this.defaultPalette, s.x, s.y, s.w, s.h, x + s.ox, y + s.oy, this.depth, s.w, s.h,
 				);
 				this.spritesCount++;

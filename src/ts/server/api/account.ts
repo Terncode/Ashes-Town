@@ -16,7 +16,6 @@ import { includes, clamp, createValidBirthDate, parseISODate, formatISODate, isN
 import { getAccountAlertMessage } from '../accountUtils';
 import { getAge } from '../../common/admin/adminUtils';
 //import { UpdateQuery } from 'mongoose';
-import { getOriginFromHTTP } from '../originUtils';
 import { Request } from 'express';
 import { config } from '../config';
 import { cleanName } from '../../common/stringUtils';
@@ -141,8 +140,8 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 			fixed.hidden = !!settings.hidden;
 		}
 
-		if (settings.expressionLock !== undefined) {
-			fixed.expressionLock = !!settings.expressionLock;
+		if (settings.exprLock !== undefined) {
+			fixed.exprLock = !!settings.exprLock;
 		}
 
 		if (settings.language !== undefined) {
@@ -167,7 +166,7 @@ function fixAccountSettings(settings: AccountSettings | undefined) {
 
 export const createGetAccountData =
 	(findCharacters: FindCharacters, findAuths: FindAuths) =>
-		async (req: Request, account: IAccount): Promise<AccountData> => {
+		async (_req: Request, account: IAccount): Promise<AccountData> => {
 			const [ponies, auths] = await Promise.all([
 				findCharacters(account._id, toPonyObjectFields),
 				findAuths(account._id, toSocialSiteFields),
@@ -177,8 +176,7 @@ export const createGetAccountData =
 			data.ponies = ponies.map(toPonyObject) as any;
 			data.sites = auths.map(toSocialSite);
 			data.alert = getAccountAlertMessage(account);
-			const origin = getOriginFromHTTP(req);
-			const country = origin.country.toUpperCase();
+
 			if (!isNullUndefined(config.supporterAccessOnly)) {
 				data.supporterAccessOnly = config.supporterAccessOnly;
 			}

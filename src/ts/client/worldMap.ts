@@ -38,14 +38,14 @@ import { playEffect } from './handlers';
 import { isFlyingDown, standing, trotting, walking } from '../common/ponyStates';
 import { WeatherHandler } from './weather/weatherHandler';
 import { getWalkableState, hasWalkableFlag } from '../common/walkable';
-import { canPickup } from './clientUtils';
 import { canAddItemToInventory, getInventorySlotsCount } from '../common/inventory';
 import { updateBullets } from './gunsLogic';
 import { pickAny } from '../common/bounds';
 import { MapType, Season } from '../common/interfaces/commonInterfaces';
 import { AnimatorState } from '../common/animator';
 import { setPaletteManager } from '../common/paletteManager';
-import { PONY_HEIGHT } from './ponyUtils';
+import { canPickup } from './clientUtils';
+import { PONY_HEIGHT } from '../common/ponyBounds';
 
 const defaultMapInfo: MapInfo = {
 	type: MapType.None,

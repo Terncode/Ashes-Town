@@ -891,7 +891,6 @@ export interface AccountSettings {
 	ignoreFriendInvites?: boolean;
 	ignorePublicChat?: boolean;
 	ignoreNonFriendWhispers?: boolean;
-	expressionLock?: boolean;
 	chatlogOpacity?: number;
 	seeThroughObjects?: boolean;
 	chatlogRange?: number;
@@ -902,6 +901,8 @@ export interface AccountSettings {
 	disableInvItemRendering?: boolean;
 	tos?: string;
 	changelogVersion?: string;
+	exprLock?: boolean;
+	ignoreItmGifts?: boolean;
 }
 
 export const enum GraphicsQuality {
@@ -1985,7 +1986,6 @@ export interface SpriteSet<T> extends SpriteSetBase {
 }
 
 export interface PonyInfoBase<T, SET> {
-	//body: SET | undefined;
 	head: SET | undefined;
 	extraFaceMarkings: SET | undefined;
 	nose: SET | undefined;
@@ -1996,13 +1996,6 @@ export interface PonyInfoBase<T, SET> {
 	frontHoovesRight: SET | undefined;
 	unlockFrontHooves: boolean | undefined;
 	backHooves: SET | undefined;
-	backHoovesRight: SET | undefined;
-	unlockBackHooves: boolean | undefined;
-	frontLegRight: SET | undefined;
-	backLegRight: SET | undefined;
-	unlockSleeves: boolean | undefined;
-	matchFrontLegsPatterns: boolean | undefined;
-	matchBackLegsPatterns: boolean | undefined;
 
 	mane: SET | undefined;
 	backMane: SET | undefined;
@@ -2086,6 +2079,26 @@ export interface PonyInfoBase<T, SET> {
 	customOutlines: boolean | undefined;
 	freeOutlines: boolean | undefined;
 	darkenLockedOutlines: boolean | undefined;
+
+	separateEars: boolean | undefined;
+	separateWings: boolean | undefined;
+
+	unlockSleeves: boolean | undefined;
+	matchFrontLegsPatterns: boolean | undefined;
+	sameLegPatterns: boolean | undefined;
+	matchBackLegsPatterns: boolean | undefined;
+	melaninHemoglobinBlend: T | undefined;
+	unlockBackHooves: boolean | undefined,
+	unlockMelaninHemoglobinBlend: boolean | undefined,
+	frontLegRight: SET | undefined;
+	backLegRight: SET | undefined;
+	backHoovesRight: SET | undefined;
+	
+	rightAuricularRegion: SET | undefined;
+	rightAlarAppendage: SET | undefined;
+	posteriorLocomotorAppendages: SET | undefined;
+	anteriorLocomotorAppendages: SET | undefined;
+	primaryTorsoRegion: SET | undefined;
 }
 
 export interface PaletteSpriteSet extends SpriteSetBase {
@@ -2103,9 +2116,7 @@ export interface PalettePonyInfo extends PonyInfoBase<Palette, PaletteSpriteSet>
 	defaultPalette: Palette;
 	waterPalette: Palette;
 	// faceAccessoryExtraPalette: Palette | undefined;
-	body: PaletteSpriteSet | undefined;
-	backLegs: PaletteSpriteSet | undefined;
-	frontLegs: PaletteSpriteSet | undefined;
+	primaryTorsoRegion: PaletteSpriteSet | undefined;
 	magicColorValue: number;
 }
 

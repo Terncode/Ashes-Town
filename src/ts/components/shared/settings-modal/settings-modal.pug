@@ -25,8 +25,6 @@ ng-template(#keybindingModal)
 						| {{getLang(lang.lIgnorePartyInvites)}}
 				.form-group
 					custom-checkbox(
-						[help]="getLang(lang.lIgnoreItemGiftsHelp)")
-						| {{getLang(lang.lIgnoreItemGifts)}}
 						[(checked)]="account.ignoreFriendInvites"
 						[help]="getLang(lang.lIgnoreFriendRequestHelp)")
 						| {{getLang(lang.lIgnoreFriendRequest)}}
@@ -115,15 +113,12 @@ ng-template(#keybindingModal)
 					custom-checkbox(
 						[(checked)]="account.ignorePublicChat"
 						help="Don't show any public chat messages, only party chat and whispes will be visible")
-						[help]="getLang(lang.lHideAllChatHelp)")
-						| {{getLang(lang.lHideAllChat)}} #[kbd-key-mapped([inputEvent]="eventIgnoreChat" single="0").ml-2.mb-1]
-						[help]="getLang(lang.lHideAllPublicChatMessagesHelp)")
-						| {{getLang(lang.lHideAllPublicChatMessages)}} #[kbd-key-mapped([inputEvent]="eventIgnorePublicChat" single="0").ml-2.mb-1]
+						| Hide all public chat messages
 				.form-group
 					custom-checkbox(
 						[(checked)]="account.ignoreNonFriendWhispers"
-						[help]="getLang(lang.lOnlyAllowWhispersFromFriendsHelp)")
-						| {{getLang(lang.lOnlyAllowWhispersFromFriends)}}
+						help="Don't show any whispers from players who are not on your friends list")
+						| Only allow whispers from friends
 					.form-group
 				.form-group
 					custom-checkbox(
@@ -196,74 +191,8 @@ ng-template(#keybindingModal)
 				.form-group
 					custom-checkbox(
 						[(checked)]="browser.disableFKeys"
-						[help]="getLang(lang.lDisableFunctionKeysHelp)")
-						| {{getLang(lang.lDisableFunctionKeys)}}
-						[help]="getLang(lang.lDisableDoubleClickToLookHelp)")
-						| {{getLang(lang.lDisableDoubleClickToLook)}}  #[kbd-key-mapped([inputEvent]="eventDisableTapToLook" single="0").ml-2.mb-1]
-				.form-group
-					custom-checkbox(
-						[(checked)]="browser.disableHouseToolsShortcuts"
-						[help]="getLang(lang.lDisableHouseToolsShortcutsHelp)")
-						| {{getLang(lang.lDisableHouseToolsShortcuts)}}
-				.form-group
-					custom-checkbox(
-						[(checked)]="browser.disableDoublePressSprint"
-						[help]="getLang(lang.lDisableDoubleTapToSprintHelp)")
-						| {{getLang(lang.lDisableDoubleTapToSprint)}}
-				.form-group
-					custom-checkbox(
-						[(checked)]="account.disableInvItemRendering"
-						[help]="getLang(lang.lDisableInvItemRenderingHelp)")
-						| {{getLang(lang.lDisableInvItemRendering)}}
-				.form-group()
-					custom-checkbox(
-						[disabled]="!account.disableInvItemRendering"
-						[(checked)]="disableInvItemPickups"
-						[help]="getLang(lang.lDisableInvItemPickupsHelp)")
-						| {{getLang(lang.lDisableInvItemPickups)}}
-				.form-group(*ngIf="isUsingTouch") 
-					custom-checkbox(
-						[(checked)]="browser.disableAdvancedMobileHud"
-						[help]="getLang(lang.lTouchHudHelp)")
-						| {{getLang(lang.lTouchHud)}}	
-				.form-group
-					custom-checkbox(
-						[(checked)]="browser.vibrate"
-						[help]="getLang(lang. lVibrateHelp)")
-						| {{getLang(lang. lVibrate)}}
-					div(*ngIf="browser.vibrate")
-						slider-bar.mr-2(
-							[(value)]="browser.vibrateIntensity" [min]="0" [max]="100" [step]="1"
-							style="max-width: 300px" labelledBy="vibrate-intensity-label")
-						| {{browser.vibrateIntensity}}%
-		ng-template([ngIf]="!audioLoading")
-			tab([title]="getLang(lang.lAudio)" [icon]="audioIcon")
-				div(*tabContent)
-					ng-template([ngIf]="hasWorkingAudio && volumeControls.length && !isAudioDisabledByUserExternal")
-						.dropdown-item.dropdown-item-static.item.mb-1(*ngFor="let volume of volumeControls")
-							a((click)="volume.toggle(volume.value)" [title]="getToggleTitle(volume.type)")
-								fa-icon([icon]="getSpeakerIcon(volume.value)" [fixedWidth]="true")
-							slider-bar([(value)]="volume.value" [step]="1")
-							.text-muted.text-right( style="margin-top: -5px;")
-								small
-									| {{ volume.name }}
-						.form-group.d-flex
-							span.m-2
-								label {{getLang(lang.lAudioStereoMode)}}
-								select.form-control(style="width: 150px" placeholder="action" [(ngModel)]="audioStereo")
-									option(*ngFor="let a of audioStereoDropdown" [ngValue]="a.type") {{a.text}}
-							span.m-2
-								label {{getLang(lang.lAudioFocusLoss)}}
-								select.form-control(style="width: 150px" placeholder="action" [(ngModel)]="audioFocus")
-									option(*ngFor="let a of audioFocusLossDropdown" [ngValue]="a.type") {{a.text}}
-						
-					.form-group(*ngIf="offerAudioEnableButton")
-						custom-checkbox(
-							[(checked)]="audioEnabled"
-							[help]="getLang(lang.lAudioEngineHelp)")
-							| {{getLang(lang.lAudioEngine)}}
-					ng-template([ngIf]="!hasWorkingAudio")
-						h5 {{ audioError }}
+						help="Useful if you're using function keys in a way that conflicts with game controls")
+						| Disable function keys (F1-F12)
 
 .modal-footer.d-flex
 	button.btn.btn-wide.btn-outline-secondary.d-none.d-sm-block((click)="reset()")

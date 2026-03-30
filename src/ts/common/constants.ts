@@ -30,10 +30,6 @@ export const PONY_SPEED_TROT = 4; // tiles per sec
 export const PONY_SPEED_WALK = 1.75; // tiles per sec
 export const PONY_IN_WATER_HEIGHT = -0.25;
 
-export const TRADE_SLOTS = 8;
-
-export const NEXT_WATER_DAMAGE = SECOND;
-
 export const SAYS_TIME_MIN = 5; // sec
 export const SAYS_TIME_MAX = 8; // sec
 
@@ -215,34 +211,32 @@ export const DISCORD_PONY = 'IA1yidplAf/U7f/u+P/09vfb8P/h8v8sLjIgIiUvMTY2OT+Xp+F
 
 export const GENERAL_RULES = [
 	`Be kind to others`,
-    `Don't spam the chat`,
-    `Don't create multiple accounts`,
-    `Don't modify the game with any kind of scripts`,
-    `Don't abuse bugs or glitches`,
-    `Don't disrupt other people's RP's`,
-    `Any form of public ERP is forbidden`,
+	`Don't spam the chat`,
+	`Don't create multiple accounts`,
+	`Don't modify the game with any kind of scripts`,
+	`Don't abuse bugs or glitches`,
+	`Don't disrupt other people's RP's`,
+	`No public chat ERP is allowed`,
 	`Under no circumstances are you allowed to claim territories or areas on the map`,
 	`Any faction that currently exists in FoE is open to anyone`,
 	`All factions are equal`,
-    `Many cases of "adult roleplays" are forbidden and may lead to a permanent ban. You have been warned`,
 	`Don't encourage others to violate these rules`,
-    `Violation of the rules may result in temporary or permanent ban`,
+	`Violation of the rules may result in temporary or permanent ban`,
 ];
 
 export const RU_GENERAL_RULES = [
 	`Веди себя хорошо`,
-    `Не спамь чат`,
-    `Не создавай несколько аккаунтов`,
-    `Не используй какого либо рода скрипты`,
-    `Не пользуйся багами или глюками`,
-    `Не мешай другим людям ролить`,
-    `Множество ролевых "для взрослых" оканчивается блокировкой. Воздержись от подобного. Тебя предупредили.`,
+	`Не спамь чат`,
+	`Не создавай несколько аккаунтов`,
+	`Не используй какого либо рода скрипты`,
+	`Не пользуйся багами или глюками`,
+	`Не мешай другим людям ролить`,
+	`Публичный ERP запрещён`,
 	`Ни при каких обстоятельствах не разрешено присваивать себе территории карты`,
 	`Любая фракция, существующая в FoE, открыта для всех`,
 	`Все фракции равны`,
-    `Множество видов ролевых "для взрослых" запрещено и может привести к блокировке навсегда. Тебя предупредили`,
 	`Не подталкивай остальных нарушать эти правила`,
-    `Нарушения этих правил могут привести блокировке на время или навсегда`,
+	`Нарушения этих правил могут привести бану на время или навсегда `,
 ];
 
 export const MOVING = {
@@ -299,5 +293,10 @@ export const ROLES_ALLOW_JOINING_OFFLINE_SERVER = ['admin', 'superadmin', 'mod',
 export const FETCH_TIMEOUT = SECOND * 60;
 export const SUPPORTER_LOG_LIMIT = 1000;
 
+export const NEXT_WATER_DAMAGE = SECOND;
 
+export const TRADE_RANGE = 7;
+export const TRADE_SLOTS = 8;
+
+export const SPRITE_SET_COLORS = 8;
 export const TOSDate = 'June 11, 2021';

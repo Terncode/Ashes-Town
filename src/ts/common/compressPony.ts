@@ -4,20 +4,21 @@ import { PonyInfoNumber, SpriteSet, PonyInfo, PonyInfoBase, PaletteManager, Pale
 import { syncLockedPonyInfoNumber, syncLockedPonyInfo, createBasePony, toPaletteNumber } from './ponyInfo';
 import { bitWriter, bitReader, ReadBits, WriteBits, countBits, numberToBitCount } from './bitUtils';
 import { BLACK, WHITE, TRANSPARENT } from './colors';
-import { at, toInt, pushUniq, array, clamp, includes, att } from './utils';
+import { at, toInt, pushUniq, array, clamp, includes, att, missingFunction } from './utils';
 import * as sprites from '../generated/sprites';
 import { colorToHexRGB, parseColor, removeAlpha } from './color';
 import {
 	SLEEVED_ACCESSORIES, SLEEVED_BACK_ACCESSORIES, frontHooves, mergedFacialHair, mergedMasks, mergedBackAccessories, mergedManes,
 	mergedBackManes, mergedExtraAccessories, mergedHeadAccessories, BATTLE_SADDLE, mergedWaistBattleAccessories, mergedBodyExtras, mergedNeckAccessories, mergedWaistAccessories
 } from '../client/ponyUtils';
-import { CM_SIZE } from './constants';
+import { SPRITE_SET_COLORS, CM_SIZE } from './constants';
 
 export const VERSION = 10;
 
 const VERSION_BITS = 6; // max 63
 const COLORS_LENGTH_BITS = 10; // max 1024
-const BOOLEAN_FIELDS_LENGTH_BITS = 4; // max 15
+const FLAG_COUNT_BITS = 5;
+const FLAG_COUNT_BITS_BEFORE_V8 = 4;
 const NUMBER_FIELDS_LENGTH_BITS = 4; // max 15
 const COLOR_FIELDS_LENGTH_BITS = 4; // max 15
 const SET_FIELDS_LENGTH_BITS = 6; // max 63
@@ -105,11 +106,6 @@ function omitGuns(info: PonyInfoNumber) {
 	return !info.waistBattleAccessory || !includes(BATTLE_SADDLE, toInt(info.waistBattleAccessory.type));
 }
 
-
-//function omitFrontHooves(info: PonyInfoNumber) {
-//	return empty(info.frontHooves) && emptyOrUnlocked(info.backHooves);
-//}
-
 function readTimes(read: ReadBits, count: number, bitsPerItem: number): number[] {
 	const result: number[] = [];
 
@@ -162,8 +158,13 @@ const setFields: SetDefinition[] = [
 		sets: sprites.frontLegExtraAccessories[1]!,
 		omit: info => !info.unlockFrontLegExtraAccessory,
 	},
+	{ name: 'primaryTorsoRegion', sets: sprites.body[1]!, preserveOnZero: true, omit: missingFunction(() => true) },
+	{ name: 'anteriorLocomotorAppendages', sets: sprites.frontLegs[1]!, preserveOnZero: false, omit: missingFunction(() => false) },
+	{ name: 'posteriorLocomotorAppendages', sets: sprites.backLegs[1]!, preserveOnZero: false, omit: missingFunction(() => false) },
 	{ name: 'waistGunAccessory', sets: sprites.waistGunAccessories[1]!, preserveOnZero: true, omit: omitGuns },
 	{ name: 'waistBattleAccessory', sets: mergedWaistBattleAccessories! },
+	{ name: 'rightAuricularRegion', sets: sprites.ears!, preserveOnZero: true, omit: info => !info.separateEars },
+	{ name: 'rightAlarAppendage', sets: sprites.wings[0]!, omit: info => !info.separateWings },
 	{ name: 'frontLegArmorAccessory', sets: sprites.frontLegArmorAccessories[1]! },
 	{
 		name: 'frontLegArmorAccessoryRight',
@@ -190,7 +191,7 @@ const setFields: SetDefinition[] = [
 	},
 	{ name: 'bodyExtras', sets: mergedBodyExtras! },
 	{ name: 'frontLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.matchFrontLegsPatterns  },
-	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: info => !info.matchBackLegsPatterns, skipLastPatternColor: true },
+	{ name: 'backLegRight', sets: sprites.backLegs[1]!, preserveOnZero: true, omit: info => !info.matchBackLegsPatterns },
 	// { name: 'backLegRight', sets: sprites.frontLegs[1]!, preserveOnZero: true, omit: info => !info.unlockBackLegs  },
 	{ name: 'sleeveAccessoryRight', sets: sprites.frontLegSleeves[1]!, preserveOnZero: true, omit: info => !info.unlockSleeves },
 
@@ -224,10 +225,14 @@ const booleanFields: FieldDefinition<boolean>[] = [
 	{ name: 'unlockFrontLegExtraAccessory' },
 	{ name: 'unlockEyelashColor' },
 	{ name: 'darkenLockedOutlines', omit: info => !info.freeOutlines },
+	{ name: 'sameLegPatterns' },
+	{ name: 'separateEars' },
+	{ name: 'separateWings' },
 	{ name: 'unlockFrontLegArmorAccessory' },
 	{ name: 'unlockBottomFrontLegArmorAccessory' },
 	{ name: 'unlockBackLegArmorAccessory' },
 	{ name: 'unlockBottomBackLegArmorAccessory' },
+	{ name: 'unlockMelaninHemoglobinBlend' },
 	{ name: 'faceAccAboveMask'},
 	{ name: 'unlockSleeves'},
 	{ name: 'matchFrontLegsPatterns'},
@@ -260,6 +265,7 @@ const colorFields: FieldDefinition<number>[] = [
 	{ name: 'eyelashColor' },
 	{ name: 'eyelashColorLeft', omit: info => !info.unlockEyelashColor },
 	{ name: 'magicColor', default: WHITE },
+	{ name: 'melaninHemoglobinBlend', omit: info => !info.unlockMelaninHemoglobinBlend },
 ];
 
 const omittableFields: FieldDefinition<any>[] = [
@@ -293,7 +299,7 @@ if (DEVELOPMENT) {
 		verifyFields(defaultPony, SET_FIELDS_LENGTH_BITS, setFields, f => f.type !== undefined);
 		verifyFields(defaultPony, COLOR_FIELDS_LENGTH_BITS, colorFields, isString);
 		verifyFields(defaultPony, NUMBER_FIELDS_LENGTH_BITS, numberFields, isNumber);
-		verifyFields(defaultPony, BOOLEAN_FIELDS_LENGTH_BITS, booleanFields, isBoolean);
+		verifyFields(defaultPony, FLAG_COUNT_BITS, booleanFields, isBoolean);
 
 		if (setFields.some(f => !f.sets)) {
 			throw new Error(`Undefined set in set field (${setFields.find(f => !f.sets)!.name})`);
@@ -334,7 +340,7 @@ export function compressLockSet(set: boolean[] | undefined, count: number): numb
 export function decompressLockSet(set: number, count: number, defaultValues: boolean[]): boolean[] {
 	const result: boolean[] = [];
 
-	for (let i = 0; i < MAX_COLORS; i++) {
+	for (let i = 0; i < SPRITE_SET_COLORS; i++) {
 		result[i] = i < count ? !!(set & (1 << i)) : defaultValues[i];
 	}
 
@@ -375,9 +381,8 @@ export function postdecompressColorSet<T>(
 
 // set
 
-const MAX_COLORS = 6;
-const ALL_UNLOCKED = array(MAX_COLORS, false);
-const ALL_LOCKED = array(MAX_COLORS, true);
+const ALL_UNLOCKED = array(SPRITE_SET_COLORS, false);
+const ALL_LOCKED = array(SPRITE_SET_COLORS, true);
 
 export function precompressSet<T>(
 	set: SpriteSet<T> | undefined, def: SetDefinition, customOutlines: boolean, defaultColor: T, addColor: (color: T) => number
@@ -393,7 +398,7 @@ export function precompressSet<T>(
 	const patterns = at(def.sets, type);
 	const pattern = clamp(toInt(set.pattern), 0, patterns ? patterns.length - 1 : 0);
 	const sprite = att(patterns, pattern);
-	const colors = Math.max(getColorCount(sprite), def.minColors || 0);
+	const colors = Math.max(getColorCount(sprite) - 0, def.minColors || 0);
 
 	/* istanbul ignore next */
 	if (type === 0 && pattern === 0 && colors === 0)
@@ -530,8 +535,8 @@ export const fastPostdecompressPony = createPostDecompressPony()(
 
 export function postdecompressPony<T>(data: Precompressed, parseColor: (color: number) => T, parseColorAlpha: (color: number) => T): Info<T> {
 	// NOTE: when updating also update createPostDecompressPony()
-
 	const result: Info<T> = {} as any;
+
 	postdecompressFields(result, booleanFields, data.booleanFields, false as boolean, identity);
 	postdecompressFields(result, numberFields, data.numberFields, 0 as number, identity);
 	postdecompressFields(result, colorFields, data.colorFields, 0 as number,
@@ -613,6 +618,10 @@ function readFields<T>(read: ReadBits, lengthBits: number, readField: (read: Rea
 
 // pony
 
+function getFlagCountBits(version: number) {
+	return version >= 8 ? FLAG_COUNT_BITS : FLAG_COUNT_BITS_BEFORE_V8;
+}
+
 export function writePony(write: WriteBits, data: Precompressed) {
 	const colorBits = Math.max(numberToBitCount(data.colors.length), 1);
 	const customOutlines = !!data.booleanFields[0];
@@ -622,7 +631,7 @@ export function writePony(write: WriteBits, data: Precompressed) {
 	const patternBits = data.version < 10 ? (data.version < 6 ? 4 : 5) : SET_PATTERN_BITS;
 	write(data.version, VERSION_BITS);
 	writeFields(write, COLORS_LENGTH_BITS, data.colors, data.version <= 8 ? x => write(x >> 8, 24) : x => write(x, 32));
-	writeFields(write, BOOLEAN_FIELDS_LENGTH_BITS, data.booleanFields, x => write(x ? 1 : 0, 1));
+	writeFields(write, getFlagCountBits(data.version), data.booleanFields, flag => write(flag ? 1 : 0, 1));
 	writeFields(write, NUMBER_FIELDS_LENGTH_BITS, data.numberFields, x => write(x, NUMBERS_BITS));
 	writeFields(write, COLOR_FIELDS_LENGTH_BITS, data.colorFields, x => write(x, colorBits));
 	writeFields(write, data.version < 4 ? 5 : SET_FIELDS_LENGTH_BITS, data.setFields,
@@ -648,7 +657,7 @@ export function readPony(read: ReadBits): Precompressed {
 	const colors = readFields(read, COLORS_LENGTH_BITS, version <= 8 ? readColorValue : readColorValueNew);
 	const colorBits = Math.max(numberToBitCount(colors.length), 1);
 	const readColor = readBits(colorBits);
-	const booleanFields = readFields(read, BOOLEAN_FIELDS_LENGTH_BITS, readBoolean);
+	const booleanFields = readFields(read, getFlagCountBits(version), readBoolean);
 	const customOutlines = !!booleanFields[0];
 	const numberFields = readFields(read, NUMBER_FIELDS_LENGTH_BITS, readNumber);
 	const colorFields = readFields(read, COLOR_FIELDS_LENGTH_BITS, readColor);
@@ -716,12 +725,45 @@ export function compressPonyString(info: PonyInfo): string {
 export function decompressPonyString(info: string, editable = false): PonyInfo {
 	const data = readPonyFromString(info);
 	const pony = postdecompressPony(data, colorToString, colorToStringAlpha);
-	const result = editable ? merge(createBasePony(), pony) : pony;
-	return syncLockedPonyInfo(result);
+	const basePony = createBasePony();
+	const result = editable ? merge(basePony, pony) : pony;
+
+	const finalResult = syncLockedPonyInfo(result);
+
+	// manually patching legs
+	// this should not be done like this but I really don't want to waste time
+	// to adapt on removed code
+	syncColor(finalResult.anteriorLocomotorAppendages, finalResult.coatFill);
+	syncColor(result.backLegRight, finalResult.coatFill);
+	syncColor(finalResult.posteriorLocomotorAppendages, finalResult.coatFill);
+	syncColor(result.frontLegRight, finalResult.coatFill);
+	return finalResult;
 }
 
 // decode
 
 export function decodePonyInfo(info: string | Uint8Array, paletteManager: PaletteManager): PalettePonyInfo {
 	return toPaletteNumber(decompressPony(info), paletteManager);
+}
+
+
+// the code for body does not exist anymore we need to manually sync leg colors
+export function syncFillColor(info: SpriteSet<string> | undefined, value: string | undefined) {
+	if (!info || !info.fills)
+		return;
+	for (let i = 0; i < info.fills.length; i++) {
+		info.fills[i] = value;
+	}
+}
+export function syncOutlineColor(info: SpriteSet<string> | undefined, value: string | undefined) {
+	if (!info || !info.outlines)
+		return;
+	info.type = 1;
+	for (let i = 0; i < info.outlines.length; i++) {
+		info.outlines[i] = value;
+	}
+}
+export function syncColor(info: SpriteSet<string> | undefined, value: string | undefined) {
+	syncFillColor(info, value);
+	syncOutlineColor(info, value);
 }

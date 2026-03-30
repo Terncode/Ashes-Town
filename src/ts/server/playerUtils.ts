@@ -15,7 +15,11 @@ import {
 	AudioType
 } from '../common/interfaces/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
-import { EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT, PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier, MAX_HITS, tileWidth, tileHeight } from '../common/constants';
+import {
+	EXPRESSION_TIMEOUT, DAY, FLY_DELAY, SECOND, PONY_TYPE, MAX_DRUNK, MAP_LOAD_SAVE_TIMEOUT,
+	PARTY_MAP_HOUSE_LIMITS, FREE_ITEMS_COOLDOWN, MAX_HEALTH, SupporterTier, MAX_HITS, tileWidth,
+	tileHeight
+} from '../common/constants';
 import { World } from './world';
 import { centerCameraOn, createCamera } from '../common/camera';
 import { findEntitiesInBounds, isMapEditCooled, addMapEditCooldown } from './serverMap';
@@ -60,6 +64,71 @@ import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/en
 import { lCanOnlyBeDoneInHouse, lCantDrinkThis, lCantEatThis, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lUnlockedToy, lYouNeedToWait } from '../common/localization/langUnsorted';
 import { audioMap, AudioSprite } from '../generated/audioFiles';
 import { updateAccountState } from './accountUtils';
+
+const xmasWeapons = [
+	entities.xmasstopsign.type,
+	entities.xmasknifeSpear.type,
+	entities.xmasgolfclub.type,
+	entities.xmascandystick1.type,
+	entities.xmascandystick1.type,
+	entities.baseballbatxmas.type,
+	entities.xmashockeystick.type
+];
+
+const giftRandomItem = [
+	entities.nukaSign.type,
+	entities.sparkleSign.type,
+	entities.stopsign.type,
+	entities.fireaxe.type,
+	entities.sledgehammer.type,
+	entities.ripper.type,
+	entities.spear.type,
+	entities.knifeSpear.type,
+	entities.sickle.type,
+	entities.machetev1.type,
+	entities.machetev2.type,
+	entities.hatchet1.type,
+	entities.hatchet2.type,
+	entities.wrench.type,
+	entities.hockeystick.type,
+	entities.katana.type,
+	entities.electroProd.type,
+	entities.combatKnife.type,
+	entities.combatKnifeBlood.type,
+	entities.cleaver.type,
+	entities.pickaxe.type,
+
+
+	entities.cigar1.type,
+	entities.confettiGun.type,
+	entities.medicineCarex.type,
+
+	entities.chemlightBlue.type,
+	entities.chemlightGreen.type,
+	entities.chemlightRed.type,
+	entities.chemlightYellow.type,
+	entities.flareOff1.type,
+	entities.flareOff2.type,
+
+	entities.sparklecola1Inv.type,
+	entities.lemonade2Inv.type,
+	entities.drinkpink1Inv.type,
+	entities.muffin1.type,
+	entities.pizzaHeld1.type,
+	entities.pizzaHeld2.type,
+];
+
+const giftLegacyItem = [
+	entities.capPick.type,
+	entities.knife.type,
+	entities.letter.type,
+	entities.pan.type,
+	entities.crystalLantern.type,
+	entities.jackoLanternOn.type,
+	entities.pizzaHeld0.type,
+	entities.alienBlaster.type,
+	entities.enegryRifle.type,
+];
 
 const reverseAudioMap = new Map<Playable, AudioSprite>();
 for (const [key, value] of Array.from(audioMap)) {
@@ -525,7 +594,7 @@ export function togglePlayerTears(client: IClient, args = '') {
 }
 
 export function exprLock(client: IClient) {
-	const lock = client.accountSettings.expressionLock;
+	const lock = client.accountSettings.exprLock;
 	if (lock === undefined) return true;
 	return !!lock;
 }
@@ -1007,130 +1076,40 @@ export function openGift(client: IClient) {
 	} else if (includes(giftLegacyTypes, type)) {
 		openGiftLegacyItem(client);
 	}
-	/*const options = client.pony.options || {};
+	// const options = client.pony.options || {};
 
-	 if (isGift(options.hold)) {
-	 	let toyType = 0;
+	//  if (isGift(options.hold)) {
+	//  	let toyType = 0;
 
-	 	do {
-	 		toyType = sample(toyTypes)!;
-	 	} while (toyType === options.toy);
+	//  	do {
+	//  		toyType = sample(toyTypes)!;
+	//  	} while (toyType === options.toy);
 
-	 	sendAction(client.pony, Action.PresentPoof);
-	 	unholdItem(client.pony);
-	 	setTimeout(() => holdToy(client.pony, toyType), 200);
+	//  	sendAction(client.pony, Action.PresentPoof);
+	//  	unholdItem(client.pony);
+	//  	setTimeout(() => holdToy(client.pony, toyType), 200);
 
-	 	const state = client.account.state || {};
+	//  	const state = client.account.state || {};
 
-	 	if (!hasToyUnlocked(toyType, state.toys)) {
-	 		updateAccountState(client.account, state => {
-	 			state.toys = unlockToy(toyType, state.toys);
-	 		});
-	 	}
-	 }
+	//  	if (!hasToyUnlocked(toyType, state.toys)) {
+	//  		updateAccountState(client.account, state => {
+	//  			state.toys = unlockToy(toyType, state.toys);
+	//  		});
+	//  	}
+	//  }
 
-	if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
-		holdItem(client.pony, entities.gift2.type);
-	}
+	// if (client.account.state && client.account.state.gifts !== undefined && client.account.state.gifts > 1) {
+	// 	holdItem(client.pony, entities.gift2.type);
+	// }
 
-	 if (client.account.state && client.account.state.gifts) {
-	 	let count = 0;
-	 	const { collected, total } = getCollectedToysCount(client);
-		
-	 	updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
-	 	saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
-	 }*/
+	// if (client.account.state && client.account.state.gifts) {
+	// 	let count = 0;
+	// 	const { collected, total } = getCollectedToysCount(client);
+
+	// 	updateAccountState(client.account, state => state.gifts = count = Math.max(0, toInt(state.gifts) - 1));
+	// 	saySystem(client, `${count} 🎁 | ${collected}/${total} toys`);
+	// }
 }
-
-const xmasWeapons = [
-	entities.xmasstopsign.type,
-	entities.xmasknifeSpear.type,
-	entities.xmasgolfclub.type,
-	entities.xmascandystick1.type,
-	entities.xmascandystick1.type,
-	entities.baseballbatxmas.type,
-	entities.xmashockeystick.type
-];
-
-const giftRandomItem = [
-	entities.nukaSign.type,
-	entities.sparkleSign.type,
-	entities.stopsign.type,
-	entities.fireaxe.type,
-	entities.sledgehammer.type,
-	entities.ripper.type,
-	entities.spear.type,
-	entities.knifeSpear.type,
-	entities.sickle.type,
-	entities.machetev1.type,
-	entities.machetev2.type,
-	entities.hatchet1.type,
-	entities.hatchet2.type,
-	entities.wrench.type,
-	entities.hockeystick.type,
-	entities.katana.type,
-	entities.electroProd.type,
-	entities.combatKnife.type,
-	entities.combatKnifeBlood.type,
-	entities.cleaver.type,
-	entities.pickaxe.type,
-
-
-	entities.cigar1.type,
-	entities.confettiGun.type,
-	entities.medicineCarex.type,
-
-	entities.chemlightBlue.type,
-	entities.chemlightGreen.type,
-	entities.chemlightRed.type,
-	entities.chemlightYellow.type,
-	entities.flareOff1.type,
-	entities.flareOff2.type,
-
-	entities.sparklecola1Inv.type,
-	entities.lemonade2Inv.type,
-	entities.drinkpink1Inv.type,
-	entities.muffin1.type,
-	entities.pizzaHeld1.type,
-	entities.pizzaHeld2.type,
-];
-
-const giftLegacyItem = [
-	entities.capPick.type,
-	entities.knife.type,
-	entities.letter.type,
-	entities.pan.type,
-	entities.crystalLantern.type,
-	entities.jackoLanternOn.type,
-	entities.pizzaHeld0.type,
-	entities.alienBlaster.type,
-	entities.enegryRifle.type,
-];
-
-function openGiftWeapons(client: IClient) {
-	sendAction(client.pony, Action.PresentPoof);
-	holdItem(client.pony, sample(xmasWeapons)!);
-}
-
-// function openGiftToyNext(client: IClient) {
-// 	const lockedToys: Toy[] = [];
-// 	for (const toy of toys) {
-// 		if (!hasToyUnlocked2(toy, client.account.state?.toys)) {
-// 			lockedToys.push(toy);
-// 		}
-// 	}
-// 	const randomToy = sample(lockedToys);
-// 	if (!randomToy) {
-// 		saySystem(client, client.localization.get(lAllToysUnlockedOnGiftOpen));
-// 		return;
-// 	}
-// 	sendAction(client.pony, Action.PresentPoof);
-// 	unholdItem(client.pony);
-// 	unlockToy2(randomToy, client.account.state?.toys);
-
-// 	saySystem(client, `Unlocked toy ${randomToy.index} ${client.localization.get(randomToy.localized)}`);
-// 	setTimeout(() => holdToy(client.pony, randomToy.index), 200);
-// }
 
 export function openOnLuck(client: IClient, rarity: number[]) {
 	const options = client.pony.options || {};
@@ -1156,6 +1135,11 @@ export function openOnLuck(client: IClient, rarity: number[]) {
 	} else {
 		client.reporter.error(new Error('Got undefined toy from toy array'));
 	}
+}
+
+function openGiftWeapons(client: IClient) {
+	sendAction(client.pony, Action.PresentPoof);
+	holdItem(client.pony, sample(xmasWeapons)!);
 }
 
 function openGiftRandomItem(client: IClient) {

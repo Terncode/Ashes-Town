@@ -281,7 +281,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 				}
 				game.onMessage.next({
 					id: 1, timestamp: new Date(),  crc: 1, name: 'system', type: MessageType.System,
-					message: `Reconnected, you might have missed some messages.`, isPersonal: true, isFromFriend: false, isBroadcast: true
+					message: `Reconnected, you might have missed some messages.`, isFromFriend: false, isBroadcast: true
 				});
 			}),
 			game.onEntityIdUpdate.subscribe(update => {
@@ -368,8 +368,15 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 		});
 
 		if (DEVELOPMENT) {
-			sampleMessages.forEach(({ name, id, message, type, isBroadcast, isPersonal = false }) =>
-				this.addMessage({ id: id || 999999, timestamp: new Date(), crc: undefined, name, message, type: type || MessageType.Chat, isPersonal, isBroadcast, isFromFriend: false }));
+			sampleMessages.forEach(({ name, id, message, type }) =>
+				this.addMessage({
+					timestamp: new Date(),
+					id: id || 999999,
+					crc: undefined,
+					name, message,
+					type: type || MessageType.Chat,
+					isFromFriend: false
+				}));
 		}
 	}
 	ngOnDestroy() {
@@ -417,6 +424,9 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	get activeTab(): Tab {
 		const tab = this.settings.chatlogTab;
 		return (tab === 'local' || tab === 'friends' || tab === 'party' || tab === 'whisper') ? tab : 'local';
+	}
+	get open() {
+		return this.game.uiState.chatlogClosed;
 	}
 	get width() {
 		return this.settings.chatlogWidth || 500;
@@ -565,7 +575,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 		const entity = findEntityById(this.game.__map, id) as Pony;
 		if (!entity || !entity.__palettePonyInfo) return;
 		let colors = [];
-		let { body, mane } = entity.__palettePonyInfo!;
+		let { primaryTorsoRegion: body, mane } = entity.__palettePonyInfo!;
 		if (body && body.palette && body.palette.colors[1]) {
 			const rgb = colorToRGBA(body.palette.colors[1]);
 			const hsl = rgb2hsl(rgb);
@@ -607,11 +617,10 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 			const entry = this.createEntry(message);
 			const party = isPartyMessage(message.type);
 			const whisper = isWhisper(message.type) || isWhisperTo(message.type);
-			const isMe = this.game.__playerName === message.name;
-			const isBroadcast = !!message.isBroadcast;
+			const broadcast = !!message.isBroadcast;
+			const open = this.open;
 			const scrolledToEnd = open ? this.scrolledToEnd : false;
 			const tab = this.activeTab;
-			const colors = this.getCharacterColors(message.id);
 
 			this.addEntryToList(this.local, GENERAL_CHAT_LIMIT, open && tab === 'local', entry);
 
@@ -619,22 +628,19 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 				this.addEntryToList(this.friends, FRIEND_CHAT_LIMIT, open && tab === 'friends', entry);
 			}
 
-			setNameColors(entry.dom, colors);
+			const withLabel = (label: typeof entry.label): ChatLogMessage => ({ ...entry, dom: undefined, label });
+			const partyOpen = open && tab === 'party';
 
-			if (party || whisper) {
-				const partyEntry = { ...entry };
-				partyEntry.dom = undefined;
-				partyEntry.label = whisper ? partyEntry.label : undefined;
-				this.addEntryToList(this.party, PARTY_CHAT_LIMIT, open && tab === 'party', partyEntry);
-				setNameColors(partyEntry.dom, colors);
+			if (broadcast) {
+				this.addEntryToList(this.party, PARTY_CHAT_LIMIT, partyOpen, entry);
+			} else if (whisper) {
+				this.addEntryToList(this.party, PARTY_CHAT_LIMIT, partyOpen, withLabel(entry.label));
+			} else if (party) {
+				this.addEntryToList(this.party, PARTY_CHAT_LIMIT, partyOpen, withLabel(undefined));
 			}
 
 			if (whisper) {
-				const whisperEntry = { ...entry };
-				whisperEntry.dom = undefined;
-				whisperEntry.label = undefined;
-				this.addEntryToList(this.whisper, WHISPER_CHAT_LIMIT, open && tab === 'whisper', whisperEntry);
-				setNameColors(whisperEntry.dom, colors);
+				this.addEntryToList(this.whisper, WHISPER_CHAT_LIMIT, open && tab === 'whisper', withLabel(undefined));
 			}
 
 			if (message.type === MessageType.Whisper && !this.open) {
@@ -645,19 +651,6 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 				this.scrollToEnd();
 			}
 
-			if (tab !== 'whisper' && isWhisper(message.type) && !isMe) {
-				this.whisperTab.nativeElement.classList.add('unread');
-				this.whisperTab.nativeElement.style.backgroundColor = `rgba(225, 161, 223, ${this.opacity / 100})`;
-			}
-			if (tab !== 'party' && party && !isMe) {
-				this.partyTab.nativeElement.classList.add('unread');
-				this.partyTab.nativeElement.style.backgroundColor = `rgba(184, 227, 255, ${this.opacity / 100})`;
-			}
-			if (tab !== 'friends' && message.isPersonal && !isMe && !isWhisperTo(message.type)) {
-				this.friendsTab.nativeElement.classList.add('unread');
-				this.friendsTab.nativeElement.style.backgroundColor = `rgba(125, 231, 178, ${this.opacity / 100})`;
-			}
-			this.filterChat();
 			this.messageCounter++;
 		}
 	}
@@ -686,15 +679,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 		}
 	}
 	toggle() {
-		this.isOpen = !this.isOpen;
-		// Wait for element to appear to get right property
-		requestAnimationFrame(() => {
-			if (this.isOpen && this.game.uiState.fullInvOpen) {
-				const { right } = this.chatLog.nativeElement.getBoundingClientRect();
-				this.game.onToggleInv.next(right);
-			}
-		});
-
+		this.settings.chatlogClosed = this.open;
 		this.settingsService.saveBrowserSettings();
 		this.updateOpen();
 	}

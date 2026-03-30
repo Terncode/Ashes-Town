@@ -15,7 +15,8 @@ import { worldToScreen } from '../common/camera';
 import { multiplyColor, colorToCSS, makeTransparent, generateLinerGradient } from '../common/color';
 import { getTag, getTagPalette } from '../common/tags';
 import { rect } from '../common/rect';
-import { sortEntities, isHidden, isFriend, isNpc, isHiddenByThem, isPony, getPonyChatHeight } from '../common/entities/entityUtils';
+
+import { isPony, isHiddenByThem, isNpc, getPonyChatHeight, isFriend, isHidden, sortEntities } from '../common/entities/entityUtils';
 import { mockPaletteManager } from '../common/paletteManager';
 
 const baloonTaper = [
@@ -617,28 +618,45 @@ export function getChatBallonXY(e: Entity, camera: Camera): Point {
 	return { x, y };
 }
 
-function drawChatBaloon(batch: PaletteSpriteBatch, entity: Entity, camera: Camera, palettes: CommonPalettes) {
+function drawChatBalloon(batch: PaletteSpriteBatch, entity: Entity, camera: Camera, palettes: CommonPalettes) {
 	const { x, y } = getChatBallonXY(entity, camera);
 	drawBaloon(batch, entity.says!, x, y, camera, palettes);
 }
 
+export function createMutedChatCheck(
+	ignorePublicChat: boolean, friends: { entityId?: number; online?: boolean; }[], playerId: number
+): (entity: Entity) => boolean {
+	if (!ignorePublicChat)
+		return () => false;
+
+	const audible = new Set<number | undefined>([playerId]);
+
+	for (const { entityId, online } of friends) {
+		if (online) {
+			audible.add(entityId);
+		}
+	}
+
+	return entity => !audible.has(entity.id) && isPublicMessage(entity.says!.type || MessageType.Chat);
+}
+
 export function drawChat(
 	batch: PaletteSpriteBatch, entities: Entity[], camera: Camera, drawHidden: boolean, palettes: CommonPalettes,
-	hidePublic: boolean
+	isMuted: (entity: Entity) => boolean
 ) {
 	sortEntities(entities);
 
 	for (const entity of entities) {
 		if ((!isHidden(entity) || drawHidden) && !isPartyMessage(entity.says!.type || MessageType.Chat)) {
-			if (!hidePublic || !isPublicMessage(entity.says!.type || MessageType.Chat)) {
-				drawChatBaloon(batch, entity, camera, palettes);
+			if (!isMuted(entity)) {
+				drawChatBalloon(batch, entity, camera, palettes);
 			}
 		}
 	}
 
 	for (const entity of entities) {
 		if ((!isHidden(entity) || drawHidden) && isPartyMessage(entity.says!.type || MessageType.Chat)) {
-			drawChatBaloon(batch, entity, camera, palettes);
+			drawChatBalloon(batch, entity, camera, palettes);
 		}
 	}
 }

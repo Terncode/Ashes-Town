@@ -529,7 +529,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 	const isHoldingInv = () => {
 		const holding = !!holdableMap.has(game.__player!.hold);
 		if (holding) {
-			game.showSystemMessage('You have to remove item from your mouth to use this action');
+			game.sysMsg('You have to remove item from your mouth to use this action');
 		}
 		return holding;
 	};

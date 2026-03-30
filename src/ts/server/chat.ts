@@ -2,12 +2,11 @@ import { repeat } from 'lodash';
 import { isForbiddenMessage, createIsSuspiciousMessage } from '../common/security';
 import {
 	ChatType, MessageType, Action, LeaveReason, isPublicChat, isPartyChat, isPublicMessage, isPartyMessage,
-	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, isTypingMessage, LocaleIndex
+	toMessageType, isWhisper, isWhisperTo, isPublicTyping, isPartyTyping, isWhisperTyping, LocaleIndex
 } from '../common/interfaces/interfaces';
 import { trimRepeatedLetters, urlRegexTexts, ipRegexText, urlExceptionRegex } from '../common/filterUtils';
 import { parseExpression } from '../common/expressionUtils';
 import { filterBadWords } from '../common/swears';
-import { parseCommand, getChatPrefix, RunCommand } from './commands/commands';
 import { IClient, OnSuspiciousMessage, ServerEntity, OnMessageSettings } from './serverInterfaces';
 import { World } from './world';
 import { setEntityExpression, isHiddenBy, isMutedOrShadowed, isIgnored, execAction, getDrunkenness, exprLock } from './playerUtils';
@@ -17,20 +16,19 @@ import { distance, invalidEnumReturn } from '../common/utils';
 import { isWorldPointWithPaddingVisible } from '../common/camera';
 import { tileWidth } from '../common/constants';
 import { isDrunk } from '../common/entities/entityUtils';
-import { isPrivateMap } from './serverMap';
-import { DefinedLocalization } from '../common/localization';
-import { cleanMessage } from '../common/stringUtils';
 import { GameServerSettings } from '../common/interfaces/settingsInterfaces';
+import { getChatPrefix, parseCommand, RunCommand } from './commands/commands';
+import { cleanMessage } from '../common/stringUtils';
 
-const allChatsDisabledMessage = DefinedLocalization.define({
-	default: `You have all chats disabled in the game settings (F2), other players will not see your messages`,
-	ru: `У вас отключены все чаты в настройках игры (F2), другие игроки не могут видеть ваши сообщения`
-});
+// const allChatsDisabledMessage = DefinedLocalization.define({
+// 	default: `You have all chats disabled in the game settings (F2), other players will not see your messages`,
+// 	ru: `У вас отключены все чаты в настройках игры (F2), другие игроки не могут видеть ваши сообщения`
+// });
 
-const publicChatDisabledMessage = DefinedLocalization.define({
-	default: `You have public chat disabled in the game settings (F3), other players will not see your public messages`,
-	ru: `У вас отключён общий чат в настройках игры (F3), другие игроки не могут видеть ваши сообщения общего чата`
-});
+// const publicChatDisabledMessage = DefinedLocalization.define({
+// 	default: `You have public chat disabled in the game settings (F3), other players will not see your public messages`,
+// 	ru: `У вас отключён общий чат в настройках игры (F3), другие игроки не могут видеть ваши сообщения общего чата`
+// });
 
 function isLaugh(message: string): boolean {
 	return /(^| )(ha(ha)+|he(he)+|ja(ja)+|ха(ха)+|lol|rofl)$/i.test(message);
@@ -375,10 +373,10 @@ export function sayToAll(
 export function sayToEveryone(
 	client: IClient, message: string, censoredMessage: string, type: MessageType, settings: GameServerSettings
 ) {
-
-	if (client.accountSettings.ignoreAllChats && !isTypingMessage(type)) {
-		saySystem(client, client.localization.get(allChatsDisabledMessage));
-		saySystem(client, client.localization.get(publicChatDisabledMessage));
+	if (
+		isMutedOrShadowed(client) ||
+		client.accountSettings.ignorePublicChat
+	) {
 		sayTo(client, client.pony, message, type);
 	} else {
 		sayToAll(client.pony, message, censoredMessage, type, settings);
@@ -390,10 +388,8 @@ export function sayToOthers(
 ) {
 	if (isWhisper(type)) {
 		sayWhisper(client, message, message, type, target, settings);
-			saySystem(client, client.localization.get(allChatsDisabledMessage));
 	} else if (isPartyMessage(type)) {
 		sayToParty(client, message, type);
-			saySystem(client, client.localization.get(publicChatDisabledMessage));
 	} else {
 		sayToEveryone(client, message, message, type, settings);
 	}
@@ -408,6 +404,7 @@ export function sayToAllInLocale(
 		}
 	}
 }
+
 export const sayToClientTest = sayToClient;
 export const sayToPartyTest = sayToParty;
 export const sayWhisperTest = sayWhisper;

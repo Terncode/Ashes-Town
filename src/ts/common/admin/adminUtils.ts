@@ -52,7 +52,6 @@ export function getAge(birthdate: Date) {
 	return moment().diff(birthdate, 'years');
 }
 
-
 export interface ChatDate {
 	value: string;
 	label: string;

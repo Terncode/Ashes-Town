@@ -8,7 +8,8 @@ import { HOUR_LENGTH, DAY_LENGTH } from '../common/timeUtils';
 import {
 	AFK_TIMEOUT, MAP_DISCARD_TIMEOUT, JOINS_PER_UPDATE, REMOVE_INTERVAL, REMOVE_TIMEOUT,
 	MAP_SWITCHES_PER_UPDATE, MINUTE, SERVER_FPS, HOUR, HEALTH_DAMAGE_COOLDOWN, HEALTH_HEAL_TIMER,
-	MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, NEXT_WATER_DAMAGE, PONY_IN_WATER_HEIGHT
+	MAX_HEALTH, HEALTH_HEAL_RANDOM, AFK_DEAD_TIMEOUT, PONY_IN_WATER_HEIGHT,
+	NEXT_WATER_DAMAGE
 } from '../common/constants';
 import {
 	IClient, ServerEntity, Controller, GetSettings, ServerNotification, SocketStats,
@@ -47,22 +48,13 @@ import { getTile, updateTileIndices } from '../common/tileUtils';
 import { removeEntityFromRegion, replaceEntityInRegion } from './serverRegion';
 import { createIslandMap } from './maps/islandMap';
 import { createHouseMap } from './maps/houseMap';
-import { createStableMap } from './maps/StableMap';
+import { createStableMap } from './maps/stableMap';
 import { createCopyMainMap } from './maps/copyMainMap';
-import { createSaloonMap } from './maps/SaloonMap';
-import { createHouseInterior1 } from './maps/miscHouseInterior1';
-import { createHouseInterior2 } from './maps/miscHouseInterior2';
-import { createHouseInterior3 } from './maps/miscHouseInterior3';
-import { createJailMap } from './maps/jailMap';
-import { createShelter1 } from './maps/shelter1';
-import { createMotelRoom1Map } from './maps/motelRoom1Map';
-import { createMotelRoom2Map } from './maps/motelRoom2Map';
-import { createMotelRoom3Map } from './maps/motelRoom3Map';
+import { createSaloonMap } from './maps/saloonMap';
 import { updateWorldPerfStats } from './worldPerfStats';
 import { createSewersMap } from './maps/sewersMap';
 import { createBoatRentalsMap } from './maps/boatrentals';
 import { createHouse2Map } from './maps/house2Map';
-import { CloudController } from './controllers/cloudController';
 import { WallController } from './controllers/wallController';
 import { correctedClientInventory } from './inventoryServerUtils';
 import { lDeathDrowned, lDeathRadioActive, lShrunkInventory } from './localization/langMisc';
@@ -71,7 +63,6 @@ import { random } from '../lodash';
 import { getWalkableState } from '../common/walkable';
 import { AIcontroller } from './controllers/aiController';
 import { ClientsMapper } from './serverUtils';
-import { WeatherController } from './controllers';
 import { saySystem } from './chat';
 import { lUpdateNotif1 } from '../common/localization/langCommon';
 import { stringifyInventory } from '../common/inventory';
@@ -82,6 +73,15 @@ import { ServerConfig, ServerLiveSettings } from '../common/interfaces/settingsI
 import { Season, Holiday, Weather } from '../common/interfaces/commonInterfaces';
 import { getAndFixCharacterState, updatePonyFromState } from './characterUtils';
 import { AudioSprite } from '../generated/audioFiles';
+import { createJailMap } from './maps/jailMap';
+import { createHouseInterior1 } from './maps/miscHouseInterior1';
+import { createHouseInterior2 } from './maps/miscHouseInterior2';
+import { createHouseInterior3 } from './maps/miscHouseInterior3';
+import { createMotelRoom1Map } from './maps/motelRoom1Map';
+import { createMotelRoom2Map } from './maps/motelRoom2Map';
+import { createMotelRoom3Map } from './maps/motelRoom3Map';
+import { createShelter1 } from './maps/shelter1';
+import { CloudController, WeatherController } from './controllers';
 
 interface AddedEntity {
 	name: string;
@@ -173,45 +173,6 @@ export class World {
 
 		this.baseTime = newBaseTime;
 		this.updateWorldState();
-	}
-	setWeather(weather: Weather, lock = false) {
-		this.maps.forEach(map => {
-			const cloudControllers = map.controllers.filter(c => c instanceof CloudController) as CloudController[];
-			cloudControllers.forEach(cloudController => {
-				switch (weather) {
-					case Weather.Rain:
-					case Weather.RadStorm:
-						cloudController.setClouds(0);
-						break;
-					default:
-						cloudController.setClouds(5);
-						break;
-				}
-			});
-			Object.assign(map.state, { weather });
-			map.__regions.forEach(region => {
-				region.subClients.forEach(client => {
-					client.mapUpdate(map.state);
-				});
-			});
-		});
-		const weatherController = this.controllers.find(c => c instanceof WeatherController) as WeatherController;
-		if (weatherController) {
-			if (lock) {
-				weatherController.suspend();
-			} else {
-				weatherController.resume();
-			}
-		}
-	}
-	unfreezeTimeInstant(time?: number) {
-		if (this.frozenTime) {
-			this.frozenTime = undefined;
-			if (time) {
-				this.baseTime = time;
-			}
-			this.updateWorldState(true);
-		}
 	}
 	setTile(map: ServerMap, x: number, y: number, type: TileType) {
 		if (!BETA && map.tilesLocked)
@@ -339,7 +300,36 @@ export class World {
 	getPublicMap(mapType:MapIdPublic) {
 		return this.publicMaps[mapType];
 	}
-
+	setWeather(weather: Weather, lock = false) {
+		this.maps.forEach(map => {
+			const cloudControllers = map.controllers.filter(c => c instanceof CloudController) as CloudController[];
+			cloudControllers.forEach(cloudController => {
+				switch (weather) {
+					case Weather.Rain:
+					case Weather.RadStorm:
+						cloudController.setClouds(0);
+						break;
+					default:
+						cloudController.setClouds(5);
+						break;
+				}
+			});
+			Object.assign(map.state, { weather });
+			map.__regions.forEach(region => {
+				region.subClients.forEach(client => {
+					client.mapUpdate(map.state);
+				});
+			});
+		});
+		const weatherController = this.controllers.find(c => c instanceof WeatherController) as WeatherController;
+		if (weatherController) {
+			if (lock) {
+				weatherController.suspend();
+			} else {
+				weatherController.resume();
+			}
+		}
+	}
 	switchToMap(client: IClient, map: ServerMap, x: number, y: number) {
 		if (client.map === map) {
 			DEVELOPMENT && logger.error(`Switching to the same map`);

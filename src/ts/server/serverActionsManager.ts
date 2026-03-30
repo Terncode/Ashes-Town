@@ -26,9 +26,10 @@ import { updateCharacterState } from './characterUtils';
 import { config } from './config';
 import { parseSeason, parseHoliday } from '../common/utils';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
-import { createServices } from './services/clientServices';
+import { ServerConfig } from '../common/adminInterfaces';
 import { IAccount } from '../common/interfaces/dbInterfaces';
-import { ServerConfig, Settings } from '../common/interfaces/settingsInterfaces';
+import { createServices } from './services/clientServices';
+import { Settings } from '../common/interfaces/settingsInterfaces';
 
 async function refreshSettings(account: IAccount) {
 	const a = await Account.findOne({ _id: account._id }, 'settings').exec();

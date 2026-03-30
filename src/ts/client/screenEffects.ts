@@ -176,7 +176,7 @@ export class ScreenEffects {
 			return;
 		}
 
-		const gameTime = this.game.timeUnfrozen;
+		const gameTime = this.game.time;
 
 		const gl = this.game.webgl!.gl;
 		const mergeShader = this.mergeShader;

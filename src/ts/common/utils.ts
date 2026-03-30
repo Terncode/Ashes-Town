@@ -967,3 +967,7 @@ export function timeoutArrRemove<T>(
 export function isServerActuallyOffline(online: boolean, roles?: string[]) {
 	return !(online || ROLES_ALLOW_JOINING_OFFLINE_SERVER.some(e => roles?.includes(e)));
 }
+
+export function missingFunction<T = any>(any: T, ..._args: any[]): T {
+	return any;
+}

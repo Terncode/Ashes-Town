@@ -5,25 +5,20 @@ import {
 	createDefaultButtonActions, actionExpressionDefaultPalette, entityButtonAction, serializeActions, deserializeActions
 } from '../../../client/buttonActions';
 import * as sprites from '../../../generated/sprites';
-import {
-	Eye, Muzzle, ColorExtraSet, ColorExtra, Iris, ExpressionExtra, PonyEye, ButtonAction, Action,
-	ButtonActionSlot,
-	LocaleIndex
-} from '../../../common/interfaces/interfaces';
 import { createExpression, modalMobileFix, readFileAsText } from '../../../client/clientUtils';
 import { ACTION_EXPRESSION_BG, ACTION_EXPRESSION_EYE_COLOR, fillToOutline } from '../../../common/colors';
 import { faLock, faAppleAlt, faHome, faLaughBeam, faComment, faCog, faCogs  } from '../../../client/icons';
-
 import { times, hasFlag } from '../../../common/utils';
 import { PonyTownGame } from '../../../client/game';
 import {CdkDragDrop} from '@angular/cdk/drag-drop';
 import { ActionsCommon } from '../actions-dragdrop/actions-dragdrop';
-import { SettingsService } from '../../services/settingsService';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from './../../../client/localization/langActionsModal';
-import { useLocale } from '../../../common/localization';
 import { saveAs } from '../../../client/saveAs';
+import { Action, ButtonAction, ButtonActionSlot, ColorExtraSet, ExpressionExtra, Eye, Iris, LocaleIndex, Muzzle, PonyEye } from '../../../common/interfaces/interfaces';
+import { useLocale } from '../../../common/localization';
 import { createEyeSprite } from '../../../common/spriteUtils';
+import { SettingsService } from '../../services/settingsService';
+import * as lang from './../../../client/localization/langActionsModal';
 
 function eyeSprite(e: PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
@@ -62,7 +57,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 		.map(n => n[0][0])
 		.map(({ color, colors, mouth }) => ({
 			color, colors, extra: mouth, palettes: [actionExpressionDefaultPalette.colors]
-		} as ColorExtra));
+		} as sprites.ColorExtra));
 	noseFills = [ACTION_EXPRESSION_BG];
 	noseOutlines = [fillToOutline(ACTION_EXPRESSION_BG)];
 	coatFill = ACTION_EXPRESSION_BG;
@@ -88,7 +83,7 @@ export class ActionsModal implements OnInit, OnDestroy {
 		this.updateEmoteAction();
 	}
 	ngOnInit() {
-		this.expressionLock = this.settingsService.account.expressionLock === undefined ? true : !!this.settingsService.account.expressionLock;
+		this.expressionLock = this.settingsService.account.exprLock === undefined ? true : !!this.settingsService.account.exprLock;
 
 		document.body.classList.add('actions-modal-opened');
 		this.game.editingActions = true;
@@ -106,8 +101,8 @@ export class ActionsModal implements OnInit, OnDestroy {
 		this.notify.emit();
 	}
 	ok() {
-		if (this.expressionLock !== this.settingsService.account.expressionLock) {
-			this.settingsService.account.expressionLock = this.expressionLock;
+		if (this.expressionLock !== this.settingsService.account.exprLock) {
+			this.settingsService.account.exprLock = this.expressionLock;
 			this.settingsService.saveAccountSettings(this.settingsService.account);
 		}
 		this.close.emit();

@@ -1,4 +1,4 @@
-import { PONY_WIDTH, PONY_HEIGHT, BLINK_FRAMES} from './ponyUtils';
+import { BLINK_FRAMES} from './ponyUtils';
 import { stand, sneeze, meleeSwing } from '../common/ponyAnimations';
 import {
 	PaletteSpriteBatch, Pony, BodyAnimation, EntityState, SpriteBatch, ExpressionExtra,
@@ -60,6 +60,7 @@ import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { MapType } from '../common/interfaces/commonInterfaces';
 import { setPaletteManager } from '../common/paletteManager';
 import { MELEE_SOUNDS } from '../common/sounds';
+import { PONY_HEIGHT, PONY_WIDTH } from '../common/ponyBounds';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -237,9 +238,8 @@ export function ensurePonyInfoDecoded(pony: Pony) {
 		pony.info = null; // we don't need this after we decode info
 		const wingType = palettePonyInfo.wings && palettePonyInfo.wings.type || 0;
 		pony.animator.variant = wingType === 4 ? 'bug' : '';
-		pony.ponyState.blushColor = palettePonyInfo.unlockBlushColor ? palettePonyInfo.blushColorValue :
-			blushColor(palettePonyInfo.coatPalette.colors[1]);
-		pony.magicColor = withAlpha(palettePonyInfo.magicColorValue, MAGIC_ALPHA);
+		pony.ponyState.blushColor = blushColor(pony.__palettePonyInfo.coatPalette.colors[1]);
+		pony.magicColor = withAlpha(pony.__palettePonyInfo.magicColorValue, MAGIC_ALPHA);
 	}
 
 	return pony.__palettePonyInfo!;
@@ -932,10 +932,10 @@ const wingsOpenTypeOverrides: { [key: number]: number[] } = {
 
 function updateWingOverride(state: PonyState, pony: Pony, flying: boolean,
 	paletteInfo: PalettePonyInfo | undefined, delta: number) {
-	if (paletteInfo && (paletteInfo.wings?.type || paletteInfo?.wingRight)) {
+	if (paletteInfo && (paletteInfo.wings?.type || paletteInfo?.rightAlarAppendage)) {
 		const wingLeftPattern = wingsOpenTypeOverrides[paletteInfo.wings?.type || 0] ||
 			wingOpenDefaultPattern;
-		const wingRightPattern = wingsOpenTypeOverrides[paletteInfo.wingRight?.type || 0] ||
+		const wingRightPattern = wingsOpenTypeOverrides[paletteInfo.rightAlarAppendage?.type || 0] ||
 			wingOpenDefaultPattern;
 		const shouldAnimate = (pony.state & EntityState.OpenedWings) !== 0 && !flying;
 		if (shouldAnimate || state.wingFrameOverride || state.wingFrameRightOverride) {

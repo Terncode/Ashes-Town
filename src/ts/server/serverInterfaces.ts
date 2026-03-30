@@ -267,7 +267,6 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 	permaHides: Set<string>;
 	lastSwap: number;
 	lastMapLoadOrSave: number;
-	cancelTransfer?: () => void;
 
 	// last state
 	safeX: number;

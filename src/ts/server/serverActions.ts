@@ -2,16 +2,15 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, WallType, ServerFlags, RoleState, IntractableInterfaceType,
-	QueryObject,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, IntractableInterfaceType,
 } from '../common/interfaces/interfaces';
-import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, KEEP_ALIVE_SECURITY_DELAY,
-	SECOND, DAY, YEAR, RESPAWN_TIME, MAX_HEALTH, RESPAWN_DANGER } from '../common/constants';
+import { ServerConfig } from '../common/adminInterfaces';
+import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, DAY, MAX_HEALTH, RESPAWN_DANGER, RESPAWN_TIME, SECOND, YEAR } from '../common/constants';
+import * as entities from '../common/entities';
 import {
 	toInt, formatDuration, includes, clamp, hasFlag, distanceXY, computeFriendsCRC, removeItem,
 	fromNow, distance, randomPoint, sample, empty
 } from '../common/utils';
-import * as entities from '../common/entities';
 import { IClient, IgnorePlayer, FindClientByEntityId, AccountService,
 	GetSettings, PartyPVPState } from './serverInterfaces';
 import { getModInfo } from './accountUtils';
@@ -35,24 +34,24 @@ import { toFriendOnline } from './services/friends';
 import { setupCamera } from '../common/camera';
 import { swapCharacter } from './characterUtils';
 import { createAnEntity } from '../common/entities';
-import { trade } from './trade';
+import * as moment from  'moment';
 import { isDrunk } from '../common/entities/entityUtils';
-import { banMessage } from '../common/admin/adminUtils';
-import * as moment from 'moment';
-import { pickableInteraction } from './pickableIntractable';
+import { WallType, ServerFlags, RoleState, QueryObject } from '../common/interfaces/interfaces';
+import { toScreenX, toScreenY } from '../common/positionUtils';
+import { getTile } from '../common/tileUtils';
+import { holdWeapons, isMeleeWeapon } from '../common/weapons';
+import { entitySerialization } from './entitySerializer/entitySerialization';
+import { lBanMessageText } from './localization/langServerActions';
+import { ServerServices } from './services/clientServices';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop,
 	inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
-import { warpInteraction } from '../common/warp';
-import { lBanMessageText } from './localization/langServerActions';
-import { decodePlayerTradeDeal, decodeTradeHash } from '../common/encoders/userInteractable';
-import { holdWeapons, isMeleeWeapon } from '../common/weapons';
-import { getTile } from '../common/tileUtils';
-import { ServerServices } from './services/clientServices';
-import { ServerConfig } from '../common/interfaces/settingsInterfaces';
+import { decodeTradeHash, decodePlayerTradeDeal } from '../common/encoders/userInteractable';
 import { AuditLogAction } from '../common/interfaces/adminInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
-import { toScreenX, toScreenY } from '../common/positionUtils';
-import { entitySerialization } from './entitySerializer/entitySerialization';
+import { warpInteraction } from '../common/warp';
+import { pickableInteraction } from './pickableIntractable';
+import { trade } from './trade';
+import { banMessage } from '../common/admin/adminUtils';
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -85,6 +84,7 @@ export class ServerActions implements IServerActions, SocketServer {
 	constructor(
 		private readonly client: IClient,
 		private readonly world: World,
+		private readonly serverServices: ServerServices,
 		private readonly getSettings: GetSettings,
 		private readonly server: ServerConfig,
 		private readonly chatSay: Say,
@@ -94,6 +94,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		private readonly findClientByEntityId: FindClientByEntityId,
 	) {
 	}
+
 	private get account() {
 		return this.client.account;
 	}
@@ -548,6 +549,27 @@ export class ServerActions implements IServerActions, SocketServer {
 			{ id: 'c', info: OFFLINE_PONY, name: 'Molly', active: false },
 		];
 	}
+	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32] })
+	expression(expression: number) {
+		validateNumber(expression, 'expression');
+		this.updateLastAction();
+
+		if (this.client.isSwitchingMap || this.client.dead) {
+			return;
+		}
+		const drunk = exprLock(this.client) ? isDrunk(getDrunkenness(this.client)) : false;
+		if (drunk) return;
+
+		const expr = decodeExpression(expression);
+		const cancellable = !!expr && isCancellableExpression(expr);
+
+		if (cancellable) {
+			setEntityExpression(this.pony, expr, 0, true);
+		} else {
+			this.pony.exprPermanent = expr;
+			setEntityExpression(this.pony, undefined, 0);
+		}
+	}
 	@Method({ promise: true, binary: [Bin.I8, Bin.I8, Bin.I32, Bin.U8Array] })
 	async interactInterface(type: IntractableInterfaceType, intractableId: number, id: number, dataBuffer: Uint8Array): Promise<void> {
 		validateNumber(type, 'type');
@@ -608,28 +630,6 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 
 	}
-
-	@Method({ rateLimit: '2/s', serverRateLimit: '4/s', binary: [Bin.U32] })
-	expression(expression: number) {
-		validateNumber(expression, 'expression');
-		this.updateLastAction();
-
-		if (this.client.isSwitchingMap || this.client.dead) {
-			return;
-		}
-		const drunk = exprLock(this.client) ? isDrunk(getDrunkenness(this.client)) : false;
-		if (drunk) return;
-
-		const expr = decodeExpression(expression);
-		const cancellable = !!expr && isCancellableExpression(expr);
-
-		if (cancellable) {
-			setEntityExpression(this.pony, expr, 0, true);
-		} else {
-			this.pony.exprPermanent = expr;
-			setEntityExpression(this.pony, undefined, 0);
-		}
-	}
 	@Method({ rateLimit: '3/s', binary: [Bin.U32, Bin.U8, Bin.Obj] })
 	playerAction(entityId: number, action: PlayerAction, param: unknown) {
 		validateNumber(entityId, 'entityId');
@@ -682,6 +682,7 @@ export class ServerActions implements IServerActions, SocketServer {
 				break;
 			case PlayerAction.RemoveFriend:
 				this.serverServices.services.friends.remove(this.client, target);
+				break;
 				break;
 			case PlayerAction.TransferMoney:
 				validateNumber(param as number, 'param');

@@ -8,10 +8,9 @@
 		fa-icon.resize-icon([icon]="resizeIcon")
 		.chat-log-tabs
 			a.link-plain.chat-log-tab(#localTab tabindex (click)="switchTab('local')")
-				| {{getLang(lang.lLocal)}}
+				| Local
 			a.link-plain.chat-log-tab(#friendsTab tabindex (click)="switchTab('friends')")
 				| Friends
-				| {{getLang(lang.lPersonal)}}
 			a.link-plain.chat-log-tab(#partyTab tabindex (click)="switchTab('party')")
 				| {{getLang(lang.lParty)}}
 			a.link-plain.chat-log-tab(#whisperTab tabindex (click)="switchTab('whisper')")

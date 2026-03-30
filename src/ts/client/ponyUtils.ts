@@ -3,7 +3,9 @@
 import { range, dropRight, compact, max, zip } from 'lodash';
 import {
 	Eye, Iris, Muzzle, ExpressionExtra, Sprite, ColorExtraSets, ColorExtra,
-	ColorExtraSet, Pony, BrowserSettings, EntityWorldState, PonyObject
+	ColorExtraSet, Pony, BrowserSettings, EntityWorldState, PonyObject,
+	PonyInfoBase,
+	SpriteSetBase
 } from '../common/interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import { HEAD_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS } from '../common/offsets';
@@ -13,8 +15,6 @@ import { Season, Holiday } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
 import { PonyState } from '../common/ponyHelpers';
 
-export const PONY_WIDTH = 80;
-export const PONY_HEIGHT = 70;
 export const BLINK_FRAMES = [2, 6, 6, 4, 2];
 export const SLEEVED_ACCESSORIES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 export const SLEEVED_BACK_ACCESSORIES = [5, 6];
@@ -90,6 +90,16 @@ function createCompleteSets(sets: Sets, frameCount: number): Sets {
 	}
 
 	return result;
+}
+
+export function canFly(info: PonyInfoBase<any, SpriteSetBase>) {
+	const type = info.wings && info.wings.type || 0;
+	return type > 0;
+}
+
+export function canMagic(info: PonyInfoBase<any, SpriteSetBase>) {
+	const type = info.horn && info.horn.type || 0;
+	return type === 1 || type === 2 || type === 3 || type === 14;
 }
 
 export function flipIris(iris: Iris): Iris {

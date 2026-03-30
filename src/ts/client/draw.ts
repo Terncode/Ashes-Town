@@ -21,7 +21,7 @@ import { drawTiles, drawTilesNew, drawTilesDebugInfo,
 	waterHeight, getTile, isFullyInWater, isInWaterAt, isOnIceAt } from '../common/tileUtils';
 import { withAlpha, withAlphaFloat } from '../common/color';
 import { timeStart, timeEnd } from '../common/timing';
-import { empty, hasFlag, point, sample } from '../common/utils';
+import { empty, hasFlag, missingFunction, sample } from '../common/utils';
 import { hasFeatureFlag } from './clientUtils';
 import { createAnEntity, fog, item, rain } from '../common/entities';
 import { PonyTownGame } from './game';
@@ -38,16 +38,15 @@ import { Season, Weather } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
 import { compact } from 'lodash';
 import { PlayingSound } from './audio/playingSound';
-
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
-function drawEntities(
-	batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions
-) {
+
+function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions) {
 	const entities = map.__entitiesDrawable;
 	const drawHidden = options.__drawHidden;
 	let entitiesDrawn = 0;
 	let playerDrawn = false;
 	let depthStep = 1.0 / entities.length;
+
 	for (let entity of entities) {
 		if (isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			const depth = depthStep * entitiesDrawn;
@@ -103,6 +102,81 @@ function drawEntities(
 				}
 			}
 		}
+	}
+
+	return entitiesDrawn;
+}
+
+export function drawMap(
+	batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, player: Pony,
+	options: DrawOptions, tileSets: TileSets, selectedEntities: Entity[],
+) {
+	TIMING && timeStart('forEachRegion');
+	batch.depth = 1.0;
+	if (BETA && options.engine === Engine.Whiteness) {
+		batch.drawRect(WHITE, 0, 0, toScreenX(map.width), toScreenY(map.height));
+	} else if (BETA && options.engine === Engine.LayeredTiles) {
+		forEachRegion(map, region => drawTilesNew(batch, region, camera, map, tileSets, options));
+	} else {
+		forEachRegion(map, region => drawTiles(batch, region, camera, map, tileSets, options));
+	}
+	TIMING && timeEnd();
+
+	TIMING && timeStart('sortEntities');
+	sortEntities(map.__entitiesDrawable);
+	TIMING && timeEnd();
+
+	TIMING && timeStart('drawEntities');
+	const entitiesDrawn = drawEntities(batch, player, map, camera, options);
+	batch.depth = 1.0;
+	TIMING && timeEnd();
+
+	if (BETA || TOOLS || hasFeatureFlag('editor')) {
+		if (options.__debug.pathFinderGrid) {
+			const region = sample(map.__regions.filter(r => r && r.pathFinderNodes[0] === PathColliderNode.Empty))!;
+			if (region) {
+				for (let y = region.y * REGION_SIZE; y < region.y * REGION_SIZE + REGION_SIZE; y += PATH_FINDER_NODES_STEP) {
+					for (let x = region.x * REGION_SIZE; x < region.x * REGION_SIZE + REGION_SIZE; x += PATH_FINDER_NODES_STEP) {
+						getRegionPathFinderNode(x, y, map);
+					}
+				}
+			}
+		}
+		forEachRegion(map, region => drawTilesDebugInfo(batch, region, camera, options));
+	}
+
+	if (BETA && options.__debug.showHelpers) {
+		drawEntityHelpers(batch, map, options);
+	}
+
+	if (BETA || hasFeatureFlag('editor')) {
+		for (const entity of selectedEntities) {
+			drawBoundsOutline(batch, entity, getAnyBounds(entity), SELECTED_ENTITY_BOUNDS, 2);
+		}
+	}
+
+	if (BETA && options.__debug.showHelpers) {
+		drawOutlineRect(batch, PURPLE, getInteractBounds(player));
+		drawOutlineRect(batch, 0xff000066, getSitOnBounds(player));
+		const hitBox = getHitboxBounds(player.x, player.y, player.state, player.hold);
+		if (hitBox) {
+			drawOutlineRect(batch, GREEN, hitBox.hitbox);
+			batch.drawRect(RED, hitBox.anchor.x - 2, hitBox.anchor.y - 2, 4, 4);
+		}
+	}
+
+	if (BETA && options.__debug.showColliderMap) {
+		drawDebugCollider(batch, map, camera);
+		batch.drawRect(PURPLE, toScreenX(player.x) - 1, toScreenY(player.y), 3, 1);
+		batch.drawRect(PURPLE, toScreenX(player.x), toScreenY(player.y) - 1, 1, 3);
+	}
+
+	if (BETA && options.__debug.showHeightmap) {
+		drawDebugInWater(batch, map, camera);
+	}
+
+	if (BETA && options.__debug.showWalkableMap) {
+		drawDebugWalkable(batch, map, camera);
 	}
 
 	return entitiesDrawn;
@@ -172,91 +246,11 @@ export function hasLightSprite(entity: Entity) {
 	}
 }
 
-export function drawMap(
-	batch: PaletteSpriteBatch, map: WorldMap, camera: Camera, player: Pony,
-	options: DrawOptions, tileSets: TileSets, selectedEntities: Entity[]
-) {
-	TIMING && timeStart('forEachRegion');
-	batch.depth = 1.0;
-	if (BETA && options.engine === Engine.Whiteness) {
-		batch.drawRect(WHITE, 0, 0, toScreenX(map.width), toScreenY(map.height));
-	} else if (BETA && options.engine === Engine.LayeredTiles) {
-		forEachRegion(map, region => drawTilesNew(batch, region, camera, map, tileSets, options));
-	} else {
-		forEachRegion(map, region => drawTiles(batch, region, camera, map, tileSets, options));
-	}
-	TIMING && timeEnd();
-
-	TIMING && timeStart('sortEntities');
-	sortEntities(map.__entitiesDrawable);
-	TIMING && timeEnd();
-
-	TIMING && timeStart('drawEntities');
-	const entitiesDrawn = drawEntities(
-		batch, player, map, camera, options
-	);
-	batch.depth = 1.0;
-	TIMING && timeEnd();
-
-	if (BETA || TOOLS || hasFeatureFlag('editor')) {
-		if (options.__debug.pathFinderGrid) {
-			const region = sample(map.__regions.filter(r => r && r.pathFinderNodes[0] === PathColliderNode.Empty))!;
-			if (region) {
-				for (let y = region.y * REGION_SIZE; y < region.y * REGION_SIZE + REGION_SIZE; y += PATH_FINDER_NODES_STEP) {
-					for (let x = region.x * REGION_SIZE; x < region.x * REGION_SIZE + REGION_SIZE; x += PATH_FINDER_NODES_STEP) {
-						getRegionPathFinderNode(x, y, map);
-					}
-				}
-			}
-		}
-		forEachRegion(map, region => drawTilesDebugInfo(batch, region, camera, options));
-	}
-
-	if (BETA && options.__debug.showHelpers) {
-		drawDebugHelpers(batch, map.entities, options);
-	}
-
-	if (BETA || hasFeatureFlag('editor')) {
-		for (const entity of selectedEntities) {
-			drawBoundsOutline(batch, entity, getAnyBounds(entity), SELECTED_ENTITY_BOUNDS, 2);
-		}
-	}
-
-	if (BETA && options.__debug.showHelpers) {
-		drawOutlineRect(batch, PURPLE, getInteractBounds(player));
-		drawOutlineRect(batch, 0xff000066, getSitOnBounds(player));
-		const hitBox = getHitboxBounds(player.x, player.y, player.state, player.hold);
-		if (hitBox) {
-			drawOutlineRect(batch, GREEN, hitBox.hitbox);
-			batch.drawRect(RED, hitBox.anchor.x - 2, hitBox.anchor.y - 2, 4, 4);
-		}
-	}
-
-	if (BETA && options.__debug.showColliderMap) {
-		drawDebugCollider(batch, map, camera);
-		batch.drawRect(PURPLE, toScreenX(player.x) - 1, toScreenY(player.y), 3, 1);
-		batch.drawRect(PURPLE, toScreenX(player.x), toScreenY(player.y) - 1, 1, 3);
-	}
-
-	if (BETA && options.__debug.showHeightmap) {
-		drawDebugInWater(batch, map, camera);
-	}
-
-	if (BETA && options.__debug.showWalkableMap) {
-		drawDebugWalkable(batch, map, camera);
-	}
-
-	return entitiesDrawn;
-}
-
-// debug
-
-function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options: DrawOptions) {
-	if (BETA || MAPDEV) {
-	}
+function drawEntityHelpers(batch: PaletteSpriteBatch, map: WorldMap, options: DrawOptions) {
 	if (BETA || MAPDEV) {
 		const textColor = 0x000000b2;
 		const show = options.__debug;
+		const regions = map.__regions;
 
 		for (const region of regions) {
 			if (!region) {
@@ -283,18 +277,18 @@ function drawDebugHelpers(batch: PaletteSpriteBatch, entities: Entity[], options
 							const y2 = y + collider.y + collider.h;
 							batch.drawRect(collider.tall ? RED : HOTPINK, x1, y1, x2 - x1, y2 - y1);
 						}
+					}
 				}
-		}
 
 				batch.globalAlpha = 1;
 				batch.drawRect(BLACK, toScreenX(e.x), toScreenY(e.y), 1, 1); // anchor
+
 				if (show.id) {
 					drawPixelText(batch, toScreenX(e.x) + 2, toScreenY(e.y) + 2, textColor, e.id.toFixed());
 				}
 
+			}
 		}
-
-
 	}
 }
 
@@ -491,7 +485,7 @@ export function drawDebugGraph(game: PonyTownGame) {
 				const x =    startX + Math.round(i / debugArray.length * width);
 				const y =    startY + height - Math.round((debugArray.index(i) / max || 0) * height);
 				const preY = startY + height - Math.round((debugArray.index(i - 1) / max || 0) * height);
-				spriteBatch.drawLine(color, preX, preY, x, y);
+				missingFunction(color, preX, preY, x, y);
 			}
 		};
 		const debug = game.debugObj!;

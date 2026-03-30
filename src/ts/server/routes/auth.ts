@@ -8,7 +8,7 @@ import { BannedMuted, AccountFlags } from '../../common/interfaces/adminInterfac
 import { Account, Origin } from '../db';
 import { limit, auth as authRequest, wrap } from '../requestUtils';
 import { CreateAccountOptions, findOrCreateAccount, SuspiciousCheckers,
-	getAccountAlertMessage, isDiscordAccountNew, logYoungDiscordAccount } from '../accountUtils';
+	getAccountAlertMessage } from '../accountUtils';
 import { createFromRequest, createReporter } from '../reporter';
 import { logger, logServer, logSystem } from '../logger';
 import { providers, getProfile } from '../oauth';
@@ -289,26 +289,7 @@ export function authRoutes(
 		}
 
 		passport.use(id, new strategy(options, (req, _accessToken, _refreshToken, oauthProfile, callback) => {
-			if (id === 'steam') {
-				// It looks like steam passports is return us arguments in wrong order
-				// Added arg compatibility remapping to make it work
-
-				// original (req, _accessToken, _refreshToken, oauthProfile, callback) =>
-				// steam (req, identifier, profile, done) =>
-				
-				callback = oauthProfile as any;
-				oauthProfile = _refreshToken as any;
-			}
-
 			const profile = getProfile(id, oauthProfile);
-			if (profile.provider === 'discord' && isDiscordAccountNew(profile)) {
-				if (settings.verboseLogging) {
-					logYoungDiscordAccount(server, profile, req.user as IAccount);
-				}
-
-				// callback(new UserError('This discord account is too new', {log: 'account signin blocked because discord is too new'}), null);
-				// return;
-			}
 
 			signInOrSignUp(req, profile)
 				.then(account => {

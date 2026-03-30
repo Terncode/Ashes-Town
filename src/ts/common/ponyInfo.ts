@@ -1,10 +1,11 @@
 import * as sprites from '../generated/sprites';
 import { releasePalette } from '../graphics/paletteManager';
 import {
-	PonyInfo, SpriteSet, PalettePonyInfo, PaletteSpriteSet, PaletteManager, Palette, ColorExtraSets, PonyInfoBase,
-	PonyInfoNumber, ColorExtra
+	PonyInfo, SpriteSet, PalettePonyInfo, PaletteSpriteSet, PaletteManager, Palette, PonyInfoBase,
+	PonyInfoNumber
 } from './interfaces/interfaces';
-import { toInt, array, includes, att, cloneDeep, clamp } from './utils';
+import { toInt, array, includes, att, clamp, cloneDeep, missingFunction } from './utils';
+import { SPRITE_SET_COLORS, CM_SIZE } from './constants';
 import { parseColorFast, colorToHexRGB, darkenForOutline, parseColor, makeTransparent, getAlpha } from './color';
 import { BLACK, fillToOutline, fillToOutlineColor, WHITE, TRANSPARENT, fillToOutlineWithDarkenAlpha, fillToOutlineAlpha } from './colors';
 import {
@@ -15,25 +16,25 @@ import { mockPaletteManager } from './paletteManager';
 
 const FILLS = ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '8a3d34'];
 
-const frontHooves = sprites.frontLegHooves[1] as ColorExtraSets;
-const backHooves = sprites.backLegHooves[1] as ColorExtraSets;
-const frontLegAccessories = sprites.frontLegAccessories[1] as ColorExtraSets;
-const backLegAccessories = sprites.backLegAccessories[1] as ColorExtraSets;
-const frontLegExtraAccessories = sprites.frontLegExtraAccessories[1] as ColorExtraSets;
-const frontLegArmorAccessories = sprites.frontLegArmorAccessories[1] as ColorExtraSets;
-const bottomFrontLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] as ColorExtraSets;
-const backLegArmorAccessories = sprites.frontLegArmorAccessories[1] as ColorExtraSets;
-const bottomBackLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] as ColorExtraSets;
-const frontLegSleeves = sprites.frontLegSleeves[1] as ColorExtraSets;
-const backLegSleeves = sprites.backLegSleeves[1] as ColorExtraSets;
-const waistGunAccessories = sprites.waistGunAccessories[1] as ColorExtraSets;
+const frontHooves = sprites.frontLegHooves[1] as sprites.ColorExtraSets;
+const backHooves = sprites.backLegHooves[1] as sprites.ColorExtraSets;
+const frontLegAccessories = sprites.frontLegAccessories[1] as sprites.ColorExtraSets;
+const backLegAccessories = sprites.backLegAccessories[1] as sprites.ColorExtraSets;
+const frontLegExtraAccessories = sprites.frontLegExtraAccessories[1] as sprites.ColorExtraSets;
+const frontLegArmorAccessories = sprites.frontLegArmorAccessories[1] as sprites.ColorExtraSets;
+const bottomFrontLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] as sprites.ColorExtraSets;
+const backLegArmorAccessories = sprites.frontLegArmorAccessories[1] as sprites.ColorExtraSets;
+const bottomBackLegArmorAccessories = sprites.bottomFrontLegArmorAccessories[1] as sprites.ColorExtraSets;
+const frontLegSleeves = sprites.frontLegSleeves[1] as sprites.ColorExtraSets;
+const backLegSleeves = sprites.backLegSleeves[1] as sprites.ColorExtraSets;
+const waistGunAccessories = sprites.waistGunAccessories[1] as sprites.ColorExtraSets;
 //const waistAccessories = sprites.waistAccessories[1] as ColorExtraSets;
 
 type Arr<T> = (T | undefined)[] | undefined;
 type PonyInfoGeneric<T> = PonyInfoBase<T, SpriteSet<T>>;
 
 export function spriteSet(type: number, lockFirstFill = true, fill = 'ffd700', otherFills = FILLS): SpriteSet<string> {
-	if (otherFills.length !== (MAX_COLORS - 1))
+	if (otherFills.length !== (SPRITE_SET_COLORS - 1))
 		throw new Error('Invalid fills count');
 
 	const fills = [fill, ...otherFills];
@@ -43,8 +44,8 @@ export function spriteSet(type: number, lockFirstFill = true, fill = 'ffd700', o
 		pattern: 0,
 		fills,
 		outlines,
-		lockFills: [lockFirstFill, ...array(MAX_COLORS - 1, false)],
-		lockOutlines: array(MAX_COLORS, true),
+		lockFills: [lockFirstFill, ...array(SPRITE_SET_COLORS - 1, false)],
+		lockOutlines: array(SPRITE_SET_COLORS, true),
 	};
 }
 
@@ -61,50 +62,42 @@ export function createDefaultPony(): PonyInfo {
 	return pony;
 }
 
+const PATTERN_FILLS = ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff'];
+
 export function createBasePony(): PonyInfo {
 	return syncLockedPonyInfo({
-		head: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
-		extraFaceMarkings: spriteSet(0, true, 'ffffffff', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
-		nose: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
-		ears: spriteSet(0, true, 'ff0000'),
-		horn: spriteSet(0, true, 'ff0000'),
-		wings: spriteSet(0, true, 'ff0000'),
-		frontHooves: spriteSet(0, false, 'ffa500', ['ffff00', '32cd32', 'da70d6', 'dc143c', '7fffd4']),
-		frontHooves: spriteSet(0, true, 'ffa500'),
-		frontHoovesRight: spriteSet(0, true, 'ffa500'),
-		unlockFrontHooves: false,
-		backHooves: spriteSet(0, true, 'ffa500'),
-		backHoovesRight: spriteSet(0, true, 'ffa500'),
-		unlockBackHooves: false,
-		frontLegRight: spriteSet(0, true, 'ff0000'),
-		backLegRight: spriteSet(0, true, 'ff0000'),
-		matchFrontLegsPatterns: false,
-		matchBackLegsPatterns: false,
+		head: spriteSet(0, true, 'ff0000', PATTERN_FILLS),
+		nose: spriteSet(0, true, 'ff0000', PATTERN_FILLS),
+		ears: spriteSet( 0, true, 'ff0000' ),
+		horn: spriteSet( 0, true, 'ff0000' ),
+		wings: spriteSet( 0, true, 'ff0000' ),
+		frontHooves: spriteSet( 0, false, 'ffa500', [ 'ffff00', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff' ] ),
+		backHooves: spriteSet( 0, true, 'ffa500' ),
 
-		mane: spriteSet(0, false),
-		backMane: spriteSet(0),
-		tail: spriteSet(0),
-		facialHair: spriteSet(0),
+		mane: spriteSet( 0, false ),
+		backMane: spriteSet( 0 ),
+		tail: spriteSet( 0 ),
+		facialHair: spriteSet( 0 ),
 		masks: spriteSet(0, false, 'ee82ee', ['1e90ff', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '8a3d34']),
 
-		headAccessory: spriteSet(0, false, 'ee82ee'),
-		earAccessory: spriteSet(0, false, '808080'),
-		faceAccessory: spriteSet(0, false, 'ee82ee'),
-		neckAccessory: spriteSet(0, false, 'ee82ee'),
-		frontLegAccessory: spriteSet(0, false, 'ee82ee'),
-		backLegAccessory: spriteSet(0, false, 'ee82ee'),
-		frontLegExtraAccessory: spriteSet(0, false, '04ff04'),
-		frontLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
-		bottomFrontLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
-		backLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
-		bottomBackLegArmorAccessory: spriteSet(0, false, 'ee82ee'),
-		frontLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
-		backLegAccessoryRight: spriteSet(0, false, 'ee82ee'),
-		frontLegExtraAccessoryRight: spriteSet(0, false, 'ee82ee'),
-		frontLegArmorAccessoryRight: spriteSet(0, false, 'ee82ee'),
-		bottomFrontLegArmorAccessoryRight: spriteSet(0, false, 'ee82ee'),
-		backLegArmorAccessoryRight: spriteSet(0, false, 'ee82ee'),
-		bottomBackLegArmorAccessoryRight: spriteSet(0, false, 'ee82ee'),
+		headAccessory: spriteSet( 0, false, 'ee82ee' ),
+		earAccessory: spriteSet( 0, false, '808080' ),
+		faceAccessory: spriteSet( 0, false, 'ee82ee' ),
+		neckAccessory: spriteSet( 0, false, 'ee82ee' ),
+		frontLegAccessory: spriteSet( 0, false, 'ee82ee' ),
+		backLegAccessory: spriteSet( 0, false, 'ee82ee' ),
+		frontLegExtraAccessory: spriteSet( 0, false, '04ff04' ),
+		frontLegArmorAccessory: spriteSet( 0, false, 'ee82ee' ),
+		bottomFrontLegArmorAccessory: spriteSet( 0, false, 'ee82ee' ),
+		backLegArmorAccessory: spriteSet( 0, false, 'ee82ee' ),
+		bottomBackLegArmorAccessory: spriteSet( 0, false, 'ee82ee' ),
+		frontLegAccessoryRight: spriteSet( 0, false, 'ee82ee' ),
+		backLegAccessoryRight: spriteSet( 0, false, 'ee82ee' ),
+		frontLegExtraAccessoryRight: spriteSet( 0, false, 'ee82ee' ),
+		frontLegArmorAccessoryRight: spriteSet( 0, false, 'ee82ee' ),
+		bottomFrontLegArmorAccessoryRight: spriteSet( 0, false, 'ee82ee' ),
+		backLegArmorAccessoryRight: spriteSet( 0, false, 'ee82ee' ),
+		bottomBackLegArmorAccessoryRight: spriteSet( 0, false, 'ee82ee' ),
 		lockBackLegAccessory: true,
 		unlockFrontLegAccessory: false,
 		unlockBackLegAccessory: false,
@@ -115,27 +108,13 @@ export function createBasePony(): PonyInfo {
 		unlockBottomBackLegArmorAccessory: false,
 		backAccessory: spriteSet(0, false, 'ee82ee'),
 		waistAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
-		waistAccessoryRight: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
-		matchWaistAccessories: true,
-
-		waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
-		waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '4f4f4f', '222222', '8a3d34', '4f4f4f', '8a3d34']),
-		bodyExtras: spriteSet(0, true, 'ff0000', ['800000', '32cd32', 'da70d6', 'dc143c', '7fffd4', 'ffff00', '0000ff']),
-
-		chestAccessory: {
-			...spriteSet(0, false, '365b7e'),
-			pattern: 1,
-			fills: ['365b7e', 'bfb34e', 'bfb34e', 'da70d6', 'dc143c', '7fffd4', 'ffff00'],
-		},
-		sleeveAccessory: spriteSet(0, true, '365b7e'),
-		sleeveAccessoryRight: spriteSet(0, true, '365b7e'),
-		unlockSleeves: false,
+		chestAccessory: spriteSet(0, false, 'ee82ee'),
+		sleeveAccessory: spriteSet(0, true, 'ee82ee'),
 		backLegSleeves: spriteSet(0, true, 'ee82ee'),
 		extraAccessory: {
 			...spriteSet(0, true, 'ff0000', ['daa520', 'ffd700', 'ffd700', 'ffd700', 'ffd700', 'ffff00', '8a3d34']),
 			lockFills: array(5, true),
 		},
-
 		coatFill: 'ff0000',
 		coatOutline: '8b0000',
 		lockCoatOutline: true,
@@ -172,6 +151,36 @@ export function createBasePony(): PonyInfo {
 		faceAccAboveMask: false,
 		hasExtraFaceMarkings: false,
 		showEarsWithHat: true,
+
+		primaryTorsoRegion: spriteSet(0, true, 'ff0000'),
+		extraFaceMarkings: spriteSet(0, true, 'ffffffff', PATTERN_FILLS),
+		frontHoovesRight: spriteSet(0, true, 'ffa500'),
+		unlockFrontHooves: false,
+		matchWaistAccessories: true,
+		waistAccessoryRight: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', 'c37850', '313131', '42486f', '8a3d34']),
+		waistBattleAccessory: spriteSet(0, false, '95856f', ['674b43', '4f4f4f', '525252', '222222', '8a3d34', '4f4f4f', '4f4f4f']),
+		waistGunAccessory: spriteSet(0, false, '915d00', ['443834', '4f4f4f', '4f4f4f', '222222', '8a3d34', '4f4f4f', '8a3d34']),
+		sleeveAccessoryRight: spriteSet(0, true, '365b7e'),
+		bodyExtras: spriteSet(0, true, 'ff0000', PATTERN_FILLS),
+
+		matchFrontLegsPatterns: false,
+		matchBackLegsPatterns: false,
+		unlockSleeves: false,
+		separateWings: false,
+		separateEars: false,
+		sameLegPatterns: false,
+		rightAlarAppendage: spriteSet(0, true, 'ff0000'),
+		posteriorLocomotorAppendages: spriteSet(0, true, 'ff0000'),
+		melaninHemoglobinBlend: 'ff89ae',
+
+		anteriorLocomotorAppendages: spriteSet(0, true, 'ff0000'),
+		rightAuricularRegion: spriteSet(0, true, 'ff0000'),
+		frontLegRight: spriteSet(0, true, 'ff0000'),
+		backLegRight: spriteSet(0, true, 'ff0000'),
+		backHoovesRight: spriteSet(0, true, 'ffa500'),
+
+		unlockBackHooves: false,
+		unlockMelaninHemoglobinBlend: false,
 	});
 }
 
@@ -309,8 +318,6 @@ function syncLockedBasePonyInfo<T>(
 		info.coatOutline = fillToOutline(info.coatFill);
 	}
 
-		info.frontLegRight = frontToBackLegsSet(info.frontLegs);
-		info.backLegRight = frontToBackLegsSet(info.frontLegs);
 	if (info.lockEyes) {
 		info.eyeOpennessLeft = info.eyeOpennessRight;
 	}
@@ -327,29 +334,20 @@ function syncLockedBasePonyInfo<T>(
 		info.eyelashColorLeft = info.eyelashColor;
 	}
 
-	if (!info.unlockFrontHooves) {
-		info.frontHoovesRight = info.frontHooves ? cloneSpriteSet(info.frontHooves) : undefined;
-	}
-	if (!info.unlockBackHooves) {
-		info.backHoovesRight = info.backHooves ? cloneSpriteSet(info.backHooves) : undefined;
-	}
-
+	syncLockedSpriteSet<T>(info.primaryTorsoRegion, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	transparentinize(info.extraFaceMarkings, makeTransparent, fillToOutline, getAlpha, defaultColor);
 	syncLockedSpriteSet<T>(info.nose, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.ears, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.rightAuricularRegion, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.rightAlarAppendage, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.horn, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.wings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.frontHooves, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.frontHoovesRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(
 		info.backHooves, customOutlines, fillToOutline, getBaseFill(info.frontHooves), getBaseOutline(info.frontHooves));
-	syncLockedSpriteSet<T>(
-		info.backHoovesRight, customOutlines, fillToOutline, getBaseFill(info.backHooves), getBaseOutline(info.backHooves));
-	syncLockedSpriteSet<T>(info.frontLegRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
-	syncLockedSpriteSet<T>(info.backLegRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
-	syncLockedSpriteSet<T>(info.bodyExtras, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 
 	syncLockedSpriteSet<T>(info.mane, customOutlines, fillToOutline);
 
@@ -392,8 +390,8 @@ function syncLockedBasePonyInfo<T>(
 			pattern: 0,
 			fills: [],
 			outlines: [],
-			lockFills: array(MAX_COLORS, true),
-			lockOutlines: array(MAX_COLORS, true),
+			lockFills: array(SPRITE_SET_COLORS, true),
+			lockOutlines: array(SPRITE_SET_COLORS, true),
 		};
 	}
 
@@ -403,8 +401,8 @@ function syncLockedBasePonyInfo<T>(
 			pattern: 0,
 			fills: [],
 			outlines: [],
-			lockFills: array(MAX_COLORS, true),
-			lockOutlines: array(MAX_COLORS, true),
+			lockFills: array(SPRITE_SET_COLORS, true),
+			lockOutlines: array(SPRITE_SET_COLORS, true),
 		};
 	}
 
@@ -414,8 +412,8 @@ function syncLockedBasePonyInfo<T>(
 			pattern: 0,
 			fills: [],
 			outlines: [],
-			lockFills: array(MAX_COLORS, true),
-			lockOutlines: array(MAX_COLORS, true),
+			lockFills: array(SPRITE_SET_COLORS, true),
+			lockOutlines: array(SPRITE_SET_COLORS, true),
 		};
 	}
 
@@ -547,13 +545,13 @@ export const getColorsForSetNumber: GetColorsForSet<number> = (set, length, dark
 	return result;
 };
 
-function getExtraPalette(pattern: ColorExtra | undefined, manager: PaletteManager): Palette | undefined {
+function getExtraPalette(pattern: sprites.ColorExtra | undefined, manager: PaletteManager): Palette | undefined {
 	const extraPalette = pattern && pattern.palettes && pattern.palettes[0];
 	return extraPalette && manager.addArray(new Uint32Array(extraPalette));
 }
 
 export function toPaletteSet<T>(
-	set: SpriteSet<T>, sets: ColorExtraSets, manager: PaletteManager, getColorsForSet: GetColorsForSet<T>,
+	set: SpriteSet<T>, sets: sprites.ColorExtraSets, manager: PaletteManager, getColorsForSet: GetColorsForSet<T>,
 	hasExtra: boolean, darken: boolean, alpha: boolean
 ): PaletteSpriteSet | undefined {
 	const pattern = att(att(sets, set.type), set.pattern);
@@ -585,7 +583,7 @@ function createCMPalette<T>(
 	return manager.addArray(result);
 }
 
-export type ToSet<T> = (set: SpriteSet<T> | undefined, sets: ColorExtraSets, extra?: boolean) => PaletteSpriteSet | undefined;
+export type ToSet<T> = (set: SpriteSet<T> | undefined, sets: sprites.ColorExtraSets, extra?: boolean) => PaletteSpriteSet | undefined;
 
 const defaultPalette = new Uint32Array(sprites.defaultPalette);
 
@@ -605,32 +603,24 @@ export function toPaletteGeneric<T>(
 	const defaultSet = { type: 0, pattern: 0, fills: [info.coatFill], outlines: [info.coatOutline] };
 	// const defaultSet = { type: 0, pattern: 1, fills: [info.coatFill, whiteColor], outlines: [info.coatOutline, blackColor] };
 
-	let backLegRight = info.backLegRight;
-	if (!backLegRight) {
-		backLegRight = defaultSet;
-	}
-	backLegRight = patchBackLegsSet(cloneDeep(backLegRight), info.coatFill, info.coatOutline, body);
+	//const body = info.body || defaultSet;
+
+	const backLegs = info.posteriorLocomotorAppendages || defaultSet;
+
+	const backLegRight = missingFunction(cloneDeep(info.backLegRight || defaultSet), info.coatFill, info.coatOutline, sprites.body);
 
 	return {
-		body: toSet(defaultSet, sprites.body[1]),
+		primaryTorsoRegion: toSet(defaultSet, sprites.body[1]),
 		head: toSet(info.head || defaultSet, sprites.head0[1]),
 		/*    */ extraFaceMarkings: toSetAlpha(info.extraFaceMarkings || defaultSet, sprites.head0[1]),
 		nose: toSet(info.nose, sprites.noses[0]),
 		ears: toSet(info.ears || defaultSet, sprites.ears),
 		horn: toSet(info.horn, sprites.horns),
 		wings: toSet(info.wings, sprites.wings[0]),
-		frontLegs: toSet(defaultSet, sprites.frontLegs[1]),
-		backLegs: toSet(defaultSet, sprites.backLegs[1]),
 		frontHooves: toSet(info.frontHooves, frontHooves),
 		frontHoovesRight: toSet(info.unlockFrontHooves ? info.frontHoovesRight : info.frontHooves, frontHooves),
 		unlockFrontHooves: info.unlockFrontHooves,
 		backHooves: toSet(info.backHooves, backHooves),
-		backHoovesRight: toSet(info.unlockBackHooves ? info.backHoovesRight : info.backHooves, backHooves),
-		unlockBackHooves: info.unlockBackHooves,
-		frontLegRight: toSet(info.matchFrontLegsPatterns ? info.frontLegRight : info.frontLegs || defaultSet, sprites.frontLegs[1]),
-		backLegRight: toSet(info.matchBackLegsPatterns ? backLegRight : backLegs || defaultSet, sprites.backLegs[1]),
-		matchBackLegsPatterns: info.matchBackLegsPatterns,
-		matchFrontLegsPatterns: info.matchFrontLegsPatterns,
 
 		mane: toSet(info.mane, mergedManes),
 		backMane: toSet(info.backMane, mergedBackManes),
@@ -749,6 +739,23 @@ export function toPaletteGeneric<T>(
 		faceAccAboveMask: info.faceAccAboveMask,
 		hasExtraFaceMarkings: info.hasExtraFaceMarkings,
 		showEarsWithHat: info.showEarsWithHat,
+
+		posteriorLocomotorAppendages: toSet(backLegs, sprites.backLegs[1]),
+		rightAlarAppendage: toSet(info.separateWings ? info.rightAlarAppendage : info.wings, sprites.wings[0]),
+		sameLegPatterns: true,
+		matchBackLegsPatterns: info.matchBackLegsPatterns,
+		matchFrontLegsPatterns: info.matchFrontLegsPatterns,
+		separateEars: !!info.separateEars,
+		separateWings: !!info.separateWings,
+		melaninHemoglobinBlend: undefined,
+		unlockBackHooves: false,
+		unlockMelaninHemoglobinBlend: false,
+
+		anteriorLocomotorAppendages: toSet(info.anteriorLocomotorAppendages || defaultSet, sprites.frontLegs[1]),
+		rightAuricularRegion: toSet((info.separateEars ? info.rightAuricularRegion : info.ears) || defaultSet, sprites.ears),
+		frontLegRight: toSet(info.matchFrontLegsPatterns ? info.frontLegRight : info.anteriorLocomotorAppendages || defaultSet, sprites.frontLegs[1]),
+		backLegRight: toSet(info.matchBackLegsPatterns ? backLegRight : backLegs || defaultSet, sprites.backLegs[1]),
+		backHoovesRight: toSet(info.unlockBackHooves ? info.backHoovesRight : info.backHooves, backHooves),
 	};
 }
 

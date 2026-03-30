@@ -42,11 +42,6 @@ export class MoneyTransferService {
 			return saySystem(client, refusal);
 		}
 
-		if (client.cancelTransfer) {
-			client.cancelTransfer();
-			client.cancelTransfer = undefined;
-		}
-
 		const requestId = this.notifications.addNotification(target, {
 			id: 0,
 			sender: client,
@@ -56,20 +51,14 @@ export class MoneyTransferService {
 			message: target.localization.get(lTransferMoneyNotification).replace(/\$AMOUNT/g, amount.toString()),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
-			accept: notificationId => this.acceptTransfer(notificationId, client, target, amount),
-			reject: notificationId => this.rejectTransfer(notificationId, client, target),
+			accept: () => this.acceptTransfer(requestId, client, target, amount),
+			reject: () => this.rejectTransfer(requestId, client, target),
 		});
 
 		this.expirations.set(requestId, setTimeout(() => {
 			this.notifications.removeNotification(target, requestId);
 			this.expirations.delete(requestId);
-			client.cancelTransfer = undefined;
 		}, REQUEST_LIFETIME));
-
-		client.cancelTransfer = () => {
-			this.notifications.removeNotification(target, requestId);
-			this.clearExpiration(requestId);
-		};
 
 		const message = target.pony.nameBad ?
 			client.localization.get(lSendTransferRequestBadName) :
@@ -81,7 +70,7 @@ export class MoneyTransferService {
 
 	private getRefusal(client: IClient, target: IClient, amount: number): string | undefined {
 		const notAllowed = client.localization.get(lCannotTransfer);
-		const acceptsRequests = !target.accountSettings.ignoreItemGifts || isFriend(client, target);
+		const acceptsRequests = !target.accountSettings.ignoreItmGifts || isFriend(client, target);
 
 		if (!acceptsRequests || isHiddenBy(client, target)) {
 			return notAllowed;
@@ -111,7 +100,6 @@ export class MoneyTransferService {
 
 	private acceptTransfer(id: number, sender: IClient, receiver: IClient, amount: number) {
 		this.clearExpiration(id);
-		sender.cancelTransfer = undefined;
 
 		if (sender.offline && !receiver.offline) {
 			saySystem(receiver, receiver.localization.get(lTransferFailedPlayerOffline));
@@ -147,7 +135,6 @@ export class MoneyTransferService {
 
 	private rejectTransfer(id: number, sender: IClient, receiver: IClient) {
 		this.clearExpiration(id);
-		sender.cancelTransfer = undefined;
 		sender.reporter.systemLog(`Transfer request ${this.currencyName} transfer`);
 		const message = receiver.pony.nameBad ?
 			receiver.localization.get(lTransferRejectedBadName) :

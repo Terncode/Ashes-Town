@@ -1,19 +1,17 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { clamp } from 'lodash';
+import { PLAYER_NAME_MAX_LENGTH, PLAYER_DESC_MAX_LENGTH } from '../../../common/constants';
+import { findById, toInt, cloneDeep, delay, attachDebugMethod } from '../../../common/utils';
 import {
-	PLAYER_NAME_MAX_LENGTH, PLAYER_DESC_MAX_LENGTH, BLUSH_PREVIEW_TIMEOUT
-} from '../../../common/constants';
-import {
-	PonyInfo, PonyObject, SocialSiteInfo, ColorExtraSet, ColorExtra, CharacterTag,
-	PonyEye, Eye, Muzzle,
-	Iris, ExpressionExtra
-} from '../../../common/interfaces/interfaces';
-import { findById, toInt, cloneDeep, delay, clamp } from '../../../common/utils';
-import {
-	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair,
-	mergedMasks, mergedEarAccessories, mergedChestAccessories, mergedFaceAccessories,
-	mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES,
-	BATTLE_SADDLE, mergedFrontLegAccessories, updateStateHeld, mergedNeckAccessories,
-	mergedWaistAccessories,	HIDEABLE_EAR_HAT_ACCESSORY
+	SLEEVED_ACCESSORIES, frontHooves, mergedBackManes, mergedManes, mergedFacialHair, mergedMasks, mergedEarAccessories,
+	mergedChestAccessories, mergedFaceAccessories, mergedBackAccessories, mergedExtraAccessories, mergedHeadAccessories, SLEEVED_BACK_ACCESSORIES, BATTLE_SADDLE,
+	canFly,
+	HIDEABLE_EAR_HAT_ACCESSORY,
+	mergedBodyExtras,
+	mergedFrontLegAccessories,
+	mergedNeckAccessories,
+	mergedWaistAccessories,
+	updateStateHeld
 } from '../../../client/ponyUtils';
 import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -27,7 +25,8 @@ import { Model, getPonyTag } from '../../services/model';
 import { GameService } from '../../services/gameService';
 import { TRANSPARENT, BLACK, blushColor } from '../../../common/colors';
 import {
-	precompressPony, compressPonyString, decompressPony, decompressPonyString
+	precompressPony, compressPonyString, decompressPony, decompressPonyString,
+	syncColor
 } from '../../../common/compressPony';
 import { drawPony } from '../../../client/ponyDraw';
 import { getProviderIcon } from '../../shared/sign-in-box/sign-in-box';
@@ -36,24 +35,24 @@ import { isFileSaverSupported, createExpression, readFileAsText } from '../../..
 import { emptyTag, getAvailableTags } from '../../../common/tags';
 import { ButtMarkEditorState } from '../../shared/butt-mark-editor/butt-mark-editor';
 import { parseColorWithAlpha } from '../../../common/color';
-import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langApp';
-import { Subscription } from 'rxjs';
-import { SettingsService } from '../../services/settingsService';
-import { customPrompt } from '../../../client/popups/prompt';
-import { BsModalService } from 'ngx-bootstrap/modal';
-import { customAlert } from '../../../client/popups/alert';
-import { Router } from '@angular/router';
-import { saveAs, saveCanvas } from '../../../client/saveAs';
-import { canPonyFly } from '../../../common/entities/entityUtils';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
+import { customAlert } from '../../../client/popups/alert';
+import { customPrompt } from '../../../client/popups/prompt';
+import { saveCanvas, saveAs } from '../../../client/saveAs';
 import { addTitles, createEyeSprite } from '../../../common/spriteUtils';
-const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', 'Unshorn fetlocks', 'Shorn fetlocks'];
-const backHoofTitles = ['', 'Fetlocks', 'Paws', 'Unshorn fetlocks', 'Shorn fetlocks'];
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { SettingsService } from '../../services/settingsService';
+import {
+	ColorExtraSet, CharacterTag, PonyInfo, PonyObject,
+	SocialSiteInfo, Eye, Muzzle, Iris, ExpressionExtra, Subscription
+} from '../../../common/interfaces/interfaces';
+import { Router } from '@angular/router';
+import { definedLocalization } from '../../../client/gameUtils';
+
 const bodyExtrasTitles = ['', 'Changeling'];
-const mergedBodyExtras = (
-	sprites.bodyExtrasFront[1], sprites.bodyExtrasOptional[1], sprites.bodyExtrasBehind[1]
-);
+const frontHoofTitles = ['', 'Fetlocks', 'Paws', 'Claws', ''];
+const backHoofTitles = ['', 'Fetlocks', 'Paws', '', ''];
 //const headAccessoriesTitles = ['', 'Foo', 'Foo', 'Foo', ''];
 
 const horns = addTitles(sprites.horns, [
@@ -102,7 +101,7 @@ const flyAnimations = [
 	fly, // Alicorn wings
 ];
 
-function eyeSprite(e: PonyEye | undefined) {
+function eyeSprite(e: sprites.PonyEye | undefined) {
 	return createEyeSprite(e, 0, sprites.defaultPalette);
 }
 
@@ -167,9 +166,6 @@ export class Character implements OnInit, OnDestroy {
 	readonly eyesRight: ColorExtraSet = sprites.eyeRight.map(e => e && e[0]).map(eyeSprite);
 	readonly noses = noses;
 	readonly heads = sprites.head1[1];
-	readonly extraFaceMarkings = sprites.head1[1];
-	readonly frontLegRight = sprites.frontLegs[1];
-	readonly backLegRight = sprites.backLegs[1];
 	readonly buttMarkState: ButtMarkEditorState = {
 		brushType: 'brush',
 		brush: 'orange',
@@ -206,6 +202,7 @@ export class Character implements OnInit, OnDestroy {
 		this.createMuzzles();
 		this.updateMuzzles();
 		this.updateHeld();
+		attachDebugMethod('character', this);
 	}
 	private getMuzzleType() {
 		return clamp(toInt(this.info && this.info.nose && this.info.nose.type), 0, sprites.noses[0].length);
@@ -219,7 +216,7 @@ export class Character implements OnInit, OnDestroy {
 			.map(n => n[type][0])
 			.map(({ color, colors, mouth }) => ({
 				color, colors, extra: mouth, palettes: [sprites.defaultPalette]
-			} as ColorExtra));
+			} as sprites.ColorExtra));
 
 		this.fangs = [undefined, {
 			color: happy.color, colors: 3, extra: happy.fangs, palettes: [sprites.defaultPalette]
@@ -320,6 +317,13 @@ export class Character implements OnInit, OnDestroy {
 	get maneFill() {
 		return getBaseFill(this.info.mane);
 	}
+	set coatFill(value: string | undefined) {
+		this.info.coatFill = value;
+		syncColor(this.info.posteriorLocomotorAppendages, value);
+		syncColor(this.info.backLegRight, value);
+		syncColor(this.info.anteriorLocomotorAppendages, value);
+		syncColor(this.info.frontLegRight, value);
+	}
 	get coatFill() {
 		return this.info.coatFill;
 	}
@@ -351,13 +355,13 @@ export class Character implements OnInit, OnDestroy {
 		return !this.info.freeOutlines;
 	}
 	get matchBackLegsPatterns() {
-		return !this.info.matchBackLegsPatterns || this.info.lockLegs;
+		return !this.info.matchBackLegsPatterns || this.info.sameLegPatterns;
 	}
 	set matchBackLegsPatterns(value) {
 		this.info.matchBackLegsPatterns = !value;
 	}
 	get matchFrontLegsPatterns() {
-		return !this.info.matchFrontLegsPatterns || this.info.lockLegs;
+		return !this.info.matchFrontLegsPatterns || this.info.sameLegPatterns;
 	}
 	set matchFrontLegsPatterns(value) {
 		this.info.matchFrontLegsPatterns = !value;
@@ -416,24 +420,25 @@ export class Character implements OnInit, OnDestroy {
 	set lockEyelashColor(value) {
 		this.info.unlockEyelashColor = !value;
 	}
+	get matchingEars() {
+		return !this.info.separateEars;
 	}
-	get lockFrontHooves() {
-		return !this.info.unlockFrontHooves;
+	set matchingEars(matching) {
+		this.info.separateEars = !matching;
+		this.changed();
 	}
-	set lockFrontHooves(value) {
-		this.info.unlockFrontHooves = !value;
+	get matchingWings() {
+		return !this.info.separateWings;
 	}
-	get lockBackHooves() {
-		return !this.info.unlockBackHooves;
+	set matchingWings(matching) {
+		this.info.separateWings = !matching;
+		this.changed();
 	}
-	set lockBackHooves(value) {
-		this.info.unlockBackHooves = !value;
+	get hasMismatchedWings() {
+		const { separateWings, wings, rightAlarAppendage } = this.info;
+		const hasAnyWing = !!wings?.type || !!rightAlarAppendage?.type;
+		return !!separateWings && hasAnyWing && !canFly(this.info);
 	}
-	get lockWaistAccessories() {
-		return !this.info.matchWaistAccessories;
-	}
-	set lockWaistAccessories(value) {
-		this.info.matchWaistAccessories = !value;
 	icon(id: string) {
 		return getProviderIcon(id);
 	}
@@ -740,24 +745,6 @@ export class Character implements OnInit, OnDestroy {
 		}
 		input.value = '';
 	}
-			createExpression(
-				this.info.eyeOpennessRight :
-				1,
-				this.info.eyeOpennessLeft :
-				1,
-	get showHideSupporter() {
-		if (!this.account)
-			return false;
-		const sup = this.account.supporter ?? -0xF;
-		return sup >= 1;
-	}
-	get showExport() {
-		if (!this.account)
-			return false;
-		const sup = this.account.supporter ?? -0xF;
-		return sup >= 0;
-	}
-
 	getLang(index: number) {
 		return definedLocalization.get(index);
 	}

@@ -1,6 +1,5 @@
 import { toByteArray } from 'base64-js';
-import { PonyOptions, EntityState, UpdateFlags, PonyInfoNumber } from '../common/interfaces/interfaces';
-import { Character, queryCharacter, findAuth } from './db';
+import { Character, queryCharacter } from './db';
 import { isForbiddenName } from '../common/security';
 import { supporterData } from '../common/admin/adminUtils';
 import { CharacterFlags, CharacterState, CharacterStateFlags } from '../common/interfaces/adminInterfaces';
@@ -15,15 +14,23 @@ import { canUseTag } from '../common/tags';
 import { replaceEmojis } from '../common/emoji';
 import { setEntityName, pushUpdateEntity, updateEntityState } from './entityUtils';
 import { saySystem } from './chat';
-import { isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyMagic, canPonyFly, canExtendWingsOnGround } from '../common/entities/entityUtils';
-import { createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName } from './playerUtils';
-import { encodeExpression } from '../common/encoders/expressionEncoder';
-import { FilterQuery } from 'mongoose';
-import { encodeString } from '../common/binary/binaryUTF8';
 import { repeat } from 'lodash';
+import {
+	isPonyFlying, isDrunk, isDrunkSittingState, isDrunkStandingState, setPonyState, canPonyFly,
+	canPonyMagic
+} from '../common/entities/entityUtils';
+import {
+	createCharacterState, updateClientCharacter, setDrunkAndState, addMintAltEffect, getHoldItemName
+} from './playerUtils';
+import { encodeExpression } from '../common/encoders/expressionEncoder';
+import { EntityState, PonyInfoNumber, PonyOptions, UpdateFlags } from '../common/interfaces/interfaces';
+import { FilterQuery } from 'mongoose';
+import { ServerConfig } from '../common/adminInterfaces';
+import {
+	lCantFindChar, lCantSwitchToSameChar, lCantSwapCharInFlight, lCantSwapDrunkCharInFlight
+} from '../common/localization/langUnsorted';
+import { encodeString } from '../common/binaryUtils';
 import { IAccount, ICharacter } from '../common/interfaces/dbInterfaces';
-import { ServerConfig } from '../common/interfaces/settingsInterfaces';
-import { lCantFindChar, lCantSwapCharInFlight, lCantSwapDrunkCharInFlight, lCantSwitchToSameChar } from '../common/localization/langUnsorted';
 
 export const defaultCharacterState: CharacterState = { x: 0, y: 0 };
 
@@ -153,7 +160,6 @@ export function updatePony(pony: ServerEntity, account: IAccount, character: ICh
 	pony.options = options;
 	pony.extraOptions = createExtraOptions(character);
 	pony.canFly = canPonyFly(ponyInfo);
-	pony.canExtendWings = canExtendWingsOnGround(ponyInfo);
 	pony.canMagic = canPonyMagic(ponyInfo);
 
 	// name
@@ -224,10 +230,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 	}
 	client.lastSwap = now;
 
-	if (client.frozen) {
-		saySystem(client, `You cannot swap character right now`);
-		return;
-	}
+
 	const updateOffline = () => {
 		const offlineClient = offlineClients.getClientByCharacterId(client.accountId, client.characterId);
 		if (offlineClient) {
@@ -292,6 +295,7 @@ export async function swapCharacter(client: IClient, world: World, query: Filter
 		.catch(logger.error);
 	Character.updateOne({ _id: character._id }, { lastUsed: new Date() }).exec()
 		.catch(logger.error);
+
 	const oldCharacterId = client.characterId;
 	updateClientCharacter(client, character);
 	activeClients.updateClientByCharacterId(client, oldCharacterId);

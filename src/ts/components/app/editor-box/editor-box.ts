@@ -285,9 +285,9 @@ export class EditorBox implements OnInit {
 	copyPickable() {
 		const text = `${this.ponyPickableX}, ${this.ponyPickableY}` ;
 		if (writeClipboard(text)) {
-			this.game.showSystemMessage(`Copied "${text}"`);
+			this.game.sysMsg(`Copied "${text}"`);
 		} else {
-			this.game.showSystemMessage(`Failed to copy "${text}"`);
+			this.game.sysMsg(`Failed to copy "${text}"`);
 		}
 	}
 	get drawableX() {
@@ -307,9 +307,9 @@ export class EditorBox implements OnInit {
 	copyDrawable() {
 		const text = `${this.drawableX}, ${this.drawableY}` ;
 		if (writeClipboard(text)) {
-			this.game.showSystemMessage(`Copied "${text}"`);
+			this.game.sysMsg(`Copied "${text}"`);
 		} else {
-			this.game.showSystemMessage(`Failed to copy "${text}"`);
+			this.game.sysMsg(`Failed to copy "${text}"`);
 		}
 	}
 	get entityX() {
@@ -348,9 +348,9 @@ export class EditorBox implements OnInit {
 	copyCords(screen: boolean) {
 		const text = screen ? `${toScreenX(this.entityX)}, ${toScreenY(this.entityY)}` : `${this.entityX.toFixed(3)}, ${this.entityY.toFixed(3)}`;
 		if (writeClipboard(text)) {
-			this.game.showSystemMessage(`Copied ${text}`);
+			this.game.sysMsg(`Copied ${text}`);
 		} else {
-			this.game.showSystemMessage(`Failed to copy ${text}`);
+			this.game.sysMsg(`Failed to copy ${text}`);
 		}
 	}
 	get entityScreenX() {
@@ -435,9 +435,9 @@ export class EditorBox implements OnInit {
 		const {x, y, w, h, tall,exact} = this.editor.selectedEntities[0]!.colliders![index];
 		const text = `${x},${y}, ${w}, ${h}, ${tall}, ${exact}`;
 		if (writeClipboard(text)) {
-			this.game.showSystemMessage(`Copied "${text}"`);
+			this.game.sysMsg(`Copied "${text}"`);
 		} else {
-			this.game.showSystemMessage(`Failed to copy "${text}"`);
+			this.game.sysMsg(`Failed to copy "${text}"`);
 		}
 	}
 	isWayPointSelected(point: Point) {
@@ -596,7 +596,7 @@ export class EditorBox implements OnInit {
 			});
 		}
 		this.game.mapEditing.changePlaceEntityByType(entity.type, false);
-		this.game.showSystemMessage(entity.name);
+		this.game.sysMsg(entity.name);
 	}
 	isFav({ name }: EntityTypeName) {
 		return includes(this.storage.getJSON<string[]>(this.editorFav, []), name);

@@ -1,7 +1,8 @@
-import { PONY_WIDTH, PONY_HEIGHT } from '../client/ponyUtils';
 import { Rect } from './interfaces/interfaces';
 import { rect } from './rect';
 
+export const PONY_WIDTH = 80;
+export const PONY_HEIGHT = 70;
 const flyY = 15;
 const lightExtentX = 100;
 const lightExtentY = 70;

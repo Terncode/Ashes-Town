@@ -9,7 +9,6 @@ import { World, findClientByAccountId } from '../world';
 import { FreezeService } from './freezeService';
 import { FriendsService } from './friends';
 import { HidingService } from './hiding';
-import { ItemsService } from './itemsService';
 import { MoneyTransferService } from './moneyTransferService';
 import { NotificationService } from './notification';
 import { PartyService } from './party';
@@ -21,7 +20,6 @@ interface SererServices {
     inventory: InventoriesService;
 	notifications: NotificationService;
     party: PartyService;
-    items: ItemsService;
     money: MoneyTransferService;
     playerTrade: PlayerTradeService;
     supporterInvites: SupporterInvitesService;
@@ -46,7 +44,6 @@ export function createServices(world: () => World, ignorePlayer: (client: IClien
 
 	const notifications = new NotificationService();
 	const party = new PartyService(notifications, reportInviteLimitFunc);
-	const items = new ItemsService(notifications, reportInviteLimitFunc);
 	const money = new MoneyTransferService(notifications, moneyTransferLimitFunc);
 	const playerTrade = new PlayerTradeService(notifications, tradeLimitFunc);
 	const supporterInvites = new SupporterInvitesService(SupporterInvite, notifications, log);
@@ -60,7 +57,6 @@ export function createServices(world: () => World, ignorePlayer: (client: IClien
 		inventory,
 		notifications,
 		party,
-		items,
 		money,
 		playerTrade,
 		supporterInvites,

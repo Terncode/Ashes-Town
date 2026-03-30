@@ -100,7 +100,6 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 	private countDownSign: CountDownSign;
 	private additionalNpcs: {x: number, y: number, ai: DeadlyChaseNPCCore}[] = [];
 	private additionalNpcsAuto: DeadlyChaseNPCCore[] = [];
-	private lastBaseTime = 0;
 	private clientDamageMap = new Map<string, number>();
 	private nextRubbishMessage = 0;
 	private nextJump = 0;
@@ -184,9 +183,7 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 		effectEntity(entities.landmineExplosion(this.x, this.y), this.map, this.world, SECOND);
 		this.damageInRange(this.x, this.y, lDiedOnGiantSpawn, this.SPAWN_DAMAGE_MULTIPLAYER);
 		this.isGiantOnMap = true;
-		this.lastBaseTime = this.world.baseTime;
 		this.world.setTime(0);
-		this.world.setFreezeTime(true);
 		this.world.setWeather(Weather.Blizzard, true); // Changing weather
 		sign.setText('Oh no');
 
@@ -227,7 +224,6 @@ export class GiantAI extends DeadlyChaseNPCCore implements SignMethods {
 			this.countDownSign.changeSignEntity(this.props.cooldownSign);
 		}
 		this.world.setWeather(Weather.None, false);
-		this.world.unfreezeTimeInstant(this.lastBaseTime);
 		// for (const npc of this.additionalNpcs) {
 		// 	npc.ai.despawn();
 		// }

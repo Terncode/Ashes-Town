@@ -435,7 +435,7 @@ export class ClientActions extends ClientActionsTemplate {
 			return;
 		}
 		this.game.onInterface.next(intractable);
-		this.game.releaseKeys();
+		//this.game.releaseKeys();
 	}
 	// @Method({ binary: [Bin.Obj] })
 	entityList(value: { name: string; x: number; y: number; z: number, state: EntityState }[], screen: boolean) {
@@ -461,7 +461,7 @@ export class ClientActions extends ClientActionsTemplate {
 
 			list = value.map(({ name, x, y, z, state }) => processEntity(name, x,y,z,state)).join('\n');
 			if (writeClipboard(list)) {
-				this.game.showSystemMessage(`Copied to clipboard\n${list}`);
+				this.game.sysMsg(`Copied to clipboard\n${list}`);
 			}
 			console.log(`ENTITIES:\n${list}`);
 		}

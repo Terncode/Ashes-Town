@@ -452,11 +452,16 @@ export function isPony(entity: Entity): entity is Pony {
 
 export function canPonyFly(info: PonyInfoBase<any, SpriteSetBase>) {
 	const type = info.wings && info.wings.type || 0;
-	return type > 0;
+	if (!info.separateWings) {
+		return type > 0;
+	} else {
+		const typeRight = info.rightAlarAppendage && info.rightAlarAppendage.type || 0;
+		return type > 0 && typeRight > 0 && (type === 4) === (typeRight === 4);
+	}
 }
 
 export function canExtendWingsOnGround(info?: PonyInfoBase<any, any>) {
-	return (info && (info.wings || info.wingRight));
+	return (info && (info.wings || info.rightAlarAppendage));
 }
 
 export function canPonyMagic(info: PonyInfoBase<any, SpriteSetBase>) {

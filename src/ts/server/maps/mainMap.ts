@@ -65,11 +65,11 @@ import { Season, Holiday, MapType } from '../../common/interfaces/commonInterfac
 import { getTile } from '../../common/tileUtils';
 import { isEntityColliding } from '../../common/collision';
 import { getWalkableState } from '../../common/walkable';
-import { PONY_HEIGHT } from '../../client/ponyUtils';
 import { foliageIgnore } from '../../common/entities/entityConstants';
 import { isEntityInBoundsPoint } from '../../common/bounds';
 import { AudioSprite } from '../../generated/audioFiles';
 import { mainMinimapMap } from './utils/minimap';
+import { PONY_HEIGHT } from '../../common/ponyBounds';
 
 const mainMapData = JSON.parse(fs.readFileSync(pathTo('src', 'maps', 'main1.json'), 'utf8'));
 const mainMapTiles = deserializeTilesFromString(mainMapData.tiles);
@@ -14842,14 +14842,14 @@ export function createMainMap(world: World): ServerMap {
 	add(entities.cloverPatch4(151.71875,32.875));
 	add(entities.cloverPatch4(166.625,10.541666666666666));
 	add(entities.cloverPatch4(187.6875,22.25));
-	add(entities.cloverPatch5(106.25,48.75));
-	add(entities.cloverPatch5(113,48.333333333333336));
-	add(entities.cloverPatch5(130.625,29.25));
-	add(entities.cloverPatch5(135.21875,31.125));
-	add(entities.cloverPatch5(139.84375,25.583333333333332));
-	add(entities.cloverPatch5(157.9375,9.25));
-	add(entities.cloverPatch5(188.15625,13.166666666666666));
-	add(entities.cloverPatch5(194.15625,10.291666666666666));
+	add(entities.cloverPatch5(106.625,48.208333333333336));
+	add(entities.cloverPatch5(113.15625,48.041666666666664));
+	add(entities.cloverPatch5(130.5625,29.083333333333332));
+	add(entities.cloverPatch5(135.4375,31.125));
+	add(entities.cloverPatch5(139.09375,25.208333333333332));
+	add(entities.cloverPatch5(157.46875,9.041666666666666));
+	add(entities.cloverPatch5(188.125,13.083333333333334));
+	add(entities.cloverPatch5(194.15625,10.125));
 	add(entities.cloverPatch5(208.71875,8.458333333333334));
 	add(entities.cloverPatch5(222.375,10.625));
 	add(entities.cloverPatch6(134.4375,17.458333333333332));

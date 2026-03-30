@@ -457,7 +457,7 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 		};
 
 		const getOffsetAndThings = (i: number, options: DrawOptions) => {
-			const currentTime = (options.gameTimeUnfrozen + inventoryItems[i].timeOffset!) % maxTime;
+			const currentTime = (options.gameTime + inventoryItems[i].timeOffset!) % maxTime;
 			let dy = 0;
 			const fraction = currentTime % halfTime;
 			const eio = easeInOutQuad(fraction / halfTime);
@@ -481,13 +481,13 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 		const flying: undefined | Flying = options.flying && options.flying;
 		entity.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
 			if (actualTime && timeCalculated !== maxThrowTime) {
-				timeCalculated = clamp(timeCalculated + (options.gameTimeUnfrozen - actualTime), 0, maxThrowTime);
+				timeCalculated = clamp(timeCalculated + (options.gameTime - actualTime), 0, maxThrowTime);
 			}
 			const [x, y] = getXY(this);
 			cx = x;
 			cy = y;
 
-			actualTime = options.gameTimeUnfrozen;
+			actualTime = options.gameTime;
 
 			const opacity = 1 - 0.6 * (this.coverLifting || 0);
 			batch.globalAlpha = opacity;
@@ -1048,12 +1048,13 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 		}
 	} else {
 		const bubbleEntity = isWhisperTo(type) ? game.__player : entity;
-		const friend = game.model.friends && game.model.friends.find(f => f.entityId === entity.id);
 
 		if (bubbleEntity && !bubbleEntity.fake && game.__map.__entitiesById.has(bubbleEntity.id)) {
 			const total = getSaysTime(message);
 			addChatBubble(game.__map, bubbleEntity, { message, type, total, timer: total, created: Date.now() });
 		}
+
+		const friend = game.__model.__friends && game.__model.__friends!.find(f => f.entityId === entity.id);
 
 		if (isWhisper(type)) {
 			game.audioEngine?.playNotification('eventNotification_pingWhisper');
@@ -1061,7 +1062,13 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 		}
 
 		const isFromSelf = entity === game.__player;
+
+		if (isFromSelf || shouldShowChatMessageInChatlog(game, entity, type)) {
 			const { id, name = '', __crc: crc } = entity;
+			game.messageQueue.push({
+				id, timestamp: new Date,  crc, name, message, type, isFromFriend: !!friend?.online
+			});
+		}
 	}
 }
 

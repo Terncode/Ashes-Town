@@ -3,13 +3,13 @@ import {
 	AccountData, AccountDataFlags
 } from '../common/interfaces/interfaces';
 import {
-	isChatlogRangeUnlimited, UP_MAX_EYE_OPENNESS, UP_DOWN_HOVER_AREA_WIDTH, UP_HOVER_HEIGHT_OFFSET, DOWN_HOVER_DISTANCE, MOBILE_NEUTRAL_RADIUS,
+	isChatlogRangeUnlimited
 } from '../common/constants';
-import { oauthProviders, isUsingTouch } from './data';
+import { oauthProviders } from './data';
 import { Subject } from '../../../node_modules/rxjs';
 import { PonyTownGame } from './game';
 import { toScreenX, toScreenY } from '../common/positionUtils';
-import { hasFlag, point, isNullUndefined } from '../common/utils';
+import { hasFlag, isNullUndefined } from '../common/utils';
 import { SettingsService } from '../components/services/settingsService';
 import { lPastSupporterRewards, lSupporterRewards } from './localization/langSupporter';
 import { EventEmitter } from '@angular/core';

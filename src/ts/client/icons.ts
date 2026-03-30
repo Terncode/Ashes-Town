@@ -122,6 +122,8 @@ export {
 	faChartPie,
 	faCalendar,
 	faSortUp,
+	faGift,
+	faLockOpen,
 	faLink,
 	faShoppingBasket,
 	faMoneyBillWave,
