@@ -557,11 +557,11 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							turnHeadAction(game);
 							break;
 						case 'undo': {
-							game.mapEditing.undo();
+							game.mapEditing.revert();
 							break;
 						}
 						case 'redo': {
-							game.mapEditing.redo();
+							game.mapEditing.reapply();
 							break;
 						}
 						case 'next-tool': {
@@ -574,7 +574,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 								if (game.__player && game.__player.hold !== placeEntitiesTool.type) {
 									game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
-								game.mapEditing.changePlaceEntity(false);
+								game.mapEditing.setEntity(false);
 							}
 							break;
 						}
@@ -583,7 +583,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 								if (game.__player && game.__player.hold !== placeEntitiesTool.type) {
 									game.send(s => s.action(Action.SwitchToPlaceTool));
 								}
-								game.mapEditing.changePlaceEntity(true);
+								game.mapEditing.setEntity(true);
 							}
 							break;
 						}
@@ -612,7 +612,7 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 								if (game.__player && game.__player.hold !== changeTileTool.type) {
 									game.send(s => s.action(Action.SwitchToTileTool));
 								}
-								game.mapEditing.changePlaceTile(false);
+								game.mapEditing.setTile(false);
 							}
 							break;
 						}
@@ -620,21 +620,21 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 							if (game.__player && game.__player.hold !== changeTileTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToTileTool));
 							}
-							game.mapEditing.changePlaceTile(true);
+							game.mapEditing.setTile(true);
 							break;
 						}
 						case 'next-wall': {
 							if (game.__player && game.__player.hold !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
-							game.mapEditing.changePlaceWall(true);
+							game.mapEditing.setWall(true);
 							break;
 						}
 						case 'previous-wall': {
 							if (game.__player && game.__player.hold !== changeWallsTool.type && !isHoldingInv()) {
 								game.send(s => s.action(Action.SwitchToChangeWallsTool));
 							}
-							game.mapEditing.changePlaceWall(false);
+							game.mapEditing.setWall(false);
 							break;
 						}
 						case 'change-wall': {

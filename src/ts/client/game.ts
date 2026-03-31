@@ -91,7 +91,7 @@ import { createMat4, ortho } from '../common/mat4';
 import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
 import { WeatherHandler } from './weather/weatherHandler';
-import { MapEditing } from './mapEditing';
+import { TerrainEditor } from './terrainEditor';
 import { emptyInventory, holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
 import * as lang from './localization/langIngameNotifications';
@@ -310,7 +310,7 @@ export class PonyTownGame implements Game {
 	input: InputManager;
 	drunkInput: DrunkInput;
 	__socket?: ClientSocketService;
-	mapEditing: MapEditing;
+	mapEditing: TerrainEditor;
 	canvas?: HTMLCanvasElement;
 	drawHealthBars = true;
 	screenEffects = new ScreenEffects(this);
@@ -368,10 +368,10 @@ export class PonyTownGame implements Game {
 			this.audioEngine = audioEngine;
 		});
 
-		this.mapEditing = new MapEditing(this, storage);
+		this.mapEditing = new TerrainEditor(this, storage);
 		this.input = new InputManager(storage, () => !this.settings.browser.disableAdvancedMobileHud);
 		this.drunkInput = new DrunkInput(this.input);
-		this.input.addWalkDisabler(this.mapEditing.isDisableWalking);
+		// this.input.addWalkDisabler(this.mapEditing.isMovementLocked());
 		this.editor = new WorldEditor(this);
 		if (settings.browser.lowGraphicsMode !== undefined) {
 			settings.browser.graphicsQuality = (settings.browser.lowGraphicsMode === true ? GraphicsQuality.Low : GraphicsQuality.High);
@@ -606,11 +606,11 @@ export class PonyTownGame implements Game {
 					const holdingToggleWallsTool = this.__player && this.__player.hold === changeWallsTool.type && this.canEditMap;
 					const holdingTileChangeTool = this.__player && this.__player.hold === changeTileTool.type && this.canEditMap;
 					if (holdingPlaceTool) {
-						this.mapEditing.changePlaceEntity(false);
+						this.mapEditing.setEntity(false);
 					} else if (holdingToggleWallsTool) {
-						this.mapEditing.changePlaceWall(false);
+						this.mapEditing.setWall(false);
 					} else if (holdingTileChangeTool) {
-						this.mapEditing.changePlaceTile(false);
+						this.mapEditing.setTile(false);
 					} else {
 						interact(this, this.input.shift);
 					}
@@ -759,7 +759,7 @@ export class PonyTownGame implements Game {
 		if (!this.webgl) {
 			this.initWebGL();
 		}
-		this.mapEditing.setupDraw();
+		this.mapEditing.initRenderer();
 	}
 	leave() {
 		if (this.__socket) {
@@ -1081,15 +1081,14 @@ export class PonyTownGame implements Game {
 				this.hover = hover;
 			}
 
-			this.mapEditing.update(now, clicked);
+			this.mapEditing.tick(now, clicked);
 
-			if (input.wasPressed(UserInput.NEXT_ENTITY_TYPE) && !this.mapEditing.isFireEntityMap) {
-				this.mapEditing.nextColor();
+			if (input.wasPressed(UserInput.NEXT_ENTITY_TYPE) && !this.mapEditing.isCampfirePlacement) {
+				this.mapEditing.cycleColor();
 			}
 
 
 			if (this.fullyLoaded) {
-			
 				/*
 				if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
 					if (player.hold === removeEntitiesTool.type) {
@@ -1805,8 +1804,8 @@ export class PonyTownGame implements Game {
 			}
 			paletteBatch.end();
 
-			this.mapEditing.draw(mapPaletteShader, this.webgl!, this.__drawOptions, this.time);
-			this.mapEditing.drawOverlays(this.webgl!.paletteBatch);
+			this.mapEditing.render(mapPaletteShader, this.webgl!, this.__drawOptions, this.time);
+			this.mapEditing.renderOverlays(this.webgl!.paletteBatch);
 			// if (this.highlightEntity && this.highlightEntity.draw) {
 			// 	if (this.highlightEntity.unavailable) {
 			// 		gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColorUnavailable);

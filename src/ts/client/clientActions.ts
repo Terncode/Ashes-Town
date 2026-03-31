@@ -92,7 +92,7 @@ export class ClientActions extends ClientActionsTemplate {
 		//this.game.drawHealthBars = hasFlag(info.flags, MapFlags.EnableMelee);
 		this.game.lightData = createLightData(this.game.season, this.game.holiday);
 		this.game.weatherHandler.updateWeather(true);
-		this.game.mapEditing.setupMap();
+		this.game.mapEditing.initMap();
 	}
 	// @Method({ binary: [Bin.Obj] })
 	mapUpdate(state: MapState) {
@@ -120,7 +120,7 @@ export class ClientActions extends ClientActionsTemplate {
 		const data = new Uint32Array(width * height);
 		(new Uint8Array(data.buffer)).set(buffer);
 		this.game.minimap = { width, height, data };
-		this.game.mapEditing.setupMap();
+		this.game.mapEditing.initMap();
 	}
 	// @Method({ binary: [BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U16] })
 	myEntity(id: number, name: string, info: string, characterId: string, crc: number) {
@@ -183,7 +183,7 @@ export class ClientActions extends ClientActionsTemplate {
 			}
 
 			if (tiles.length) {
-				this.game.mapEditing.onTileChanged();
+				this.game.mapEditing.onTileUpdate();
 			}
 		}
 
@@ -270,7 +270,7 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.__player = undefined;
 		this.game.__map = createWorldMap();
 		this.apply(() => this.gameService.left('clientActions.left', reason));
-		this.game.mapEditing.setupMap();
+		this.game.mapEditing.initMap();
 	}
 	// @Method({ binary: [BinNotificationId, BinEntityId, Bin.Str, Bin.Str, Bin.Str, Bin.U8, Bin.U8Array] })
 	addNotification(id: number, entityId: number, name: string, message: string, note: string,
