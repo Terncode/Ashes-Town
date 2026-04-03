@@ -137,6 +137,7 @@ const colorPal7 = colorPal(7);
 const colorPal9 = colorPal(9);
 const colorPal11 = colorPal(11);
 const colorPal13 = colorPal(13);
+const colorPal15 = colorPal(15);
 const colorPal17 = colorPal(17);
 
 export function getPalette(index: number) {
@@ -191,5 +192,5 @@ export function createAnimationShadow(frames: number[], shadow: number, palette:
 
 export {
 	Sprite, SpriteBorder, PonyNose, PonyEye, ColorExtra, ColorExtraSets,
-	colorPal3, colorPal5, colorPal7, colorPal9, colorPal11, colorPal13, colorPal17
+	colorPal3, colorPal5, colorPal7, colorPal9, colorPal11, colorPal13, colorPal15, colorPal17
 };

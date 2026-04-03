@@ -46,8 +46,8 @@ export function start(world: World, server: ServerConfig) {
 	// TOFIX: It looks like that width and height are hardcoded meaning whenever the sprite
 	// image changes the server hight maps will use garbage data!
 	normalSpriteSheet.data = {
-		width: 1024,
-		height: 1024,
+		width: 2048,
+		height: 2048,
 		data: new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength),
 	} as any;
 

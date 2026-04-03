@@ -1546,7 +1546,7 @@ export class PonyTownGame implements Game {
 		if (this.drawHealthBars && true) {
 			drawHealthBars(paletteBatch, this.__map.__entitiesWithHealth, this.__player, this.camera.animator, palettes, !!this.__mod);
 		}
-		if (!Date.now()) {
+		if (Date.now()) {
 			drawNames(
 				paletteBatch, this.__map.__entitiesWithNames, this.__player, this.__party, camera, this.hover, !!this.__mod, palettes, this.drawHealthBars);
 			drawAlwaysVisibleTags(paletteBatch, this.__map.__entitiesWithAlwaysVisibleTags, this.__map.__entitiesWithHealth,camera, palettes, this.hover, this.drawHealthBars);

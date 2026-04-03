@@ -1,10 +1,10 @@
 {
-	"name": "Ashes Town",
-	"short_name": "Ashes Town",
+	"name": "pixel.horse",
+	"short_name": "pixel.horse",
 	"start_url": "/",
 	"scope": "/",
-	"theme_color": "#494949",
-	"background_color": "#494949",
+	"theme_color": "#5b6ee1",
+	"background_color": "#5b6ee1",
 	"display": "standalone",
 	"icons": [
 		{
