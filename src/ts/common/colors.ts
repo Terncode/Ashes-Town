@@ -32,14 +32,13 @@ export const PARTY_COLOR = 0x71daffff;
 export const THINKING_COLOR = 0xafafafff;
 export const PARTY_THINKING_COLOR = 0x5da9c4ff;
 export const OUTLINE_COLOR = withAlphaFloat(BLACK, 0.4);
-export const SUPPORTER_COLOR = 0xf86754ff;
 export const WHISPER_COLOR = 0xffa1dfff;
 export const FRIENDS_COLOR = 0x71ff7fff;
 export const OUT_OF_CHARACTER_COLOR = 0x3bff3bff;
 export const OPERATOR_COLOR = OUT_OF_CHARACTER_COLOR;
 export const QA_COLOR = 0x3ba7ffff;
 
-export const SUPPORTER1_COLOR = SUPPORTER_COLOR;
+export const SUPPORTER1_COLOR = 0xffffffff;
 export const SUPPORTER2_COLOR = 0xffa32bff;
 export const SUPPORTER3_COLOR = 0xffcf00ff;
 

@@ -1,6 +1,6 @@
 import { CharacterTag, FontPalettes } from './interfaces/interfaces';
 import { hasRole, AccountRoles } from './accountUtils';
-import { MOD_COLOR, SUPPORTER_COLOR, ANNOUNCEMENT_COLOR, WHITE, DEV_COLOR, OPERATOR_COLOR, ADMIN_COLOR, QA_COLOR } from './colors';
+import { MOD_COLOR, ANNOUNCEMENT_COLOR, WHITE, DEV_COLOR, OPERATOR_COLOR, ADMIN_COLOR, QA_COLOR } from './colors';
 
 const placeholder = { id: '', tagClass: '', label: '' };
 const tags: { [key: string]: CharacterTag; } = {
@@ -13,7 +13,7 @@ const tags: { [key: string]: CharacterTag; } = {
 	'devRU': { ...placeholder, name: 'разработчик', className: 'devRU', color: DEV_COLOR },
 	'devRU:art': { ...placeholder, name: 'художник', className: 'devRU', color: DEV_COLOR },
 	'admin': { ...placeholder, name: 'administrator', className: 'admin', color: ADMIN_COLOR },
-	'sup1': { ...placeholder, name: 'supporter', className: 'sup1', color: SUPPORTER_COLOR },
+	'sup1': { ...placeholder, name: 'supporter', className: 'sup1', color: WHITE },
 	'sup2': { ...placeholder, name: 'supporter', className: 'sup2', color: WHITE },
 	'sup3': { ...placeholder, name: 'supporter', className: 'sup3', color: WHITE },
 	'hiddenYou': { ...placeholder, name: 'hidden by you', className: 'hidden', color: ANNOUNCEMENT_COLOR },

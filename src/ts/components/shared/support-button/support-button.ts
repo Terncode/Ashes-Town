@@ -1,6 +1,5 @@
 import { Component, Input } from '@angular/core';
 import { Model } from '../../services/model';
-import { discordInviteLinkGlobal } from '../../../client/data';
 import { isNullUndefined } from '../../../common/utils';
 import * as lang from '../../../client/localization/langSupporter';
 import { definedLocalization } from '../../../client/gameUtils';
@@ -15,12 +14,17 @@ export class SupportButton {
 	@Input() readonly forceDropdown = false;
 	readonly iconHeart = faHeart;
 	readonly lang = lang;
-	readonly discordInviteLinkGlobal = discordInviteLinkGlobal;
 
 	constructor(private model: Model) {	}
 
 	get supporter() {
 		return !isNullUndefined(this.model.supporter);
+	}
+	get supportName() {
+		return '?';
+	}
+	get link() {
+		return '?';
 	}
 
 	get localize() {

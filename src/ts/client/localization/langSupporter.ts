@@ -166,15 +166,12 @@ export const lSupporterSuggestingSupporting = DefinedLocalization.define({
 	ru: 'Хотите поддержать игру?',
 });
 
-export const lSupporterSuggestingDiscord = DefinedLocalization.define({
-	default: 'Support us on Discord!',
-	ru: 'Поддержите нас на Discord!'
-});
 
 export const lSupport = DefinedLocalization.define({
 	default: 'Support',
 	ru: 'Поддержите',
 });
+
 export const lOr = DefinedLocalization.define({
 	default: 'or',
 	ru: 'или',

@@ -295,6 +295,7 @@ export const SUPPORTER_LOG_LIMIT = 1000;
 
 export const NEXT_WATER_DAMAGE = SECOND;
 
+
 export const TRADE_RANGE = 7;
 export const TRADE_SLOTS = 8;
 
