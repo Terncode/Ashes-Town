@@ -26,6 +26,7 @@ export class SliderBar {
 	@Input() largeStep = 10;
 	@Input() disabled = false;
 	@Input() value = 0;
+	@Input() sliderColor = '';
 	@Output() valueChange = new EventEmitter<number>();
 	@Output() changed = new EventEmitter<number>();
 	@ViewChild('bar', { static: true }) bar!: ElementRef;
