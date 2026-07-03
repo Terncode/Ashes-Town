@@ -5,7 +5,7 @@ import {
 	TileUpdate,	Rect, IMap, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions,
 	EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, CreateEntityMethod,
 	RoleState, Trade, InventoryObject, PonyOptions, NPCOptions,	MinimapDetailsServer,
-	ObjectData
+	ObjectData, AdditionalHoldData
 } from '../common/interfaces/interfaces';
 import { ID, UpdateAccount } from './db';
 import {
@@ -346,6 +346,8 @@ export interface KillableServerEntity extends ServerEntity {
 	health: HealthHandler;
 	hitboxRadius?: number;
 	landmineImmunity?: boolean;
+	holdData?: AdditionalHoldData;
+	gunData?: AdditionalHoldData;
 }
 
 export interface ServerEntity<D = any> extends Entity {

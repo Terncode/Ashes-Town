@@ -2,7 +2,7 @@ import { Socket, Method, SocketServer, Bin, getMethods } from 'ag-sockets';
 import {
 	PlayerAction, ModAction, ChatType, PonyData, IServerActions, TileType, Action, EditorAction,
 	EntityOrPonyOptions, LeaveReason, SupporterInvite, InfoFlags, AccountSettings, FriendStatusFlags,
-	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, IntractableInterfaceType,
+	SelectFlags, UpdateFlags, isValidModTile, isValidTile, MapFlags, EntityState, IntractableInterfaceType, FiringMode,
 } from '../common/interfaces/interfaces';
 import { ServerConfig } from '../common/adminInterfaces';
 import { OFFLINE_PONY, MIN_HIDE_TIME, MAX_HIDE_TIME, PONY_TYPE, DAY, MAX_HEALTH, RESPAWN_DANGER, RESPAWN_TIME, SECOND, YEAR } from '../common/constants';
@@ -403,6 +403,16 @@ export class ServerActions implements IServerActions, SocketServer {
 			default:
 				throw new Error(`Invalid Action (${action})`);
 		}
+	}
+	// @Method({ binary: [Bin.U8, Bin.U8, Bin.U8] })
+	async shoot(_mouth: boolean, _firingMode: FiringMode, _value: boolean): Promise<boolean> {
+		// TODO: firearms — handled by WeaponService
+		return false;
+	}
+	// @Method({ binary: [Bin.U8, Bin.U8] })
+	async reload(_mouth: boolean): Promise<boolean> {
+		// TODO: firearms — handled by WeaponService
+		return false;
 	}
 	@Method({ rateLimit: '10/s', serverRateLimit: '20/s', binary: [Bin.U8, Bin.Obj] })
 	actionParam2(action: Action, param: any) {

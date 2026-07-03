@@ -278,6 +278,86 @@ export const gunShotSmall2 = registerMix(n('gunShotSmall2'),
 	mixAnimation(sprites.gunshots_small2, 16, 11, 32,
 		{ lightSprite: sprites.light_gunShot_small2, repeat: false}), gunshotSmallLight);
 
+// Firearm bullets
+export const wpn_bullet_bullet5 = doodad(n('wpn_bullet_bullet5'),
+	sprites.weprangprojectiles_bullet5, 0, 31, 0,
+	mixLightSprite(sprites.light_gunBullet, 0xf3bb2bff, 0, 31), statY, mixOrder(1));
+export const wpn_bullet_Laser = doodad(n('wpn_bullet_Laser'),
+	sprites.weprangprojectiles_laser3, 97, 31, 0,
+	mixLight(0xa1051f20, 50, 31, 250, 22),
+	mixLightSprite(sprites.light_gunBulletLaser, 0xff0000ff, 97, 31), statY);
+export const wpn_bullet_Plasma1 = doodad(n('wpn_bullet_Plasma1'),
+	sprites.weprangprojectiles_plasma1, 0, 33, 0, mixLight(0x5cb14820, -6, 29, 75, 55),
+	mixLightSprite(sprites.light_gunBulletPlasma1, 0x54bb2dff, 0, 33), statY);
+export const wpn_bullet_Plasma2 = doodad(n('wpn_bullet_Plasma2'),
+	sprites.weprangprojectiles_plasma2, 0, 33, 0, mixLight(0x79b14820, -6, 29, 75, 55),
+	mixLightSprite(sprites.light_gunBulletPlasma2, 0x54bb2dff, 0, 33), statY);
+export const wpn_bullet_Plasma3 = doodad(n('wpn_bullet_Plasma3'),
+	sprites.weprangprojectiles_plasma3, 0, 33, 0, mixLight(0x48b16b20, -6, 29, 75, 55),
+	mixLightSprite(sprites.light_gunBulletPlasma3, 0x54bb2dff, 0, 33), statY);
+
+// Firearm casing
+export const wpn_effect_caseAnim = registerMix(n('wpn_effect_caseAnim'),
+	mixAnimation(sprites.casetest, 6, 2, 55, { lightSprite: sprites.light_gunCase }), mixOrder(1));
+
+// Firearm muzzle flashes
+const animshotLight = mixLight(0xf28a29ff, 10, 30, 130, 70);
+export const wpn_effect_animshot1 = registerMix(n('wpn_effect_animshot1'),
+	mixAnimation(sprites.guns_animshot1, 10, 19, 34, { lightSprite: sprites.light_animshot1, repeat: false }), animshotLight);
+export const wpn_effect_animshot2 = registerMix(n('wpn_effect_animshot2'),
+	mixAnimation(sprites.guns_animshot2, 10, 19, 34, { lightSprite: sprites.light_animshot2, repeat: false }), animshotLight);
+export const wpn_effect_animshot3 = registerMix(n('wpn_effect_animshot3'),
+	mixAnimation(sprites.guns_animshot3, 22, 16, 39, { lightSprite: sprites.light_animshot3, repeat: false }), animshotLight);
+
+// Mouth guns
+export const wpn_mouth_Klykys = collectable(n('wpn_mouth_Klykys'),
+	sprites.weaponsNewMouth_b_klykys, 0, mixPickable(24, 46));
+
+// Battle saddle guns
+export const wpn_batsad_RifleFal = doodad(n('wpn_batsad_RifleFal'), sprites.weapons_riflefal, 0, 0, 0, mixPickable(20, 46));
+export const wpn_batsad_IF9 = doodad(n('wpn_batsad_IF9'), sprites.weapons_if9, 0, 0, 0, mixPickable(22, 48));
+export const wpn_batsad_Rifle1 = doodad(n('wpn_batsad_Rifle1'), sprites.weapons_rifle1, 0, 0, 0, mixPickable(22, 46));
+export const wpn_batsad_Rifle2 = doodad(n('wpn_batsad_Rifle2'), sprites.weapons_rifle2, 0, 0, 0, mixPickable(22, 46));
+export const wpn_batsad_Sniper1 = doodad(n('wpn_batsad_Sniper1'), sprites.weapons_sniper1, 0, 0, 0, mixPickable(21, 44));
+export const wpn_batsad_Gauss1 = doodad(n('wpn_batsad_Gauss1'), sprites.weapons_gauss1, 0, 0, 0, mixPickable(17, 45));
+export const wpn_batsad_MachineGun1 = doodad(n('wpn_batsad_MachineGun1'), sprites.weapons_machinegun1, 0, 0, 0, mixPickable(20, 43));
+export const wpn_batsad_MiniGun = doodad(n('wpn_batsad_MiniGun'), sprites.weapons_mini_gun, 0, 0, 0, mixPickable(15, 48));
+export const wpn_batsad_MissileLauncher = doodad(n('wpn_batsad_MissileLauncher'), sprites.weapons_missilelauncher1, 0, 0, 0, mixPickable(30, 45));
+export const wpn_batsad_Incinirator1 = doodad(n('wpn_batsad_Incinirator1'), sprites.weapons_incinirator1, 0, 0, 0, mixPickable(21, 46));
+export const wpn_batsad_Plasma1 = doodad(n('wpn_batsad_Plasma1'), sprites.weapons_plasmagun1, 0, 0, 0, mixPickable(24, 46));
+export const wpn_batsad_Gauss2 = doodad(n('wpn_batsad_Gauss2'), sprites.weapons_gauss2, 0, 0, 0, mixPickable(17, 42));
+export const wpn_batsad_AssaultRifle1 = doodad(n('wpn_batsad_AssaultRifle1'), sprites.weapons_assaultrifle1, 0, 0, 0, mixPickable(21, 45));
+export const wpn_batsad_GrenadeLauncher1 = doodad(n('wpn_batsad_GrenadeLauncher1'), sprites.weapons_grenadelauncher, 0, 0, 0, mixPickable(22, 43));
+export const wpn_batsad_Alien = doodad(n('wpn_batsad_Alien'), sprites.weapons_aliengun1, 0, 0, 0, mixPickable(22, 43));
+export const wpn_batsad_AssaultRifleZebra1 = doodad(n('wpn_batsad_AssaultRifleZebra1'), sprites.weapons_assaultriflezebra1, 0, 0, 0, mixPickable(18, 43));
+export const wpn_batsad_AssaultRifleZebra2 = doodad(n('wpn_batsad_AssaultRifleZebra2'), sprites.weapons_assaultriflezebra2, 0, 0, 0, mixPickable(13, 43));
+export const wpn_batsad_Rifle3 = doodad(n('wpn_batsad_Rifle3'), sprites.weapons_rifle3, 0, 0, 0, mixPickable(20, 45));
+export const wpn_batsad_AssaultRifle2 = doodad(n('wpn_batsad_AssaultRifle2'), sprites.weapons_assaultrifle2, 0, 0, 0, mixPickable(16, 46));
+export const wpn_batsad_Shotgun1 = doodad(n('wpn_batsad_Shotgun1'), sprites.weapons_shotgun1, 0, 0, 0, mixPickable(19, 47));
+export const wpn_batsad_Thompson = doodad(n('wpn_batsad_Thompson'), sprites.weapons_thompson, 0, 0, 0, mixPickable(25, 45));
+export const wpn_batsad_Infiltrator = doodad(n('wpn_batsad_Infiltrator'), sprites.weapons_infiltrator, 0, 0, 0, mixPickable(18, 43));
+export const wpn_batsad_Gauss3 = doodad(n('wpn_batsad_Gauss3'), sprites.weapons_gauss3, 0, 0, 0, mixPickable(10, 44));
+export const wpn_batsad_Laser1 = doodad(n('wpn_batsad_Laser1'), sprites.weapons_laser1, 0, 0, 0, mixPickable(26, 45));
+export const wpn_batsad_Shotgun2 = doodad(n('wpn_batsad_Shotgun2'), sprites.weapons_shotgun2, 0, 0, 0, mixPickable(19, 45));
+export const wpn_batsad_AntimaterielSniperRifle = doodad(n('wpn_batsad_AntimaterielSniperRifle'), sprites.weapons_antimaterielsniperrifle, 0, 0, 0, mixPickable(10, 43));
+export const wpn_batsad_Rifle4 = doodad(n('wpn_batsad_Rifle4'), sprites.weapons_rifle4, 0, 0, 0, mixPickable(14, 47));
+export const wpn_batsad_Rifle5 = doodad(n('wpn_batsad_Rifle5'), sprites.weapons_rifle5, 0, 0, 0, mixPickable(19, 47));
+export const wpn_batsad_Sniper2 = doodad(n('wpn_batsad_Sniper2'), sprites.weapons_sniper2, 0, 0, 0, mixPickable(24, 44));
+export const wpn_batsad_Rifle6 = doodad(n('wpn_batsad_Rifle6'), sprites.weapons_rifle6, 0, 0, 0, mixPickable(21, 46));
+export const wpn_batsad_Shotgun3 = doodad(n('wpn_batsad_Shotgun3'), sprites.weapons_shotgun3, 0, 0, 0, mixPickable(18, 48));
+export const wpn_batsad_Bozar = doodad(n('wpn_batsad_Bozar'), sprites.weapons_bozar, 0, 0, 0, mixPickable(18, 43));
+export const wpn_batsad_Scrap1 = doodad(n('wpn_batsad_Scrap1'), sprites.weapons_scrap1, 0, 0, 0, mixPickable(20, 47));
+export const wpn_batsad_Rifle7 = doodad(n('wpn_batsad_Rifle7'), sprites.weapons_rifle7, 0, 0, 0, mixPickable(21, 47));
+export const wpn_batsad_MachineGun2 = doodad(n('wpn_batsad_MachineGun2'), sprites.weapons_machinegun2, 0, 0, 0, mixPickable(17, 45));
+export const wpn_batsad_Paciencia = doodad(n('wpn_batsad_Paciencia'), sprites.weapons_paciencia, 0, 0, 0, mixPickable(17, 46));
+export const wpn_batsad_Scavvy = doodad(n('wpn_batsad_Scavvy'), sprites.weaponsNew_no_scavvy, 0, 0, 0, mixPickable(20, 45));
+export const wpn_batsad_Vdokh = doodad(n('wpn_batsad_Vdokh'), sprites.weaponsNew_z_vdokh, 0, 0, 0, mixPickable(16, 43));
+export const wpn_batsad_Wonderthunder = doodad(n('wpn_batsad_Wonderthunder'), sprites.weaponsNew_p_wonderthunder, 0, 0, 0, mixPickable(21, 45));
+export const wpn_batsad_Zdrada = doodad(n('wpn_batsad_Zdrada'), sprites.weaponsNew_z_zdrada, 0, 0, 0, mixPickable(17, 46));
+export const wpn_batsad_Krylorez = doodad(n('wpn_batsad_Krylorez'), sprites.weaponsNew_z_krylorez, 0, 0, 0, mixPickable(19, 47));
+export const wpn_batsad_Cheeselegs = doodad(n('wpn_batsad_Cheeselegs'), sprites.weaponsNew_g_cheeselegs, 0, 0, 0, mixPickable(22, 47));
+export const wpn_batsad_Mcclean = doodad(n('wpn_batsad_Mcclean'), sprites.weaponsNew_unnamed18, 0, 0, 0, mixPickable(18, 47));
+
 
 addLongHoldItem(nukaSign.type);
 addLongHoldItem(knifeSpear.type);

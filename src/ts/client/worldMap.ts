@@ -39,7 +39,7 @@ import { isFlyingDown, standing, trotting, walking } from '../common/ponyStates'
 import { WeatherHandler } from './weather/weatherHandler';
 import { getWalkableState, hasWalkableFlag } from '../common/walkable';
 import { canAddItemToInventory, getInventorySlotsCount } from '../common/inventory';
-import { updateBullets } from './gunsLogic';
+
 import { pickAny } from '../common/bounds';
 import { MapType, Season } from '../common/interfaces/commonInterfaces';
 import { AnimatorState } from '../common/animator';
@@ -556,7 +556,6 @@ export function updateMap(map: WorldMap, delta: number) {
 		}
 
 	});
-	updateBullets(map, delta);
 }
 
 

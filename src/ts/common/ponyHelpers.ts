@@ -1,6 +1,6 @@
 import { DrawPonyOptions, NoDraw, PonyStateFlags, SwimType,
 	HeadAnimation, Entity, Expression, PaletteSpriteBatch,
-	EntityEffect } from './interfaces/interfaces';
+	EntityEffect, MuzzleFlash } from './interfaces/interfaces';
 import { SHADOW_COLOR, blushColor } from './colors';
 import { stand } from './ponyAnimations';
 
@@ -31,6 +31,9 @@ export class PonyState extends PonyStateBase {
 	};
 	headAnimation: HeadAnimation | undefined = undefined;
 	holding: Entity | undefined = undefined;
+	holdingGun: Entity | undefined = undefined;
+	muzzleFlashesMouth: MuzzleFlash[] = [];
+	muzzleFlashesBattleSaddle: MuzzleFlash[] = [];
 	expression: Expression | undefined = undefined;
 	drawFaceExtra?: ((batch: PaletteSpriteBatch) => void) | undefined = undefined;
 }
@@ -46,6 +49,7 @@ export function isStateEqual(a: PonyState, b: PonyState) {
 		a.blinkFrame === b.blinkFrame &&
 		a.blushColor === b.blushColor &&
 		a.holding === b.holding &&
+		a.holdingGun === b.holdingGun &&
 		a.expression === b.expression &&
 		a.headEffects.hash === b.headEffects.hash &&
 		a.bodyEffects.hash === b.bodyEffects.hash &&
@@ -62,6 +66,7 @@ export function defaultDrawPonyOptions(): DrawPonyOptions {
 		shadow: false,
 		extra: false,
 		toy: 0,
+		gun: 0,
 		swimming: SwimType.None,
 		bounce: false,
 		shadowColor: SHADOW_COLOR,

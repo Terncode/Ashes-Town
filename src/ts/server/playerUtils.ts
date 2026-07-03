@@ -12,7 +12,9 @@ import {
 	isExpressionAction, EntityPlayerState, UpdateFlags, InteractAction, Rect, HistoryActionResult, MapFlags, MessageType, InventoryObject,
 	WeaponDescriptionMelee,
 	Playable,
-	AudioType
+	AudioType,
+	AdditionalHoldData,
+	EntityOrPonyOptions
 } from '../common/interfaces/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import {
@@ -47,7 +49,7 @@ import { Language, DefinedLocalization } from '../common/localization';
 import { InventoriesService } from './services/inventoriesService';
 import { getTradeEntity } from './tradeItems';
 import { getInventorySlotsCount, holdableMap } from '../common/inventory';
-import { handleItemDrop } from './inventoryServerUtils';
+import { handleItemDrop, isEqualWeaponData } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
 import { lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lKilledByPlayer, lNotFeelingGood } from './localization/langMisc';
@@ -996,17 +998,89 @@ export function expressionAction(client: IClient, action: Action) {
 
 // hold
 
-export function holdItem(entity: ServerEntity, hold: number) {
-	if (entity.options && entity.options.hold !== hold) {
+export function holdItem(entity: ServerEntity, entityType: number, additionalData?: AdditionalHoldData) {
+	if (entity.options) {
+		if (!entity.client)
+			return;
+
+		const currentHold = entity.options.hold;
+		const holdData = (entity as KillableServerEntity).holdData;
+		if (currentHold && currentHold === entityType && isEqualWeaponData(holdData, additionalData))
+			return;
+
+		const hold = entityType;
+
+		(entity as KillableServerEntity).holdData = additionalData;
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.HoldUpdate, additionalData);
+		}
 		updateEntityOptions(entity, { hold });
 	}
 }
 
 export function unholdItem(entity: ServerEntity) {
 	if (entity.options && entity.options.hold) {
-		updateEntityOptions(entity, { hold: 0 });
+		if (!entity.client)
+			return;
+
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.HoldUpdate, undefined);
+		}
+		if ((entity as KillableServerEntity).holdData) {
+			delete (entity as KillableServerEntity).holdData;
+		}
+
+		updateEntityOptions(entity, { hold: undefined });
 		delete entity.options.hold;
 	}
+}
+
+// battle saddle "gun"
+export function holdGun(entity: ServerEntity, gunIndex: number, additionalData?: AdditionalHoldData) {
+	if (entity.options) {
+		if (!entity.client)
+			return;
+
+		const currentBattleSaddle = entity.options.gun;
+		const gunData = (entity as KillableServerEntity).gunData;
+		if (currentBattleSaddle && currentBattleSaddle === gunIndex && isEqualWeaponData(gunData, additionalData))
+			return;
+		const gun = gunIndex;
+
+		if (additionalData) {
+			(entity as KillableServerEntity).gunData = additionalData;
+			if (entity.client) {
+				entity.client.actionParam(-1, Action.GunHoldUpdate, additionalData);
+			}
+		}
+
+		updateEntityOptions(entity, { gun });
+	}
+}
+
+export function unholdGun(entity: ServerEntity) {
+	if (!entity.client)
+		return;
+
+	if ((entity as KillableServerEntity).gunData) {
+		delete (entity as KillableServerEntity).gunData;
+		if (entity.client) {
+			entity.client.actionParam(-1, Action.GunHoldUpdate, undefined);
+		}
+	}
+
+	if (entity.options && entity.options.gun) {
+		updateEntityOptions(entity, { gun: 0 });
+		delete entity.options.gun;
+	}
+}
+
+export function getGunItemType(entity: ServerEntity) {
+	return getGunTypeFromOptions(entity.options);
+}
+
+export function getGunTypeFromOptions(options?: EntityOrPonyOptions) {
+	return options && options.gun && options.gun;
 }
 
 export function holdUnholdItem(entity: ServerEntity, hold: number) {

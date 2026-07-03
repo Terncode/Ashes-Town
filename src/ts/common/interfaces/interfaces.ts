@@ -771,6 +771,9 @@ export interface Pony extends Entity {
 	swimming: boolean;
 	inTheAirDelay: number;
 	hold: number;
+	gun: number;
+	holdData?: AdditionalHoldData;
+	gunData?: AdditionalHoldData;
 	attackAnimation: number;
 	__palettePonyInfo: PalettePonyInfo | undefined;
 	headAnimation: HeadAnimation | undefined;
@@ -1199,6 +1202,7 @@ export interface PonyOptions {
 	tag?: string; // TODO: move to flags ?
 	extra?: boolean; // TODO: move to flags ?
 	hold?: number;
+	gun?: number;
 	toy?: number;
 	//effect
 	drunk?: number;
@@ -1681,6 +1685,7 @@ export const enum InvAction {
 	None = 0,
 	Hold,
 	Drop,
+	Gun,
 	//Heal,
 	//Quest,
 	//IDK,
@@ -1712,8 +1717,8 @@ export interface ButtonActionSlot {
 	action: ButtonAction | undefined;
 }
 
-export interface CreateInventoryItem extends InvItemDes {
-	(quantity: number, damaged?: number): InventoryItem;
+export interface CreateInventoryItem<T = undefined> extends InvItemDes {
+	(quantity: number, damaged?: number): InventoryItem<T>;
 }
 
 export interface InvItemDes {
@@ -1727,12 +1732,14 @@ export interface InvItemDes {
 	maxDurability?: number;
 	displayedName?: number;
 	icon?: DrawableInstructions;
+	additionalData?: InventoryAdditionalData;
 }
 
-export interface InventoryItem {
+export interface InventoryItem<T = any> {
 	id: string;
 	quantity: number;
 	damage?: number;
+	data?: T;
 }
 
 export enum InventoryItemFlags {
@@ -1740,6 +1747,11 @@ export enum InventoryItemFlags {
 	CannotDropOnPublicMap = 1,
 	CannotDropOnPrivateMap = 2,
 	ForbidSelling = 4,
+}
+
+export enum InventoryAdditionalData {
+	None = 0,
+	WeaponData = 1,
 }
 
 
@@ -1806,6 +1818,8 @@ export const enum Action {
 	PartyLeave,
 	PartyPvp,
 	PartyResetScore,
+	HoldUpdate,
+	GunHoldUpdate,
 }
 export enum HistoryActionResult {
 	Fail,
@@ -1912,6 +1926,8 @@ export interface IServerActions {
 	actionParam(action: Action, param: any): void;
 	actionParam2(action: Action, param: any): void;
 	actionParam3(action: Action, param: any): void;
+	shoot(mouth: boolean, firingMode: FiringMode, value: boolean): Promise<boolean>;
+	reload(mouth: boolean): Promise<boolean>;
 	undoRedo(isRedo: boolean): void;
 	replaceEntity(entityId: number, type: number, flags: ServerFlags): void;
 	inventoryItemUse(inventoryItemPos: number): void;
@@ -2273,6 +2289,7 @@ export interface DrawPonyOptions {
 	shadow: boolean;
 	extra: boolean;
 	toy: number;
+	gun: number;
 	swimming: SwimType;
 	bounce: boolean;
 	shadowColor: number;
@@ -2951,6 +2968,140 @@ export interface WeaponDamage {
 
 export interface DeathScreen {
 	message: string;
+}
+
+export const enum MapFirearmUsage {
+	Forbidden = 0,
+	PartyOnly = 1,
+	Allowed = 2,
+}
+
+export const enum FiringMode {
+	Safe = 0,
+	Automatic = 1,
+	Burst = 2,
+	SingleShot = 4,
+	DoubleShot = 8,
+	Laser = 16,
+	Torch = 32,
+	Melee = 64,
+}
+
+export const AUTOMATIC_MODES: FiringMode = FiringMode.Automatic | FiringMode.Burst | FiringMode.DoubleShot | FiringMode.Torch;
+
+export interface WeaponData {
+	magazine: number | null; // bullets
+	mode: FiringMode; // firingMode
+	damage: number; // damage
+}
+
+export type AdditionalHoldData = undefined | WeaponData;
+
+export interface MuzzleFlash {
+	entity: Entity;
+	lastTime: number;
+}
+
+// Firearms (ported from guns2)
+export interface FirearmWeaponDescriptions {
+	[type: number]: FirearmWeaponDescription;
+}
+
+export interface WeaponBulletBase {
+	entity: CreateEntityMethod[];
+	lifeTime: number;
+}
+export interface WeaponBullet extends WeaponBulletBase {
+	speed: number;
+	offset?: Point;
+}
+export interface WeaponCasing extends WeaponBulletBase {
+	offset: Point;
+	trajectoryCircle?: Point;
+}
+export interface WeaponSound {
+	fire?: Playable[];
+	reload?: Playable[];
+	modeSwitch?: Playable[];
+	empty?: Playable[];
+}
+export interface MuzzleFlashDef {
+	entities: CreateEntityMethod[];
+	offset: Point;
+}
+export interface WeaponSpeciation {
+	damage: number;
+	force: number;
+	fireRate: number;
+	reloadTime: number;
+	accuracy: number;
+	magAmmo: number;
+}
+export interface FirearmWeaponDescription {
+	type: number;
+	magazine: CreateInventoryItem<undefined>;
+	firingModes: FiringMode;
+	specifications: WeaponSpeciation;
+	barrel: Point;
+	bullet: WeaponBullet;
+	shootingGun?: number;
+	casing?: WeaponCasing;
+	muzzleFlash?: MuzzleFlashDef;
+	weaponDamage?: WeaponDamage;
+	sounds?: WeaponSound;
+}
+export interface ShootEntity {
+	entity?: Entity;
+	speed: number;
+	time: number;
+	lifeTime: number;
+}
+export interface ShootCasingEntity extends Omit<ShootEntity, 'speed'> {
+	trajectory: Point[];
+}
+export interface Shoot {
+	pony: Pony;
+	casing?: ShootCasingEntity;
+}
+export interface Casing {
+	trajectory: Point[];
+	entity: Entity;
+}
+
+export interface HoldingGunState {
+	holding: Entity | undefined;
+	timeout: NodeJS.Timeout;
+}
+
+export const enum ShootType {
+	None = 0,
+	Mouth = 1,
+	BattleSaddle,
+}
+
+export interface ShootDes {
+	shootType: ShootType;
+	newX: number;
+	laserType: number;
+	break: boolean;
+	type: number;
+}
+
+export interface FirearmState {
+	type: ShootType;
+	reloading: boolean;
+	rapidShooting: boolean;
+}
+
+export interface FirearmStateServer extends FirearmState {
+	lastShot: number;
+}
+
+export interface BattleSaddleGun {
+	type: number;
+	name: string;
+	entity: CreateEntityMethod;
+	invItem?: CreateInventoryItem<WeaponData>;
 }
 
 export type LocaleIndex = number;

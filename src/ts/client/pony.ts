@@ -54,7 +54,6 @@ import { playEffect } from './handlers';
 import * as sprites from '../generated/sprites';
 import { withAlpha } from '../common/color';
 import { getTile, isSewerTile, isSwampTile } from '../common/tileUtils';
-import { updateGunHold } from './gunsLogic';
 import { random } from '../lodash';
 import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { MapType } from '../common/interfaces/commonInterfaces';
@@ -120,6 +119,7 @@ export function createPony(
 		site: undefined,
 		modInfo: undefined,
 		hold: 0,
+		gun: 0,
 		attackAnimation: 0,
 		__palettePonyInfo: undefined,
 		headAnimation: undefined,
@@ -773,7 +773,6 @@ export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const hasLight = hasDrawLight(pony);
 	const hasLightSprite1 = hasLightSprite(pony);
 
-	updateGunHold(pony, ponyState.holding); // update hold ref if pony is shooting
 	addOrRemoveFromEntityList(game.__map.__entitiesLight, pony, hadLight, hasLight);
 	addOrRemoveFromEntityList(game.__map.__entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }

@@ -24,7 +24,6 @@ import {
 import { nameToHTML } from '../common/emoji';
 import { createLightData } from '../common/timeUtils';
 import { defaultPalette } from '../generated/sprites';
-import { shoot } from './gunsLogic';
 import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
@@ -253,12 +252,6 @@ export class ClientActions extends ClientActionsTemplate {
 				break;
 			case Action.KickReason:
 				this.gameService.leftMessage = string;
-				break;
-			case Action.Shoot:
-				const pony = this.game.__map.__entitiesById.get(id);
-				if (pony && isPony(pony)) {
-					shoot(this.game, pony, param as number);
-				}
 				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
