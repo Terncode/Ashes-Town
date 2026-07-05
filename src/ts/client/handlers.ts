@@ -1163,7 +1163,7 @@ function updateEntityOptionsInternal(entity: Entity, options: Partial<EntityOrPo
 	}
 
 	if (isPony(entity)) {
-		if ('hold' in options) {
+		if ('hold' in options || 'gun' in options ) {
 			updatePonyHold(entity, game);
 		}
 	}

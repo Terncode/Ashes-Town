@@ -84,6 +84,7 @@ export function createServerMap(
 	const state: MapState = { ...defaultMapState };
 	const spawnArea = rect(0, 0, 1, 1);
 	const lockedTiles = new Set<number>();
+	const regionOptChecks: ServerRegion[][] = [];
 
 	if (regionsX <= 0 || regionsY <= 0 || width > POSITION_MAX || height > POSITION_MAX) {
 		throw new Error('Invalid map parameters');
@@ -94,7 +95,7 @@ export function createServerMap(
 		__regions: regions, regionsX, regionsY, defaultTile, spawnArea, lockedTiles,
 		spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(), controllers: [],
 		dontUpdateTilesAndColliders: false, tilesLocked: false, editingLocked: false,
-		clientCount: 0, editableWallLimits: 0,
+		clientCount: 0, editableWallLimits: 0, regionOptChecks, firearmUsage: 0,
 		hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0, editableObjectLimits: 0};
 
 	if (initRegions) {
@@ -102,6 +103,11 @@ export function createServerMap(
 			for (let rx = 0; rx < regionsX; rx++) {
 				regions.push(createServerRegion(rx, ry, defaultTile));
 			}
+		}
+		const len = regions.length * 2;
+		for (let i = 0; i < len; i++) {
+			const region = regions[i % regions.length];
+			regionOptChecks.push(getCrossRegions(region, serverMap, regions.length < i));
 		}
 	}
 
@@ -113,16 +119,25 @@ export function serverMapInstanceFromTemplate(map: ServerMap): ServerMap {
 		id, usage, type, flags, width, height, state, regionsX, regionsY, defaultTile, spawnArea, lockedTiles, world, minimap
 	} = map;
 
-	return {
+	const regions = map.__regions.map(cloneServerRegion);
+
+	const newMap: ServerMap = {
 		minimap,
 		id, usage, type, flags, width, height, state: { ...state }, world,
-		__regions: map.__regions.map(cloneServerRegion),
+		__regions: regions,
 		regionsX, regionsY, defaultTile, spawnArea,
 		lockedTiles, spawns: new Map(), respawns: [], instance: undefined, lastUsed: Date.now(),
 		controllers: [], dontUpdateTilesAndColliders: true, tilesLocked: map.tilesLocked,
 		editingLocked: false, hasHouse: false, tileChangeRange: 0, editableEntitiesCount: 0,
-		editableObjectLimits: 0, clientCount: 0,
+		editableObjectLimits: 0, clientCount: 0, firearmUsage: 0,
+		regionOptChecks: [],
 	};
+	const len = regions.length * 2;
+	for (let i = 0; i < len; i++) {
+		const region = regions[i % regions.length];
+		newMap.regionOptChecks.push(getCrossRegions(region, newMap, regions.length < i));
+	}
+	return newMap;
 }
 
 export function copyMapTiles(target: ServerMap, source: ServerMap) {
@@ -1185,4 +1200,29 @@ export async function getMapCacheInfos(): Promise<WorldMapFileData[]> {
 		} catch { }
 	}
 	return mapInfos;
+}
+
+function getCrossRegions(region: ServerRegion, map: ServerMap, right: boolean): ServerRegion[] {
+	const regionCenter = region;
+	const regionIndex = map.__regions.indexOf(region);
+	const regionTop = map.__regions[regionIndex - map.regionsX];
+	const regionBottom = map.__regions[regionIndex + map.regionsX];
+	let sideRegion1: ServerRegion | undefined = undefined;
+	let sideRegion2: ServerRegion | undefined = undefined;
+	let sideRegion3: ServerRegion | undefined = undefined;
+
+	if (right) {
+		if (regionCenter.x < map.regionsX - 1) {
+			sideRegion1 = map.__regions[regionIndex + 1 - map.regionsX];
+			sideRegion2 = map.__regions[regionIndex + 1];
+			sideRegion3 = map.__regions[regionIndex + 1 + map.regionsX];
+		}
+	} else {
+		if (regionCenter.x > 0) {
+			sideRegion1 = map.__regions[regionIndex - 1 - map.regionsX];
+			sideRegion2 = map.__regions[regionIndex - 1];
+			sideRegion3 = map.__regions[regionIndex - 1 + map.regionsX];
+		}
+	}
+	return [regionCenter, regionTop, regionBottom, sideRegion1, sideRegion2, sideRegion3].filter(r => r) as ServerRegion[];
 }

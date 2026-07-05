@@ -481,9 +481,6 @@ page-loader(*ngIf="!playing")
 						tab([title]="getLang(lang.lCharOther)")
 							.accessory-tab(*tabContent)
 								set-selection(
-									[label]="getLang(lang.lCharBattleSaddles)" [set]="info.waistBattleAccessory" [sets]="waistBattleAccessories" [darken]="darken"
-									[nonLockable]="true" (change)="changed()")
-								set-selection(
 									*ngIf="hasGun(info.waistBattleAccessory.type)" label="{{getLang(lang.lCharWeapons)}}" [set]="info.waistGunAccessory" [darken]="darken"
 									[showColorPickers]="false"
 									[sets]="waistGunAccessories" (change)="changed()")

@@ -37,7 +37,9 @@ export function releasePony(pony: Pony) {
 	if (pony.ponyState.holding) {
 		releaseEntity(pony.ponyState.holding);
 	}
-
+	if (pony.ponyState.holdingGun) {
+		releaseEntity(pony.ponyState.holdingGun);
+	}
 	releasePalettePonyInfo(pony);
 }
 

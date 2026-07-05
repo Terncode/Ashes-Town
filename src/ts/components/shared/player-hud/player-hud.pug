@@ -1,0 +1,43 @@
+.gun-interface(*ngIf="isHoldingAnyWeapon")
+    div(*ngIf="heldGun && battleSaddleGun")
+        button.mode-button([ngClass]="getTabClass(true)"  (click)="setShootType(true)") Mouth gun
+        button.mode-button([ngClass]="getTabClass(false)" (click)="setShootType(false)") Battle saddle
+
+    .d-flex.flex-row
+        .d-flex.flex-column
+            div(*ngFor="let mode of firingModes")
+                button.mode-button(
+                    *ngIf="hasMode(mode.value)" 
+                    [ngClass]="modeButtonClass(mode.value)"
+                    (click)="selectFiringMode(mode.value)"
+                ) {{mode.name}}
+
+        button(
+            (mousedown)="shoot(true)"
+            (mouseup)="shoot(false)"
+            (touchstart)="shoot(true)"
+            (touchend)="shoot(false)"
+            [ngClass]="getButtonFiringState()"
+            )
+
+    div.d-flex.flex-column(*ngIf="renderReload")
+        button.mode-button(
+                (click)="reload()"
+                [disabled]="!canReload"
+            ) 
+            .reloading-progress(*ngIf="reloadingProgress")
+                .reloading-progress-bar([style]="reloadingProgress")
+            | reload
+        div(*ngIf="ammoStatus")
+            | {{ammoStatus.current}} / {{ammoStatus.max}}    
+    
+    
+    button.btn.btn-sm.mode-button([tooltip]="showDetails ? 'Hide details' : 'Show details'" (click)="showDetails = !showDetails") Debug stats
+    div.m-2(*ngIf="showDetails")
+        div(*ngFor="let spec of specs")
+            span {{spec.name}} | 
+            span([tooltip]="'Current value'") {{spec.value || 'null'}} / 
+            span([tooltip]="'Max value (All guns calculated)'") {{spec.max}}
+                
+            div.bar-weapon([tooltip]="spec * 100")
+                div.bar-weapon-fill([style]="getFill(spec)")

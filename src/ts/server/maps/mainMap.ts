@@ -5,7 +5,7 @@ import {
 	createServerMap, deserializeMap, snapshotTiles, setTile, lockTile, lockTiles
 } from '../serverMap';
 import {
-	TileType, MessageType, ServerFlags, MapFlags, PathColliderNode, Point, EntityState
+	TileType, MessageType, ServerFlags, MapFlags, PathColliderNode, Point, EntityState, MapFirearmUsage
 } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -5709,8 +5709,10 @@ export function createMainMap(world: World): ServerMap {
 		TileType.Grass, MapUsage.Public, world
 	);
 
-	map.flags |= MapFlags.EditableEntitiesFire | MapFlags.EnableMelee;
+
+	map.flags |= MapFlags.EditableEntitiesFire | MapFlags.EnableAttack;
 	map.tileChangeRange = 20;
+	map.firearmUsage = DEVELOPMENT ? MapFirearmUsage.Allowed : MapFirearmUsage.PartyOnly;
 	// spawns
 	map.spawnArea = rect(158.5, 49.875, 3, 0.75);
 

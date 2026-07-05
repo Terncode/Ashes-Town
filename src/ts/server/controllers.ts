@@ -9,3 +9,4 @@ export * from './controllers/lightController';
 export * from './controllers/updateController';
 export * from './controllers/plantController';
 export * from './controllers/weatherController';
+export * from './controllers/bulletController';

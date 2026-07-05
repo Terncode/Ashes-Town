@@ -82,6 +82,8 @@ import { createMotelRoom2Map } from './maps/motelRoom2Map';
 import { createMotelRoom3Map } from './maps/motelRoom3Map';
 import { createShelter1 } from './maps/shelter1';
 import { CloudController, WeatherController } from './controllers';
+import { BulletController } from './controllers/bulletController';
+import { WeaponService } from './weaponService';
 
 interface AddedEntity {
 	name: string;
@@ -128,6 +130,8 @@ export class World {
 	offlineClients = new ClientsMapper(true);
 	baseTime = 0;
 	aiController = new AIcontroller();
+	bulletController = new BulletController(this);
+	weaponService = new WeaponService(this);
 	editorAdded = new Map<string, AddedEntity[]>();
 	private entityById = new Map<number, ServerEntity>();
 	private reservedIds = new Map<number, string>();
@@ -141,6 +145,8 @@ export class World {
 	) {
 		// this.mapPools.set('island', createPool(10, () => createIslandMap(this, true), resetIslandMap));
 		// this.mapPools.set('house', createPool(10, () => createHouseMap(this, true), resetHouseMap));
+
+		this.controllers.push(this.bulletController);
 
 		attachDebugMethod('world', this);
 
@@ -838,6 +844,13 @@ export class World {
 		client.mapState(getMapInfo(client.map), client.map.state);
 
 		client.actionParam(-1, Action.MoneyUpdate, client.money.get());
+		if (client.pony.holdData) {
+			client.actionParam(-1, Action.HoldUpdate, client.pony.holdData);
+		}
+		if (client.pony.gunData) {
+			client.actionParam(-1, Action.GunHoldUpdate, client.pony.gunData);
+		}
+
 		if (this.getSettings().verboseLogging) {
 			client.reporter.systemLog(`Join inventory: ${stringifyInventory(client.inventory.get())}`);
 		}

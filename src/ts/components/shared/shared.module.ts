@@ -89,6 +89,7 @@ import { ChangelogPopupButton } from './changelog-popup/changelog-popup-button';
 import { MoneyText } from './money-text/money-text';
 import { HealthBar } from './health-bar/health-bar';
 import { WeaponActivator } from './weapon-activator/weapon-activator';
+import { PlayerHud } from './player-hud/player-hud';
 import { TmNgOdometerModule } from 'odometer-ngx';
 import { PickableModal } from './pickable-modal/pickable-modal';
 import { WarpModal } from './warp-modal/warp-modal';
@@ -209,6 +210,7 @@ const declarations = [
 	MoneyText,
 	WeaponActivator,
 	HealthBar,
+	PlayerHud,
 	GameMap,
 	GameMapModal,
 	Debugger,

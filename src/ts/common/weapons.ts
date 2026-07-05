@@ -10,7 +10,6 @@ import { toWorldX, toWorldY } from './positionUtils';
 
 export const holdWeapons = new Map<number, WeaponDescriptionBase<any>>();
 
-
 export class WeaponBuilderBase<WS extends WeaponSpeciationBase, WD extends WeaponDescriptionBase<WS>> {
 	protected base: Partial<WD> = {};
 	protected _specification = new WeaponSpecificatorBuilder<WS, WD>(this);

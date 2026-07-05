@@ -84,11 +84,11 @@ export function createDevEditorCommands(world: World) {
 						const clients = moveAllClientsFromMapToMap(world, map, newMap);
 						removeItemFast(world.maps, map);
 						setTimeout(() => {
-							for (const client of clients) {
+							clients.forEach(client => {
 								if (!client.offline) {
 									saySystem(client, `Moved because map was destroyed!`);
 								}
-							}
+							});
 						}, SECOND);
 					} else {
 						return saySystem(client, `There must be at least one map available for living`);

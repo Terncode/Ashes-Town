@@ -60,6 +60,7 @@ import { MapType } from '../common/interfaces/commonInterfaces';
 import { setPaletteManager } from '../common/paletteManager';
 import { MELEE_SOUNDS } from '../common/sounds';
 import { PONY_HEIGHT, PONY_WIDTH } from '../common/ponyBounds';
+import { getBattleSaddleEntity } from '../common/battleSaddleMap';
 
 const flyY = 15;
 const lightExtentX = 100;
@@ -501,7 +502,9 @@ const magickLightSizes = [
 export function drawPonyEntityLight(batch: SpriteBatch, pony: Pony, options: DrawOptions) {
 	const ponyState = pony.ponyState;
 	const holding = ponyState.holding;
+	const gunHolding = ponyState.holding;
 	const drawHolding = holding !== undefined && holding.drawLight !== undefined;
+	const drawHoldingGun = gunHolding !== undefined && gunHolding.drawLight !== undefined;
 	const drawMagic = pony.magicEffect.currentAnimation !== undefined;
 	const draw = drawHolding || drawMagic;
 
@@ -516,6 +519,11 @@ export function drawPonyEntityLight(batch: SpriteBatch, pony: Pony, options: Dra
 			holding!.y = toWorldY(holding!.pickableY!);
 			holding!.drawLight!(batch, options);
 		}
+		if (drawHoldingGun) {
+			gunHolding!.x = toWorldX(gunHolding!.pickableX!);
+			gunHolding!.y = toWorldY(gunHolding!.pickableY!);
+			gunHolding!.drawLight!(batch, options);
+		}
 
 		if (drawMagic) {
 			const size = 200 * (magickLightSizes[pony.magicEffect.frame] || 0);
@@ -529,7 +537,9 @@ export function drawPonyEntityLight(batch: SpriteBatch, pony: Pony, options: Dra
 export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, options: DrawOptions) {
 	const ponyState = pony.ponyState;
 	const holding = ponyState.holding;
+	const holdingGun = ponyState.holdingGun;
 	const drawHolding = holding !== undefined && holding.drawLightSprite !== undefined;
+	const drawHoldingGun = holdingGun !== undefined && holdingGun.drawLightSprite !== undefined;
 	// const drawMagic = pony.magicEffect.currentAnimation !== undefined;
 	const draw = drawHolding; // || drawMagic;
 
@@ -544,6 +554,12 @@ export function drawPonyEntityLightSprite(batch: SpriteBatch, pony: Pony, option
 			holding!.y = toWorldY(holding!.pickableY!);
 			holding!.drawLightSprite!(batch, options);
 		}
+		if (drawHoldingGun) {
+			holdingGun!.x = toWorldX(holdingGun!.pickableX!);
+			holdingGun!.y = toWorldY(holdingGun!.pickableY!);
+			holdingGun!.drawLightSprite!(batch, options);
+		}
+
 
 		// if (drawMagic) {
 		// 	const frame = pony.magicEffect.frame;
@@ -685,6 +701,11 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		state.holding.update !== undefined &&
 		state.holding.update(delta, gameTime);
 
+	const holdingGunUpdated =
+		state.holdingGun !== undefined &&
+		state.holdingGun.update !== undefined &&
+		state.holdingGun.update(delta, gameTime);
+
 	const headEffects = updateEffects(state.headEffects.effects, delta, gameTime);
 	const bodyEffects = updateEffects(state.bodyEffects.effects, delta, gameTime);
 	const updatedEffects = headEffects ||  bodyEffects;
@@ -719,13 +740,16 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		const right = isFacingRight(pony);
 
 		if (
-			holdingUpdated || updatedEffects ||
+			holdingUpdated || updatedEffects || holdingGunUpdated ||
 			toScreenX(pony.x) !== pony.lastX || toScreenYWithZ(pony.y, pony.z) !== pony.lastY ||
 			pony.lastRight !== right || pony.zzzEffect.dirty || pony.cryEffect.dirty ||
 			pony.sneezeEffect.dirty || pony.holdPoofEffect.dirty || pony.heartsEffect.dirty ||
 			pony.magicEffect.dirty || pony.confettiShootEffect.dirty || pony.drunkEffect.dirty ||
 			options.flipped !== right || options.selected !== pony.selected ||
 			options.extra !== pony.extra || options.toy !== pony.toy ||
+			options.toy !== pony.toy ||
+			options.gun !== pony.gun ||
+			state.muzzleFlashesMouth.length || state.muzzleFlashesBattleSaddle || pony.posAnimator?.x || pony.posAnimator?.y ||
 			!isStateEqual(pony.lastState, state)
 		) {
 			pony.discardBatch = true;
@@ -753,26 +777,35 @@ function updateEffects(entities: EntityEffectLifetime[], delta: number, gameTime
 		.some(e => e);
 }
 
+
+function updateHold(pony: Pony, holdKey: 'hold' | 'gun', stateKey: 'holding' | 'holdingGun', createEntity: (id?: number) => Entity | undefined) {
+	const ponyState = pony.ponyState;
+	if (pony[holdKey] && pony[holdKey] !== 0) {
+		if (ponyState[stateKey] === undefined) {
+			ponyState[stateKey] = createEntity(pony[holdKey]);
+		} else if (ponyState[stateKey]!.type !== pony[holdKey]) {
+			releaseEntity(ponyState[stateKey]!);
+			ponyState[stateKey] = createEntity(pony[holdKey]);
+		}
+	} else if (ponyState[stateKey] !== undefined) {
+		releaseEntity(ponyState[stateKey]!);
+		ponyState[stateKey] = undefined;
+	}
+}
+
 export function updatePonyHold(pony: Pony, game: PonyTownGame) {
 	const ponyState = pony.ponyState;
 	const hadLight = hasDrawLight(pony);
 	const hadLightSprite = hasLightSprite(pony);
 
-	if (pony.hold !== 0) {
-		if (ponyState.holding === undefined) {
-			ponyState.holding = createAnEntity(pony.hold, 0, 0, 0, {}, pony.paletteManager, game);
-		} else if (ponyState.holding.type !== pony.hold) {
-			releaseEntity(ponyState.holding);
-			ponyState.holding = createAnEntity(pony.hold, 0, 0, 0, {}, pony.paletteManager, game);
-		}
-	} else if (ponyState.holding !== undefined) {
-		releaseEntity(ponyState.holding);
-		ponyState.holding = undefined;
-	}
+	updateHold(pony, 'hold', 'holding', id => id && createAnEntity(id!, 0, 0, 0, {}, pony.paletteManager, game) || undefined);
+	updateHold(pony, 'gun', 'holdingGun', id => id && createAnEntity(getBattleSaddleEntity(id)!.type, 0, 0, 0, {}, pony.paletteManager, game) || undefined);
+
 
 	const hasLight = hasDrawLight(pony);
 	const hasLightSprite1 = hasLightSprite(pony);
 
+	game.weaponHandler.updateGunHold(pony, ponyState.holding);
 	addOrRemoveFromEntityList(game.__map.__entitiesLight, pony, hadLight, hasLight);
 	addOrRemoveFromEntityList(game.__map.__entitiesLightSprite, pony, hadLightSprite, hasLightSprite1);
 }

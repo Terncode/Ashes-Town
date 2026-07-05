@@ -5,7 +5,7 @@ import { createServerMap, deserializeMap, snapshotTiles, setTile } from '../serv
 import {
 	TileType, WallType, MessageType, ServerFlags, MapFlags, LeaveReason, EntityFlags,
 	EntityState, Point, TradeType, UpdateFlags, ExpressionExtra, Eye, Iris, Muzzle,
-	PlayerTradeIntractableInterface, Rect
+	PlayerTradeIntractableInterface, Rect, MapFirearmUsage
 } from '../../common/interfaces/interfaces';
 import { rect } from '../../common/rect';
 import * as entities from '../../common/entities';
@@ -839,8 +839,8 @@ export function createCopyMainMap(world: World): ServerMap {
 		MapUsage.Public, world
 	);
 
-	map.flags |= MapFlags.EdibleGrass | MapFlags.EnableMelee;
-
+	map.flags |= MapFlags.EdibleGrass | MapFlags.EnableAttack;
+	map.firearmUsage = MapFirearmUsage.Allowed;
 	// spawns
 
 	map.spawnArea = rect(55, 22, 3, 3);

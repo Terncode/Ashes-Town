@@ -1,5 +1,6 @@
 import {
-	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point
+	Entity, Rect, EntityState, UpdateFlags, Action, EntityOrPonyOptions, UpdateType, TileType, canWalk, setAnimationToEntityState, Point,
+	IMap, Region
 } from '../common/interfaces/interfaces';
 import { normalize, containsPoint, boundsIntersect, clamp, pointInXYWH, hasFlag, setFlag } from '../common/utils';
 import { ServerEntity, ServerEntityWithClient, ServerMap, EntityUpdateBase, IClient, KillableServerEntity } from './serverInterfaces';
@@ -13,7 +14,7 @@ import { writeOneEntity, writeOneUpdate } from '../common/encoders/updateEncoder
 import { PONY_TYPE, REGION_SIZE } from '../common/constants';
 import { grapesPurple, grapesGreen } from '../common/entities';
 import { getRegionGlobal, getRegion, isEntityCollidingPathFinderNode } from '../common/region';
-import { getTile } from '../common/tileUtils';
+import { getTile, getTileSpeed } from '../common/tileUtils';
 import { encodeString } from '../common/binary/binaryUTF8';
 import { BinaryWriter, resizeWriterWithData, writeUint16, writeUint32, writeUint8 } from '../common/binary/binaryWriter';
 
@@ -131,6 +132,12 @@ export function stopMoving(serverEntity: ServerEntity, now: number) {
 	if (serverEntity.vx !== 0 && serverEntity.vy !== 0) {
 		updateEntityVelocity(serverEntity, 0, 0, now);
 	}
+}
+
+export function getDestFromVelocity(entity: Entity, delta: number, map: IMap<Region | undefined>, calculateSpeed = false) {
+	const speed = calculateSpeed ? getTileSpeed(entity, entity.x, entity.y, map) : 1.0;
+	entity.x += entity.vx * speed * delta;
+	entity.y += entity.vy * speed * delta;
 }
 
 export function updateEntity(entity: ServerEntity, switchRegion: boolean) {

@@ -14,7 +14,9 @@ import {
 	Playable,
 	AudioType,
 	AdditionalHoldData,
-	EntityOrPonyOptions
+	EntityOrPonyOptions,
+	FirearmStateServer,
+	ShootType
 } from '../common/interfaces/interfaces';
 import { encodeExpression, EMPTY_EXPRESSION, decodeExpression } from '../common/encoders/expressionEncoder';
 import {
@@ -66,6 +68,7 @@ import { candies1Types, candies2Types, bookHeldTypes, tools } from '../common/en
 import { lCanOnlyBeDoneInHouse, lCantDrinkThis, lCantEatThis, lOnlyPartyLeaderCanDoThis, lSecondsBeforeHouseEdits, lUnlockedToy, lYouNeedToWait } from '../common/localization/langUnsorted';
 import { audioMap, AudioSprite } from '../generated/audioFiles';
 import { updateAccountState } from './accountUtils';
+import { getBattleSaddleFromType } from '../common/battleSaddleMap';
 
 const xmasWeapons = [
 	entities.xmasstopsign.type,
@@ -224,6 +227,8 @@ export function createClient(
 	client.inventory = createClientInventory(client, inventoriesHandler);
 	client.money = createMoneyHandler(client);
 	client.playSound = createSoundHandle(client);
+	client.firearmState = createWeaponStateHandler(client);
+	client.shooting = false;
 	client.lastWaterDamage = 0;
 	client.lastShot = 0;
 
@@ -365,7 +370,22 @@ export function createCharacterState(entity: ServerEntity, map: ServerMap, healt
 	}
 
 	if (options.hold) {
-		state.hold = entities.getEntityTypeName(options.hold);
+		const type = entities.getEntityTypeName(getHoldTypeFromOptions(options)!);
+		if (type) {
+			state.hold = type;
+			if (entity.holdData) {
+				state.holdData = entity.holdData;
+			}
+		}
+	}
+	if (options.gun) {
+		const weapon = getBattleSaddleFromType(options.gun);
+		if (weapon) {
+			state.gun = weapon.name;
+			if (entity.gunData) {
+				state.gunData = entity.gunData;
+			}
+		}
 	}
 
 	if (options.toy) {
@@ -2147,6 +2167,22 @@ export function createMoneyHandler(client: IClient): IClient['money'] {
 	};
 }
 
+export function createWeaponStateHandler(client: IClient): IClient['firearmState'] {
+	const state: FirearmStateServer = {
+		type: ShootType.None,
+		rapidShooting: false,
+		reloading: false,
+		lastShot: 0,
+	};
+
+	return {
+		sync: () => {
+			client.syncFirearmState(state.type, state.reloading, state.rapidShooting);
+		},
+		state
+	};
+}
+
 export function createSoundHandle(client: IClient): IClient['playSound'] {
 	return {
 		ui: sound => client.sound(sound, AudioType.UI),
@@ -2229,4 +2265,8 @@ export async function animateShake(clients: IClient[]) {
 		}
 		await delay(SECOND * 2);
 	}
+}
+
+export function getHoldTypeFromOptions(options?: EntityOrPonyOptions) {
+	return options && options.hold && options.hold;
 }

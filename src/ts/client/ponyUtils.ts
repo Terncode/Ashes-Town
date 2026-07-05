@@ -240,6 +240,9 @@ export function getPonyHoldType(pony?: Pony) {
 	return (pony && pony.hold) || 0;
 }
 
+export function getPonyGunType(pony?: Pony) {
+	return (pony && pony.gun) || 0;
+}
 
 export const mockWorldState: EntityWorldState = { season: Season.Spring, holiday: Holiday.None };
 

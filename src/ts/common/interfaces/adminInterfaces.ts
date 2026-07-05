@@ -2,7 +2,8 @@ import { Types } from 'mongoose';
 import {
 	AccountSettings, AccountCounters,
 	Subscription, InventoryObject, InventoryItem,
-	TimestampData
+	TimestampData,
+	AdditionalHoldData
 } from './interfaces';
 import { Language } from '../localization';
 import { Account, NMMEvent, SupporterInvite } from './dbInterfaces';
@@ -60,6 +61,9 @@ export interface CharacterState {
 	confetti?: number;
 	flags?: CharacterStateFlags;
 	hold?: string;
+	gun?: string;
+	holdData?: AdditionalHoldData;
+	gunData?: AdditionalHoldData;
 
 	// move TODO: move to separate object?
 	drunk?: number;

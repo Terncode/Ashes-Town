@@ -27,6 +27,7 @@ import { defaultPalette } from '../generated/sprites';
 import { decodeIntractableInterface } from '../common/encoders/interactableDecoder';
 import { decodeInventory } from '../common/encoders/inventoryDecoder';
 import { ClientActionsTemplate } from '../common/clientActionsTemplate';
+import { AdditionalHoldData, ShootDes, ShootType } from '../common/interfaces/interfaces';
 import { isPony } from '../common/entities/entityUtils';
 import { toWorldX, toWorldY } from '../common/positionUtils';
 import { centerCameraOn, updateCamera } from '../common/camera';
@@ -36,6 +37,7 @@ import { updateParty } from './partyUtils';
 import { PONY_INFO_KEY, SECOND, tileHeight, tileWidth } from '../common/constants';
 import { audioMap, AudioSprite } from '../generated/audioFiles';
 import { enumToPlayable } from './audio/audioUtils';
+import { gunHoldWeapons, battleSaddleWeapons } from '../common/weapons/weaponCommon';
 
 function findPonyById(map: WorldMap, id: number) {
 	const entity = findEntityById(map, id);
@@ -55,7 +57,6 @@ export class ClientActions extends ClientActionsTemplate {
 		this.game.__map = createWorldMap();
 		this.game.__inventory = { items: [] };
 		this.game.__player = undefined;
-		this.game.joined();
 		this.apply(() => this.gameService.joined());
 
 		const supportsWasm = typeof WebAssembly !== 'undefined';
@@ -64,7 +65,8 @@ export class ClientActions extends ClientActionsTemplate {
 			(supportsWasm ? InfoFlags.SupportsWASM : 0) |
 			(supportsLetAndConst() ? InfoFlags.SupportsLetAndConst : 0);
 
-		this.game.send(server => server.actionParam2(Action.Info, info));
+			this.game.send(server => server.actionParam2(Action.Info, info));
+		this.game.weaponHandler?.resetActiveStatus();
 	}
 	disconnected() {
 		this.model.updatePonyObjectState(this.game);
@@ -216,6 +218,7 @@ export class ClientActions extends ClientActionsTemplate {
 
 		this.game.send(server => server.fixedPosition());
 	}
+
 	// @Method({ binary: [BinEntityId, Bin.U8, Bin.Obj, Bin.Str, Bin.Str] })
 	actionParam(id: number, action: Action, param: any, string?: string, banTimer?: string) {
 		switch (action) {
@@ -252,6 +255,12 @@ export class ClientActions extends ClientActionsTemplate {
 				break;
 			case Action.KickReason:
 				this.gameService.leftMessage = string;
+				break;
+			case Action.GunHoldUpdate:
+				this.game.gunData = param as AdditionalHoldData;
+				break;
+			case Action.HoldUpdate:
+				this.game.holdData = param as AdditionalHoldData;
 				break;
 			default:
 				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
@@ -540,4 +549,31 @@ export class ClientActions extends ClientActionsTemplate {
 		}
 	}
 
+	// @Method({ binary: [BinEntityId, Bin.U16, Bin.Bool, Bin.Bool, Bin.F32, Bin.I8] })
+	entityShoot(id: number, hold: number, broke: boolean, mouth: boolean, newX: number, laserType: number) {
+		const pony = findPonyById(this.game.__map, id);
+		if (!pony || !isPony(pony)) {
+			return;
+		}
+
+		const weaponType = hold;
+		const weapon = gunHoldWeapons.get(weaponType) || battleSaddleWeapons.get(weaponType);
+		if (!weapon) {
+			return;
+		}
+
+		const shootDes: ShootDes = {
+			type: weaponType,
+			shootType: mouth ? ShootType.Mouth : ShootType.BattleSaddle,
+			newX: newX,
+			break: broke,
+			laserType: laserType,
+		};
+		this.game.weaponHandler?.shoot(pony, shootDes);
+	}
+
+	// @Method({ binary: [Bin.U8, Bin.Bool, Bin.Bool] })
+	syncFirearmState(_type: number, reloading: boolean, _rapidShooting: boolean) {
+		this.game.weaponHandler?.setReload(reloading);
+	}
 }

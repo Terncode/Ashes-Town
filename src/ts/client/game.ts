@@ -74,8 +74,10 @@ import {
 } from './draw';
 import { updateTileSets, initializeTileHeightmaps } from '../common/tileUtils';
 import {
-	downAction, upAction, turnHeadAction, boopAction, interact, attack,
+	downAction, upAction, turnHeadAction, boopAction, interact, attack, attackStop,
 } from './playerActions';
+import { WeaponHandler } from './weaponHandler';
+import { AdditionalHoldData } from '../common/interfaces/interfaces';
 import { fontSmallPal, fontSmall, fontMono } from '../common/fonts';
 import { drawText, drawOutlinedText, measureText } from '../graphics/spriteFont';
 import { initializeToys, initializeGuns } from './ponyDraw';
@@ -340,6 +342,9 @@ export class PonyTownGame implements Game {
 	private timingsText = '';
 	private lightEntitiesDrawn = 0;
 	private lightSpriteEntitiesDrawn = 0;
+	weaponHandler: WeaponHandler;
+	holdData?: AdditionalHoldData;
+	gunData?: AdditionalHoldData;
 	private lastFps = performance.now();
 	private frames = 0;
 	private clearCanvas = false;
@@ -367,7 +372,7 @@ export class PonyTownGame implements Game {
 		AudioEngine.load(storage, this, visibilityChange, settings).then(audioEngine => {
 			this.audioEngine = audioEngine;
 		});
-
+		this.weaponHandler = new WeaponHandler(this);
 		this.mapEditing = new TerrainEditor(this, storage);
 		this.input = new InputManager(storage, () => !this.settings.browser.disableAdvancedMobileHud);
 		this.drunkInput = new DrunkInput(this.input);
@@ -952,6 +957,7 @@ export class PonyTownGame implements Game {
 		}
 
 		updateMap(this.__map, delta);
+		this.weaponHandler?.updateBullets(delta);
 
 		if (!this.__socket || !this.__socket!.isConnected || !this.element)
 			return;
@@ -2026,6 +2032,9 @@ export class PonyTownGame implements Game {
 
 	attack(): boolean {
 		return attack(this);
+	}
+	attackStop(): boolean {
+		return attackStop(this);
 	}
 	vibrate(duration: number) {
 		if (!this.settings.browser.vibrate)

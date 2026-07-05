@@ -10,7 +10,7 @@ import { registerBattleSaddleWeapons } from './weaponBattleSaddleDef';
 import { registerHeldWeapons } from './weaponHeldDef';
 
 export const bulletEntities = new Set<number>();
-export const holdWeapons = new Map<number, FirearmWeaponDescription>();
+export const gunHoldWeapons = new Map<number, FirearmWeaponDescription>();
 export const battleSaddleWeapons = new Map<number, FirearmWeaponDescription>();
 
 
@@ -196,9 +196,9 @@ export class WeaponBuilder {
 		battleSaddleWeapons.set(this.type, this.build());
 	}
 	registerAsHeldWeapon() {
-		if (holdWeapons.has(this.type))
-			throw new Error(`Weapon holdWeapons[${this.type}] is already registered!`);
-		holdWeapons.set(this.type, this.build());
+		if (gunHoldWeapons.has(this.type))
+			throw new Error(`Weapon gunHoldWeapons[${this.type}] is already registered!`);
+		gunHoldWeapons.set(this.type, this.build());
 	}
 
 	private build(): FirearmWeaponDescription {
@@ -220,7 +220,7 @@ export class WeaponBuilder {
 
 
 function funCreateRef(weaponDescription: FirearmWeaponDescription, _type: number, battleSaddle: boolean, _index: number) {
-	const descriptor = battleSaddle ? battleSaddleWeapons : holdWeapons;
+	const descriptor = battleSaddle ? battleSaddleWeapons : gunHoldWeapons;
 	const shootingGun = weaponDescription.shootingGun;
 
 	for (const bulletEntity of weaponDescription.bullet.entity) {
@@ -238,8 +238,8 @@ function funCreateRef(weaponDescription: FirearmWeaponDescription, _type: number
 
 type TypeWeaponDefIterator = (weaponDescription: FirearmWeaponDescription, type: number, battleSaddle: boolean, index: number) => void;
 export function weaponDefIterator(callback: TypeWeaponDefIterator) {
-	Array.from(holdWeapons).forEach(([type, weapon], i) => callback(weapon, type, false, i));
-	Array.from(holdWeapons).forEach(([type, weapon], i) => callback(weapon, type, true, i));
+	Array.from(gunHoldWeapons).forEach(([type, weapon], i) => callback(weapon, type, false, i));
+	Array.from(gunHoldWeapons).forEach(([type, weapon], i) => callback(weapon, type, true, i));
 }
 
 registerHeldWeapons();

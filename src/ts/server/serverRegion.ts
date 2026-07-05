@@ -11,6 +11,7 @@ import { canCollideWith } from '../common/collision';
 import { invalidateRegionsCollider, getRegionTile, invalidateRegionsWalkable, setColliderDirty, setTilesDirty } from '../common/region';
 import { hasWalkableFlag } from '../common/walkable';
 import { isKillable } from './entityUtils';
+import { PONY_TYPE } from '../common/constants';
 
 const subscribeBoundsBottomPad = 3;
 
@@ -39,6 +40,7 @@ export function createServerRegion(x: number, y: number, defaultTile = TileType.
 		tileUpdates: [],
 		subClients: [],
 		killables: [],
+		clientPonies: [],
 		entities: [],
 		movables: [],
 		colliders: [],
@@ -81,6 +83,7 @@ export function cloneServerRegion(region: ServerRegion): ServerRegion {
 		tileUpdates: [],
 		subClients: [],
 		killables: [],
+		clientPonies: [],
 		entities: [],
 		movables: [],
 		colliders: [],
@@ -139,6 +142,9 @@ export function addEntityToRegion(region: ServerRegion, entity: ServerEntity, ma
 	if (hasFlag(entity.flags, EntityFlags.Movable)) {
 		region.movables.push(entity);
 	}
+	if (entity.type === PONY_TYPE && entity.client) {
+		region.clientPonies.push(entity.client);
+	}
 }
 
 export function removeEntityFromRegion(region: ServerRegion, entity: ServerEntity, map: ServerMap) {
@@ -157,6 +163,9 @@ export function removeEntityFromRegion(region: ServerRegion, entity: ServerEntit
 	}
 
 	removeItem(region.movables, entity);
+	if (entity.type === PONY_TYPE && entity.client) {
+		removeItem(region.clientPonies, entity.client);
+	}
 	return removed;
 }
 

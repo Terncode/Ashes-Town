@@ -8,8 +8,9 @@ import { isUsingTouch } from '../../../client/data';
 import { INVENTORY_ROW_SIZE, SECOND } from '../../../common/constants';
 import { debounce, chunk } from 'lodash';
 import { faTrash, faBoxOpen, faArrowUp } from '../../../client/icons';
-import { getPonyHoldType } from '../../../client/ponyUtils';
+import { getPonyGunType, getPonyHoldType } from '../../../client/ponyUtils';
 import { isHoveringInventorySlot, ReleaseMove } from '../inventory-item-slot/inventory-item-slot';
+import { getBattleSaddleInvItem } from '../../../common/battleSaddleMap';
 
 
 enum AutoScroll {
@@ -200,7 +201,7 @@ export class Inventory implements OnInit, OnDestroy {
 					return;
 				this.lastSend = now;
 				if (this.game.__player) {
-					const storable = this.game.__player && (getItemFromHoldable(getPonyHoldType(this.game.__player)));
+					const storable = this.game.__player && (getItemFromHoldable(getPonyHoldType(this.game.__player)) || getBattleSaddleInvItem(getPonyGunType(this.game.__player)));
 					if (storable) {
 						this.game.send(s => s.inventoryItemUse(index));
 					}

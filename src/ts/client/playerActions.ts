@@ -13,6 +13,7 @@ import { pointToWorld, roundPositionX, roundPositionY, toScreenY, toWorldX, toWo
 import { massiveLights } from '../common/entities/entityConstants';
 import { pickAnyEntities, pickEntitiesByRect } from '../common/bounds';
 import { holdWeapons } from '../common/weapons';
+import { gunHoldWeapons } from '../common/weapons/weaponCommon';
 
 export function handleActionCommand(message: string, game: PonyTownGame): boolean {
 	if (isCommand(message)) {
@@ -208,7 +209,14 @@ export function interact(game: PonyTownGame, shift: boolean) {
 }
 
 export function attack(game: PonyTownGame) {
-	if (hasFlag(game.__map.flags, MapFlags.EnableMelee) && game.__player && !game.__player.dead && game.__player.hold) {
+	if (game.__player && !game.__player.dead) {
+		const holdWeapon = game.__player.hold ? gunHoldWeapons.get(game.__player.hold) : undefined;
+		if (holdWeapon && game.weaponHandler) {
+			game.weaponHandler.shootClient(true);
+			return true;
+		}
+	}
+	if (hasFlag(game.__map.flags, MapFlags.EnableAttack) && game.__player && !game.__player.dead && game.__player.hold) {
 		const weapon = holdWeapons.get(game.__player.hold);
 		if (weapon) {
 			const now = Date.now();
@@ -231,6 +239,28 @@ export function attack(game: PonyTownGame) {
 				executeSwingAction(game, game.__player, true);
 				game.lastShoot = now;
 				game.send(s => s.actionParam(Action.Shoot, entities && entities.length ? entities.map(e => e.id) : null));
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+export function attackStop(game: PonyTownGame) {
+	if (game.__player && !game.__player.dead) {
+		const holdWeapon = game.__player.hold ? gunHoldWeapons.get(game.__player.hold) : undefined;
+		if (holdWeapon && game.weaponHandler) {
+			game.weaponHandler.shootClient(false);
+			return true;
+		}
+	}
+	if (hasFlag(game.__map.flags, MapFlags.EnableAttack) && game.__player && !game.__player.dead && game.__player.hold) {
+		const weapon = holdWeapons.get(game.__player.hold);
+		if (weapon) {
+			const now = Date.now();
+			if (now - game.lastShoot > weapon.specifications.rate) {
+				executeSwingAction(game, game.__player, false);
+				game.lastShoot = now;
 				return true;
 			}
 		}

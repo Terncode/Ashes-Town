@@ -65,6 +65,10 @@ export class ClientActionsTemplate implements SocketClient {
 	announceDeath(_id: number, _message?: string) {}
 	@Method({ binary: [Bin.Obj] })
 	testPositions(_data: { frame: number; x: number | undefined; y: number | undefined; moved: boolean; }[]) {}
+	@Method({ binary: [BinEntityId, Bin.U16, Bin.Bool, Bin.Bool, Bin.F32, Bin.I8] })
+	entityShoot(_id: number, _hold: number, _broke: boolean, _mouth: boolean, _newX: number, _laserType: number) {}
+	@Method({ binary: [Bin.U8, Bin.Bool, Bin.Bool] })
+	syncFirearmState(_type: number, _reloading: boolean, _rapidShooting: boolean) {}
 }
 
 /* istanbul ignore next */

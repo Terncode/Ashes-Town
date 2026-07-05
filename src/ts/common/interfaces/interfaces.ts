@@ -24,7 +24,7 @@ export const enum MapFlags {
 	EditableTiles = 4,
 	EdibleGrass = 8,
 	EditableEntitiesFire = 16,
-	EnableMelee = 32,
+	EnableAttack = 32,
 	NoFly = 64,
 }
 
@@ -740,7 +740,20 @@ export interface Entity extends EntityPart {
 	npc?: boolean;
 	items?: InventoryItem[];
 
+	posAnimator?: {
+		x?: PosAnimator;
+		y?: PosAnimator;
+	};
+
 	bindChildren?: (entityPart: Entity) => void;
+}
+
+export interface PosAnimator {
+	easeFn?: string;
+	startTime: number;
+	duration: number;
+	originalValue: number;
+	value: number;
 }
 
 export interface FakeEntity {

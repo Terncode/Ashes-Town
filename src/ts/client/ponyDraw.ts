@@ -3,7 +3,7 @@ import {
 	Eye, Iris, ColorExtraSets, ExpressionExtra, BodyAnimationFrame, DrawPonyOptions, Muzzle, BodyShadow, DrawOptions,
 	NoDraw, PaletteSpriteBatch, defaultDrawOptions, PonyStateFlags, PaletteManager, Matrix2D, HeadAnimationProperties,
 	getEyeOpenness, Expression, getMuzzleOpenness, Entity, SwimType, TileType,
-	EntityEffectLifetime,
+	EntityEffectLifetime, MuzzleFlash,
 } from '../common/interfaces/interfaces';
 import { WHITE, SHINES_COLOR, FAR_COLOR, TRANSPARENT, fillToOutlineColor, getTileColor } from '../common/colors';
 import { toInt, hasFlag, /*repeat,*/ flatten, point, includes } from '../common/utils';
@@ -16,7 +16,7 @@ import {
 	SLEEVED_ACCESSORIES, blinkFrames, flipIris, claws, Sets, backAccessories, SLEEVED_BACK_ACCESSORIES,
 	flipFaceAccessoryType, flipFaceAccessoryPattern,
 	NO_MANE_HEAD_ACCESSORIES, NO_EARS_HEAD_ACCESSORIES, backHoovesInFront, frontHoovesInFront, LEG_ACCESSORY_IN_FRONT,
-	HAT_ACCESSORY, BATTLE_SADDLE, waistBattleAccessories, waistBattleAccessoriesBehind, HIDEABLE_EAR_HAT_ACCESSORY, FORCE_NO_EARS_HAT_ACCESSORY,
+	HAT_ACCESSORY, waistBattleAccessories, waistBattleAccessoriesBehind, waistAccessories, HIDEABLE_EAR_HAT_ACCESSORY, FORCE_NO_EARS_HAT_ACCESSORY,
 	NO_EAR_MASK_ACCESSORY, FRONT_NECK_ACCESSORIES, SHOW_BACKMANE_HAT_ACCESSORY
 } from './ponyUtils';
 import { HEAD_ACCESSORY_OFFSETS, EAR_ACCESSORY_OFFSETS, EXTRA_ACCESSORY_OFFSETS } from '../common/offsets';
@@ -33,6 +33,8 @@ type Batch = PaletteSpriteBatch;
 type Info = Readonly<PalettePonyInfo>;
 type State = Readonly<PonyState>;
 type Options = Readonly<DrawPonyOptions>;
+type SetFn = (type: number, pattern: number, colors: number[]) => PaletteSpriteSet;
+
 
 const holdingDrawOptions: DrawOptions = {
 	...defaultDrawOptions,
@@ -68,7 +70,6 @@ const hasNoEars = checker(NO_EARS_HEAD_ACCESSORIES);
 
 const sleevedAccessory = partChecker(SLEEVED_ACCESSORIES);
 const sleevedBackAccessory = partChecker(SLEEVED_BACK_ACCESSORIES);
-const gunAccessory = partChecker(BATTLE_SADDLE);
 const legAccessoryInFront = partChecker(LEG_ACCESSORY_IN_FRONT);
 const hatAccessory = partChecker(HAT_ACCESSORY);
 const noEarHatAccessory = partChecker(HIDEABLE_EAR_HAT_ACCESSORY);
@@ -280,8 +281,6 @@ export function initializeToys(paletteManager: PaletteManager) {
 	];
 }
 
-let guns: (PaletteSpriteSet | undefined)[] = [];
-
 export function initializeGuns(paletteManager: PaletteManager) {
 	function set(type: number, pattern: number, colors: number[]): PaletteSpriteSet {
 		const palette = [
@@ -292,74 +291,13 @@ export function initializeGuns(paletteManager: PaletteManager) {
 		return { type, pattern, palette: paletteManager.add(palette) };
 	}
 
-	guns = [
-		// assult rifle
-		set(0, 0,  [0x686a52ff, 0x28281fff, 0x846c34ff, 0x393833ff, 0x686a52ff]), //assult rifle
-		set(1, 0,  [0x583d2cff, 0x282b28ff, 0x191b19ff, 0x6b6766ff, 0x1f221eff, 0x393d38ff]), //shotgun
-		set(2, 0,  [0x472717ff, 0x626162ff, 0x282728ff]), //rifle
-		set(3, 0,  [0x774a47ff, 0x636262ff, 0x2f2e2eff]), //rifle
-		set(4, 0,  [0x2e2e2eff, 0x404040ff]), //sniper
-		set(5, 0,  [0x472717ff, 0x373737ff, 0x333333ff, 0x000000ff, 0xabababff, 0x343906ff]), //gauss
-		set(6, 0,  [0x612323ff, 0x5f5f5fff, 0x777777ff, 0xcbd133ff]), //machinegun
-		set(7, 0,  [0x2f2f2fff, 0x272320ff, 0x4c4637ff, 0x34332eff, 0x090706ff, 0x2c2a27ff]), // minigun
-		set(8, 0,  [0x7e7e66ff, 0x565d5bff]), //rocket launcher
-		set(9, 0,  [0x8f5950ff, 0x4f4746ff, 0x191919ff, 0xb53622ff]), //flame
-		set(10, 0, [0xc66b35ff, 0x777473ff, 0x6c5450ff, 0xa13228ff]), //flame big
-		set(11, 0, [0x5d5341ff, 0x444544ff, 0x131313ff]), //inci
-		set(12, 0, [0x9e6d28ff, 0x495958ff, 0x40433eff, 0xdfc383ff, 0x89c69aff, 0x4aa600ff]), //plasma
-		set(13, 0, [0x432011ff, 0x595959ff, 0x0f0f0fff]), //gauss
-		set(14, 0, [0x414b50ff, 0x3e5055ff, 0x616871ff, 0x666158ff]), // kakasnikov
-		set(15, 0, [0x7f5f4aff, 0x4d4d4dff, 0x171717ff, 0x1e1f21ff]), // genrenad lananca
-		set(16, 0, [0x4d4d4dff, 0x2b2b2bff, 0x716563ff, 0xa19796ff, 0x136bffff]), // oilien lobster
-		set(17, 0, [0x3d4035ff, 0x4e4e4eff, 0x4f4440ff, 0x494a4eff, 0x030305ff, 0x25221dff, 0x6e674bff, 0xedeeeeff]), // zebeb pewpew
-		set(18, 0, [0x3d4035ff, 0x4e4e4eff, 0x4f4440ff, 0x494a4eff, 0x030305ff, 0x25221dff, 0x6e674bff, 0xedeeeeff]), // zebeb pewpew2
-		set(19, 0, [0x7b6150ff, 0x5f5b50ff, 0x443e3cff, 0x5f5b50ff, 0xa79c98ff]), // rifle
-		set(20, 0, [0x56381eff, 0x40423fff, 0x92948fff]), // ass sault caribean
-		set(21, 0, [0x53301fff, 0xc2c0bfff, 0x3c3e3aff, 0x191619ff]), // shotty
-		set(22, 0, [0x9e492aff, 0x353128ff, 0xd9d4d0ff, 0x6c6d6fff, 0x626456ff]), //assault rifle replaceament
-		set(23, 0, [0xc2c6c3ff, 0x4c4c54ff, 0x3c3c3aff, 0x383c3fff, 0x404145ff, 0x5b5c5eff]), //weird scope
-		set(24, 0, [0x424242ff, 0x212121ff, 0x616161ff]), //gauss
-		set(25, 0, [0x323d39ff, 0x8b6f30ff, 0x868221ff, 0x595651ff, 0x772823ff]), //imma firin my lazo
-		set(26, 0, [0x4d4e48ff, 0x604c38ff, 0x93674cff]), //shotty
-		set(27, 0, [0x4e5954ff, 0x553617ff, 0x808681ff, 0x242a24ff, 0x343334ff, 0x34382bff]), //antimaterial scopeless
-		set(28, 0, [0x553617ff, 0x232323ff, 0x868585ff]), //wood rifle
-		set(29, 0, [0x774a47ff, 0x625f68ff, 0x7a6769ff, 0x414040ff]), //wood rifle2
-		set(30, 0, [0x693a35ff, 0x636262ff]), //sniper rifle
-		set(31, 0, [0x693a35ff, 0x3f3f3fff, 0x3b4443ff, 0x424347ff]), //ppsh
-		set(32, 0, [0x53301fff, 0x322b23ff, 0x454442ff, 0x2f2f31ff, 0x2f3033ff]), //vampyr rifle
-		set(33, 0, [0x4e4e4eff, 0x3c3c3cff]), //shotty
-		set(34, 0, [0x35322dff, 0x36393cff, 0x747267ff, 0x636458ff, 0x2b2720ff]), //borzar
-		set(35, 0, [0x876339ff, 0x685a2fff]), //scrap
-		set(36, 0, [0x623727ff, 0x725a4eff, 0x252726ff]), //gun
-		set(37, 0, [0x3b3938ff, 0x6c3b25ff, 0x373737ff, 0x514642ff]), //bar
-		set(38, 0, [0x7a7878ff, 0x462914ff, 0x1b0e02ff, 0x1e1a18ff, 0x2d2314ff, 0xbc9725ff]), //bear gun brush gun
-		set(39, 0, [0x131313ff, 0x424242ff, 0x212121ff]), //stonner
-		set(40, 0, [0x774a47ff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun1
-		set(41, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //cheeselegs
-		set(42, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //korovin
-		set(43, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //mp40
-		set(44, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //china
-		set(45, 0, [0x131313ff, 0x424242ff, 0x212121ff]), //ag206
-		set(46, 0, [0x131313ff, 0x424242ff, 0x212121ff]), //lodka
-		set(47, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun4
-		set(48, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun5
-		set(49, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //avalache
-		set(50, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun7
-		set(51, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun8
-		set(52, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //gun9
-		set(53, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //ak1
-		set(54, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //shotgun
-		set(55, 0, [0x2a58a1ff, 0x329a80ff, 0x5a3813ff, 0x5a4f13ff, 0x131313ff, 0x424242ff, 0x212121ff, 0x474747ff]), //gauss
-		set(56, 0, [0x04ff04ff, 0x131313ff, 0x424242ff, 0x212121ff, 0x090909ff]), //rainboom
-		set(57, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //ak2
-		set(58, 0, [0x131313ff, 0x424242ff, 0x212121ff]), //beaklaw
-		set(59, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //zdrada
-		set(60, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //wonderthunder
-		set(61, 0, [0x56381eff, 0xbc9725ff, 0x2b1c0bff, 0x131313ff, 0x424242ff, 0x212121ff]), //vdokh
-		set(62, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //scavvy
-		set(63, 0, [0x56381eff, 0x131313ff, 0x424242ff, 0x212121ff]), //lullaby
-		set(64, 0, [0x131313ff, 0x424242ff, 0x212121ff, 0xbbbbbbff, 0x454545ff]), //krylorez
-	];
+	initializeWastBattleAccessory(set);
+}
+
+let waistBattleAccessory: PaletteSpriteSet | undefined;
+
+function initializeWastBattleAccessory(set: SetFn) {
+	waistBattleAccessory = set(1, 0, [0x674b43ff, 0x4f4f4fff, 0x525252ff, 0x222222ff, 0x8a3d34ff, 0x4f4f4ff, 0x4f4f4fff]);
 }
 
 const zeroPoint = point(0, 0);
@@ -444,15 +382,15 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	// waist accessory
 	const waistFrame = frame.wing > 2 ? 16 : body;
 	const waistOffset = at(offsets.waistAccessoryOffsets, waistFrame)!;
-	const hasGun = gunAccessory(info.waistBattleAccessory);
-	const gun = att(guns, info.waistGunAccessory !== undefined && info.waistGunAccessory.type);
+	const gun = !!state.holdingGun;
+
 	//const waistAccessory = info.waistAccessory ? info.waistAccessory.type : -1;
 	//const waistAccessoryBack = waistAccessory === 3 || waistAccessory === 7 ;
 
 	const maskType = info.masks ? info.masks.type : -1;
 	const headAccessoriesType = info.headAccessory ? info.headAccessory.type : -1;
 	const hoodieMask = maskType === 17;
-	const useOtherDrawMethod = hasGun || hoodieMask;
+	const useOtherDrawMethod = gun || hoodieMask;
 	//mlem
 	//const chestOffset2 = at(offsetsExtra.chestAccessoryHugeCoatOffsets, body)!;
 	//const chestX2 = x + chestOffset2.x;
@@ -893,8 +831,15 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 		flipped ? info.bottomBackLegArmorAccessoryRight : info.bottomBackLegArmorAccessory, backX, backY, WHITE);
 	}
 
-	drawSet(batch, waistBattleAccessoriesBehind[waistFrame],
-		info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+	drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+
+	const battleSaddleGun = state.holdingGun;
+	if (battleSaddleGun) {
+		drawSet(batch, waistBattleAccessoriesBehind[waistFrame], waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+		drawHoldItem(batch, battleSaddleGun, x + waistOffset.x, y + waistOffset.y);
+		drawSet(batch, waistBattleAccessories[waistFrame], waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+	}
+	drawMuzzleFlashes(batch, state.muzzleFlashesBattleSaddle, x + waistOffset.x, y + waistOffset.y, options);
 
 	// wings
 	drawSet(batch, nearWing, nearWingSet, x + wingOffset.x, y + wingOffset.y, WHITE);
@@ -1080,7 +1025,8 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	}
 
 	drawHead(batch, info, 0, 0, headSprite, headSprite, headFrame, headAnimationProperties, state, options,
-		headFlip, maneOffsetY, extraX, extraY, inFront, state.headEffects.effects, !hasGun || !shouldDrawMouthAfterGun);
+		headFlip, maneOffsetY, extraX, extraY, inFront, state.headEffects.effects, !gun || !shouldDrawMouthAfterGun,
+		state.muzzleFlashesMouth);
 	//drawSet(batch, sprites.headAccessories, info.headAccessory, hatOffset.x, hatOffset.y + hatOffsetY, WHITE);
 
 	//above head neck shields
@@ -1109,15 +1055,14 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 	batch.restore();
 
 	if (useOtherDrawMethod) {
-		if (gun !== undefined && hasGun) {
-			drawSet(batch, sprites.waistGunAccessories[waistFrame], gun, x, y, WHITE);
-		} else if (hasGun) {
-			drawSet(batch, sprites.waistGunAccessories[waistFrame], info.waistGunAccessory, x, y, WHITE);
+		drawSet(batch, waistAccessories[waistFrame], info.waistAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+		if (gun) {
+			drawSet(batch, waistBattleAccessoriesBehind[waistFrame], waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
+			drawHoldItem(batch, state.holdingGun, x + waistOffset.x, y + wingOffset.y);
+			drawSet(batch, waistBattleAccessories[waistFrame], waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
 		}
-
-		drawSet(batch, waistBattleAccessories[waistFrame], info.waistBattleAccessory, x + waistOffset.x, y + waistOffset.y, WHITE);
-
 		drawSet(batch, nearWing, nearWingSet, x + wingOffset.x, y + wingOffset.y, WHITE);
+		drawMuzzleFlashes(batch, state.muzzleFlashesBattleSaddle, x + waistOffset.x, y + waistOffset.y, options);
 
 		/*if (!(hasFrontNeckAccessory || hasMaskAboveSnout || hasHatAboveSnout)) {
 			batch.save();
@@ -1131,7 +1076,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.multiplyTransform(headTransform);
 			const { holding, expression } = state;
 			drawMouth(batch, info, options, holding, expression, headFrame,
-				headAnimationProperties, 0, 0, state.headEffects.effects);
+				headAnimationProperties, 0, 0, state.headEffects.effects, state.muzzleFlashesMouth);
 			batch.restore();
 		}
 
@@ -1146,7 +1091,7 @@ export function drawPony(batch: Batch, info: Info, state: State, ponyX: number, 
 			batch.multiplyTransform(headTransform);
 			const { holding, expression } = state;
 			drawMouth(batch, info, options, holding, expression, headFrame,
-				headAnimationProperties, 0, 0, state.headEffects.effects);
+				headAnimationProperties, 0, 0, state.headEffects.effects, state.muzzleFlashesMouth);
 			batch.restore();
 		}
 		if (swimming) {
@@ -1183,7 +1128,8 @@ export function drawHead(
 	animationProperties: HeadAnimationProperties,
 	{ blinkFrame, expression, holding, blushColor, drawFaceExtra }: State,
 	options: Options, flip: boolean, maneOffsetY: number, extraX: number, extraY: number,
-	inFront: boolean, effectEntities: EntityEffectLifetime[], shouldDrawMouth = true
+	inFront: boolean, effectEntities: EntityEffectLifetime[], shouldDrawMouth = true,
+	muzzleFlashes: MuzzleFlash[] = []
 ) {
 
 	if (draw(options, NoDraw.Body)) {
@@ -1284,7 +1230,7 @@ export function drawHead(
 	if (shouldDrawMouth) {
 		drawMouth(
 			batch, info, options, holding, expression, headFrame,
-			animationProperties, x, y, effectEntities);
+			animationProperties, x, y, effectEntities, muzzleFlashes);
 	}
 
 	if (draw(options, NoDraw.Front2)) {
@@ -1421,7 +1367,7 @@ function drawMouth(
 	batch: Batch, info: Info, options: Options, holding: Entity | undefined,
 	expression: Expression | undefined, headFrame: HeadAnimationFrame,
 	animationProperties: HeadAnimationProperties, x: number, y: number,
-	entityEffects: EntityEffectLifetime[]
+	entityEffects: EntityEffectLifetime[], muzzleFlashes: MuzzleFlash[] = []
 ) {
 	if (draw(options, NoDraw.Body) && draw(options, NoDraw.Nose)) {
 		const muzzle = getMouthFrame(!(!holding ||
@@ -1432,6 +1378,7 @@ function drawMouth(
 		nose.mouth && batch.drawSprite(nose.mouth, WHITE, info.defaultPalette, x, y);
 
 		drawHoldItem(batch, holding, x, y);
+		drawMuzzleFlashes(batch, muzzleFlashes, x, y, options);
 		drawEffects(batch, entityEffects, x, y, options);
 
 		drawSet(batch, noses, info.nose, x, y, WHITE);
@@ -1473,6 +1420,17 @@ function drawHoldItem(batch: Batch, holding: Entity | undefined, x: number, y: n
 		holding.x = toWorldX(x + toInt(holding.pickableX));
 		holding.y = toWorldY(y + toInt(holding.pickableY));
 		holding.draw(batch, holdingDrawOptions);
+	}
+}
+
+function drawMuzzleFlashes(batch: Batch, muzzleFlashes: MuzzleFlash[], x: number, y: number, options: Options) {
+	for (const muzzleFlash of muzzleFlashes) {
+		if (muzzleFlash.entity.draw) {
+			muzzleFlash.entity.x = toWorldX(x + toInt(muzzleFlash.entity.pickableX));
+			muzzleFlash.entity.y = toWorldY(y + toInt(muzzleFlash.entity.pickableY));
+			flashDrawOptionsTemplate.gameTime = options.gameTime;
+			muzzleFlash.entity.draw(batch, flashDrawOptionsTemplate);
+		}
 	}
 }
 

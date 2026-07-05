@@ -40,6 +40,33 @@ import { compact } from 'lodash';
 import { PlayingSound } from './audio/playingSound';
 const SELECTED_ENTITY_BOUNDS = withAlphaFloat(ORANGE, 0.5);
 
+function updatePosAnimator(entity: Entity, update: 'x' | 'y') {
+	if (!entity.posAnimator || !entity.posAnimator[update])
+		return;
+
+	const startTime = entity.posAnimator[update]!.startTime;
+	const duration = performance.now() - startTime;
+	if (duration > entity.posAnimator[update]!.duration) {
+		delete entity.posAnimator[update];
+	} else {
+		const percentage = duration / entity.posAnimator[update]!.duration;
+		const ov = entity.posAnimator[update]!.originalValue;
+		const n = ov > entity[update];
+		const value = n ? ov - entity[update] : entity[update] - ov;
+		const an = entity.posAnimator[update]!.easeFn ? easeInCirc : easeLinear;
+		const v = value * (1 - an(percentage));
+		entity.posAnimator[update]!.value = n ? entity[update] + v : entity[update] - v;
+	}
+}
+
+function easeInCirc(percent: number): number {
+	return 1 - Math.sqrt(1 - percent * percent);
+}
+
+function easeLinear(percent: number): number {
+	return percent;
+}
+
 function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, camera: Camera, options: DrawOptions) {
 	const entities = map.__entitiesDrawable;
 	const drawHidden = options.__drawHidden;
@@ -48,6 +75,8 @@ function drawEntities(batch: PaletteSpriteBatch, player: Pony, map: WorldMap, ca
 	let depthStep = 1.0 / entities.length;
 
 	for (let entity of entities) {
+		updatePosAnimator(entity, 'x');
+		updatePosAnimator(entity, 'y');
 		if (isBoundsVisible(camera, entity.rtBounds.bounds, entity.x, entity.y) && (!isHidden(entity) || drawHidden)) {
 			const depth = depthStep * entitiesDrawn;
 			entity.depth = depth;

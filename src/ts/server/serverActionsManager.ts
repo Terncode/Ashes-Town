@@ -105,7 +105,7 @@ export function createServerActionsFactory(
 
 		return new ServerActions(
 			client, world, serviceObj, getSettings, server, say, move,
-			accountService, ignorePlayer, findClientByEntityId
+			accountService, ignorePlayer, findClientByEntityId, world.weaponService
 		);
 	}
 

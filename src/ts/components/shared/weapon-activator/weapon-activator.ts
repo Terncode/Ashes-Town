@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { holdWeapons } from '../../../common/weapons';
-import { hasFlag } from '../../../common/utils';
+import { gunHoldWeapons, battleSaddleWeapons as gunBattleSaddleWeapons } from '../../../common/weapons/weaponCommon';
+import { attachDebugMethod, hasFlag } from '../../../common/utils';
 import { MapFlags } from '../../../common/interfaces/interfaces';
 
 @Component({
@@ -12,17 +13,21 @@ import { MapFlags } from '../../../common/interfaces/interfaces';
 export class WeaponActivator implements OnInit, OnDestroy {
 	private activatorColor = ['#00a200', '#b70016'];
 
-	constructor(public game: PonyTownGame) {}
+	constructor(public game: PonyTownGame) {
+		attachDebugMethod('weaponActivator', this);
+	}
 
-	// Using event on button click event cancels walking.
-	// This around adds listener to windows and manually checks cords of the click
 	ngOnInit(): void {
 		window.addEventListener('click', this.onPointerEvent, true);
 		window.addEventListener('touchstart', this.onTouchEvent, true);
+		window.addEventListener('mousedown', this.onMouseDown, true);
+		window.addEventListener('mouseup', this.onMouseUp, true);
 	}
 	ngOnDestroy(): void {
 		window.removeEventListener('click', this.onPointerEvent,);
 		window.removeEventListener('touchstart', this.onTouchEvent, true);
+		window.removeEventListener('mousedown', this.onMouseDown, true);
+		window.removeEventListener('mouseup', this.onMouseUp, true);
 	}
 	onPointerEvent = (event: MouseEvent | PointerEvent) => {
 		if (this.handleClick(event.clientX, event.clientY)) {
@@ -37,12 +42,40 @@ export class WeaponActivator implements OnInit, OnDestroy {
 			event.stopPropagation();
 		}
 	};
+	onMouseDown = (event: MouseEvent) => {
+		if (event.button === 0) {
+			this.held = true;
+			this.game.attack();
+		}
+	};
+	onMouseUp = () => {
+		this.held = false;
+		this.game.attackStop();
+	};
+	held = false;
+
 	get weapon() {
-		return this.game.__player && this.game.__player.hold && hasFlag(this.game.__map.flags, MapFlags.EnableMelee) && holdWeapons.get(this.game.__player.hold);
+		return this.game.__player && this.game.__player.hold && hasFlag(this.game.__map.flags, MapFlags.EnableAttack) && holdWeapons.get(this.game.__player.hold);
+	}
+	get gun() {
+		if (!this.game.__player) return undefined;
+		if (this.game.__player.hold && gunHoldWeapons.get(this.game.__player.hold)) {
+			return gunHoldWeapons.get(this.game.__player.hold);
+		}
+		if (this.game.__player.gun && gunBattleSaddleWeapons.get(this.game.__player.gun)) {
+			return gunBattleSaddleWeapons.get(this.game.__player.gun);
+		}
+		return undefined;
 	}
 	get type() {
 		if (this.game.__player && !this.game.__player.dead && this.weapon) {
 			return this.game.__player.hold;
+		}
+		return undefined;
+	}
+	get gunType() {
+		if (this.game.__player && !this.game.__player.dead && this.gun) {
+			return this.game.__player.hold || this.game.__player.gun;
 		}
 		return undefined;
 	}

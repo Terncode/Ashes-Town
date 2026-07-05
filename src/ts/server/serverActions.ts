@@ -43,6 +43,7 @@ import { holdWeapons, isMeleeWeapon } from '../common/weapons';
 import { entitySerialization } from './entitySerializer/entitySerialization';
 import { lBanMessageText } from './localization/langServerActions';
 import { ServerServices } from './services/clientServices';
+import { WeaponService } from './weaponService';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop,
 	inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
 import { decodeTradeHash, decodePlayerTradeDeal } from '../common/encoders/userInteractable';
@@ -73,6 +74,8 @@ const debugRate = DEVELOPMENT ? '1000/s' : '';
 	id: 'game',
 	debug: false,
 	connectionTokens: true,
+	clientPingInterval: 3000,
+	clientConnectionTimeout: 10000,
 	pingInterval: 3000,
 	connectionTimeout: 10000,
 	reconnectTimeout: 500,
@@ -92,6 +95,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		private readonly accountService: AccountService,
 		private readonly ignorePlayer: IgnorePlayer,
 		private readonly findClientByEntityId: FindClientByEntityId,
+		private readonly weaponService: WeaponService,
 	) {
 	}
 
@@ -144,6 +148,7 @@ export class ServerActions implements IServerActions, SocketServer {
 		this.client.offline = true;
 		this.client.offlineAt = new Date();
 		this.client.characterState = state;
+		this.weaponService.clientDisconnected(this.client);
 		const name = this.client.characterName;
 		const heldItem = getHoldItemName(this.client.pony);
 		this.client.reporter.systemLog(`left [${this.server.id}] (${leaveReason}) "${name}" (h:${heldItem}) cid: ${this.client.characterId}  (${formatDuration(duration)})`);
@@ -405,13 +410,25 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 	}
 	// @Method({ binary: [Bin.U8, Bin.U8, Bin.U8] })
-	async shoot(_mouth: boolean, _firingMode: FiringMode, _value: boolean): Promise<boolean> {
-		// TODO: firearms — handled by WeaponService
+	@Method({ binary: [Bin.Bool, Bin.I16, Bin.Bool], promise: true })
+	async shoot(mouth: boolean, firingMode: FiringMode, keyDown: boolean): Promise<boolean> {
+		if (BETA) {
+			validateBoolean(mouth, 'mouth');
+			validateNumber(firingMode, 'firingMode');
+			validateBoolean(keyDown, 'value');
+			this.updateLastAction();
+			return this.weaponService.ponyShoot(this.client, mouth, keyDown, firingMode);
+		}
 		return false;
 	}
 	// @Method({ binary: [Bin.U8, Bin.U8] })
-	async reload(_mouth: boolean): Promise<boolean> {
-		// TODO: firearms — handled by WeaponService
+	@Method({ binary: [Bin.Bool], promise: true })
+	async reload(mouth: boolean): Promise<boolean> {
+		if (BETA) {
+			validateBoolean(mouth, 'mouth');
+			this.updateLastAction();
+			return this.weaponService.reload(this.client, mouth);
+		}
 		return false;
 	}
 	@Method({ rateLimit: '10/s', serverRateLimit: '20/s', binary: [Bin.U8, Bin.Obj] })

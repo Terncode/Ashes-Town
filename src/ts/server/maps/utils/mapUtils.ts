@@ -1377,7 +1377,7 @@ export function createLandmine(x: number, y: number, map: ServerMap, add: (entit
 		// addExplosionArea().trigger = (_, client) => {
 		// 	killPlayer(client, LeaveReason.LandMine, true);
 		// };
-		if (hasFlag(map.flags, MapFlags.EnableMelee)) {
+		if (hasFlag(map.flags, MapFlags.EnableAttack)) {
 			const max = 5;
 			const gen = findEntitiesAt(map, x,y, rect(-10, -10, 20, 20), true);
 			while (true) {

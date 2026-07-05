@@ -5,7 +5,7 @@ import {
 	TileUpdate,	Rect, IMap, TileType, MapState, UpdateFlags, Action, EntityOrPonyOptions,
 	EntityPlayerState, MapFlags, HistoryActionResult, WallType, Point, Pony, CreateEntityMethod,
 	RoleState, Trade, InventoryObject, PonyOptions, NPCOptions,	MinimapDetailsServer,
-	ObjectData, AdditionalHoldData
+	ObjectData, AdditionalHoldData, MapFirearmUsage, FirearmStateServer, FirearmWeaponDescription
 } from '../common/interfaces/interfaces';
 import { ID, UpdateAccount } from './db';
 import {
@@ -125,6 +125,7 @@ export interface ServerRegion extends Region {
 	entities: ServerEntity[];
 	movables: ServerEntity[];
 	colliders: ServerEntity[];
+	clientPonies: IClient[]; // client pony in region
 	// entityAdds: any[];
 	reusedUpdates: number;
 	entityUpdates: EntityUpdate[];
@@ -185,6 +186,9 @@ export interface ServerMap extends IMap<ServerRegion> {
 	editableWallLimits?: number;
 	editableObjectLimits: number;
 	tileChangeRange: number;
+
+	regionOptChecks: ServerRegion[][];
+	firearmUsage: MapFirearmUsage;
 
 	updateMap?: (world: World, map: ServerMap, season: Season, holiday: Holiday) => void;
 }
@@ -253,6 +257,11 @@ export interface IClient extends ClientActionsTemplate, ClientExtensions {
 		get: () => number,
 		set: (value: number, client?: IClient) => void,
 	};
+	firearmState: {
+		sync: () => void;
+		state: FirearmStateServer;
+	};
+	shooting: boolean;
 	playSound: {
 		notification: (sprite: AudioSprite) => void;
 		ui: (sprite: AudioSprite) => void;
@@ -397,6 +406,9 @@ export interface ServerEntity<D = any> extends Entity {
 	data?: ObjectData<D>;
 	preventSave?: boolean;
 
+	gunData?: AdditionalHoldData;
+	holdData?: AdditionalHoldData;
+
 	// update
 	serverUpdate?: (delta: number, now: number) => void;
 	reset?: () => void;
@@ -410,6 +422,15 @@ export interface NPC extends Omit<(ServerEntity & Pony), 'client'> {
 
 export interface ServerEntityWithClient extends ServerEntity {
 	client: IClient;
+}
+
+export interface BulletServerEntity extends ServerEntity {
+	weaponDef: FirearmWeaponDescription;
+	map: ServerMap;
+	owner: ServerEntity;
+	initialPos: Point;
+	lifeTime: number;
+	party?: ServerParty;
 }
 
 export abstract class Controller {
