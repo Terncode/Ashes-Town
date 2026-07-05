@@ -45,7 +45,7 @@ import { lBanMessageText } from './localization/langServerActions';
 import { ServerServices } from './services/clientServices';
 import { WeaponService } from './weaponService';
 import { inventoryItemUse, inventoryItemRemove as invItemRemove, dropItemFromInventory as invItemDrop,
-	inventoryStoreHoldableItem, moveItemInInventoryClient } from './inventoryServerUtils';
+	inventoryStoreHoldableItem, moveItemInInventoryClient, inventoryStoreGunItem } from './inventoryServerUtils';
 import { decodeTradeHash, decodePlayerTradeDeal } from '../common/encoders/userInteractable';
 import { AuditLogAction } from '../common/interfaces/adminInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
@@ -541,6 +541,8 @@ export class ServerActions implements IServerActions, SocketServer {
 			inventoryItemUse(this.client, inventoryItemPos);
 		} else if (this.client.pony.options && this.client.pony.options.hold) {
 			inventoryStoreHoldableItem(this.client, inventoryItemPos);
+		} else if (this.client.pony.options && this.client.pony.options.gun) {
+			inventoryStoreGunItem(this.client, inventoryItemPos);
 		}
 
 	}

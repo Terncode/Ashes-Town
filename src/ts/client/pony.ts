@@ -7,6 +7,7 @@ import {
 	WorldMap, SwimType, HealthBar, WeaponDescriptionMelee, PalettePonyInfo, EntityBounds,
 	WalkableState, EntityEffectLifetime,
 	EntityEffect,
+	MuzzleFlash,
 } from '../common/interfaces/interfaces';
 import {
 	clamp, cloneDeep, hasFlag, includes, pushUniq,  sample, setFlag, timeoutArrRemove
@@ -756,6 +757,8 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 		}
 	}
 
+	updateHeadX(pony.ponyState, delta);
+	updateFlashes(pony.ponyState, delta, gameTime);
 	// update bounds
 	const flying = isPonyFlying(pony);
 	const flyingUpOrDown = isFlyingUpOrDown(pony.animator.state);
@@ -770,6 +773,16 @@ export function updatePonyEntity(pony: Pony, delta: number, gameTime: number, sa
 	pony.rtBounds.lightBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
 	pony.rtBounds.lightSpriteBounds = flyingOrFlyingUpOrDown ? lightBoundsFly : lightBounds;
 }
+
+function updateHeadX(state: PonyState, delta: number) {
+	if (state.headX === 0)
+		return;
+	state.headX -= delta * 5;
+	if (state.headX < 0) {
+		state.headX = 0;
+	}
+}
+
 
 function updateEffects(entities: EntityEffectLifetime[], delta: number, gameTime: number) {
 	return entities
@@ -984,5 +997,21 @@ function updateWingOverride(state: PonyState, pony: Pony, flying: boolean,
 				state.wingFrameRightOverride = wingRightPattern[actualFrameRight];
 			}
 		}
+	}
+}
+
+function updateFlashes(state: PonyState, delta: number, gameTime: number) {
+	if (!state.muzzleFlashesMouth.length && !state.muzzleFlashesBattleSaddle.length)
+		return;
+	const updateFlash = (flash: MuzzleFlash) => {
+		if (flash.entity.update) {
+			flash.entity.update(delta, gameTime);
+		}
+	};
+	for (const flash of state.muzzleFlashesMouth) {
+		updateFlash(flash);
+	}
+	for (const flash of state.muzzleFlashesBattleSaddle) {
+		updateFlash(flash);
 	}
 }

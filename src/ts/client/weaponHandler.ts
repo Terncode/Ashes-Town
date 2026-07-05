@@ -78,9 +78,10 @@ export class WeaponHandler {
 			vibrate(this.game, clamp(weapon.specifications.force * 20, 2, 100));
 		}
 
-		// if (isMouth) {
-		// 	pony.ponyState.headX = clamp(pony.ponyState.headX + (weapon.specifications.force), 0, 3);
-		// }
+		if (isMouth) {
+			pony.ponyState.headX = clamp(pony.ponyState.headX + (weapon.specifications.force), 0, 3);
+
+		}
 
 		if (weapon.sounds && weapon.sounds.fire) {
 			const fireSound = sample(weapon.sounds.fire)!;

@@ -29,6 +29,7 @@ export class PonyState extends PonyStateBase {
 		hash: 0,
 		effects: [],
 	};
+	headX = 0;
 	headAnimation: HeadAnimation | undefined = undefined;
 	holding: Entity | undefined = undefined;
 	holdingGun: Entity | undefined = undefined;
@@ -56,6 +57,7 @@ export function isStateEqual(a: PonyState, b: PonyState) {
 		a.drawFaceExtra === b.drawFaceExtra &&
 		(a.wingFrameOverride) === (b.wingFrameOverride) &&
 		(a.wingFrameRightOverride) === (b.wingFrameRightOverride) &&
+		a.headX === b.headX &&
 		a.flags === b.flags;
 }
 
