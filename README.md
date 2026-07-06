@@ -4,7 +4,7 @@ A [Pony Town](https://pony.town) custom server
 
 ## Prerequisites
 
-* [Node.js](https://nodejs.org/download/release/v14.17.5/) (version 14)
+* [Node.js](https://nodejs.org/download/release/v24.19.0) (version 24)
 * gulp `npm install -g gulp`
 * MongoDB (4.4): [download link](https://www.mongodb.com/download-center/community) and [installation instructions](https://docs.mongodb.com/manual/administration/install-community/)
 * [ImageMagick](https://imagemagick.org/script/download.php#windows) (optional, required for generating preview gifs in animation tool)
