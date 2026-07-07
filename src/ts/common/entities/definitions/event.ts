@@ -2,6 +2,7 @@ import * as sprites from '../../../generated/sprites';
 import { registerMix, n, doodad, decal } from '../register';
 import { EntityFlags } from '../../interfaces/interfaces';
 import { mixAnimation, mixColliderRounded, mixFlags } from '../mixins';
+
 //event specific objects
 export const balloonsFloor = doodad(n('balloonsFloor'), sprites.event$balloons_groupfloor, 14, 11, 0);
 export const balloonsFloor2 = doodad(n('balloonsFloor2'), sprites.event$balloons_groupfloor2, 26, 8, 0);

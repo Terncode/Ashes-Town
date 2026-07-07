@@ -151,7 +151,3 @@ export const lNotSupportingAnyAudioType = DefinedLocalization.define({
 	default: 'Your browser does not fully support audio! Please update or use different browser to get full audio support!',
 	ru: 'При загрузке звука произошла ошибка. Попробуйте перезагрузить браузер',
 });
-export const lFarewell = DefinedLocalization.define({
-	default: 'Ashes Town is in the process of shutting down. This was not an easy decision, and if you’d like to understand it better, we’ve created a document outlining the main events that led us here. You can find it at the link below.',
-	ru: 'Ashes Town находится в процессе закрытия. Это было непростое решение, и если вы хотите лучше понять его причины, мы подготовили документ, в котором изложены основные события, приведшие нас к этому. Вы можете найти его по ссылке ниже.',
-});

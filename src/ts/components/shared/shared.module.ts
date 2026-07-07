@@ -113,7 +113,6 @@ import { SupportLogos } from './support-logos/support-logos';
 import { GameMap } from './game-map/game-map';
 import { GameMapModal } from './game-map-modal/game-map-modal';
 import { SoundEffectDirective } from './directives/UISound';
-import { ArticleButton } from './article-button/article-button';
 
 const declarations = [
 	ActionBar,
@@ -135,7 +134,6 @@ const declarations = [
 	SupportLogos,
 	SupporterPony,
 	DiscordButton,
-	ArticleButton,
 	DiscordPony,
 	VisitPTButton,
 	VisitPTPony,
