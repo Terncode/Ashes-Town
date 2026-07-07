@@ -69,6 +69,12 @@ export interface OGContributors {
 
 export const CREDITS: Credit[] = [
 	{
+		name: 'Terncode',
+		title: 'Lead Programmer',
+		avatarIndex: 11,
+		links: ['https://twitter.com/terncode']
+	},
+	{
 		name: 'NightlyH',
 		title: 'Project Lead / Programmer',
 		avatarIndex: 0,
@@ -80,13 +86,6 @@ export const CREDITS: Credit[] = [
 		avatarIndex: 1,
 		links: []
 	},
-	/*{
-		name: 'Terncode',
-		title: 'Lead Programmer',
-		avatarIndex: 11,
-		links: ['https://twitter.com/terncode'],
-		decorated: true
-	},*/
 	{
 		name: 'GhastlyExists',
 		title: 'Lead Artist',
@@ -157,7 +156,7 @@ export const GAMESTAFF: GameStaff[] = [
 		avatarIndex: 10,
 		links: [`https://twitter.com/OrbitingDaMoon`]
 	},
-	{ 
+	{
 		name: 'FuzzySticks',
 		title: 'Admin',
 		avatarIndex: 16,
