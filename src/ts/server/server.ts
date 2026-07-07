@@ -350,6 +350,7 @@ if (args.admin) {
 	app.get('/admin', ...sessionMiddlewares(), trollRedirect);
 	app.get('/admin/*', ...sessionMiddlewares(), trollRedirect);
 
+	// Nightmare machine
 	app.get('/nmm', ...adminMiddlewares(), sendAdminPage('/nmm'));
 	app.get('/nmm/*', ...adminMiddlewares(), sendAdminPage('/nmm'));
 }
