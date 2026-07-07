@@ -93,7 +93,6 @@ import { createMat4, ortho } from '../common/mat4';
 import { Model } from '../components/services/model';
 import { filterEntityName } from './handlers';
 import { WeatherHandler } from './weather/weatherHandler';
-import { TerrainEditor } from './terrainEditor';
 import { emptyInventory, holdableMap } from '../common/inventory';
 import { definedLocalization } from './gameUtils';
 import * as lang from './localization/langIngameNotifications';
@@ -312,7 +311,6 @@ export class PonyTownGame implements Game {
 	input: InputManager;
 	drunkInput: DrunkInput;
 	__socket?: ClientSocketService;
-	mapEditing: TerrainEditor;
 	canvas?: HTMLCanvasElement;
 	drawHealthBars = true;
 	screenEffects = new ScreenEffects(this);
@@ -373,7 +371,6 @@ export class PonyTownGame implements Game {
 			this.audioEngine = audioEngine;
 		});
 		this.weaponHandler = new WeaponHandler(this);
-		this.mapEditing = new TerrainEditor(this, storage);
 		this.input = new InputManager(storage, () => !this.settings.browser.disableAdvancedMobileHud);
 		this.drunkInput = new DrunkInput(this.input);
 		// this.input.addWalkDisabler(this.mapEditing.isMovementLocked());
@@ -611,11 +608,11 @@ export class PonyTownGame implements Game {
 					const holdingToggleWallsTool = this.__player && this.__player.hold === changeWallsTool.type && this.canEditMap;
 					const holdingTileChangeTool = this.__player && this.__player.hold === changeTileTool.type && this.canEditMap;
 					if (holdingPlaceTool) {
-						this.mapEditing.setEntity(false);
+						// set entity
 					} else if (holdingToggleWallsTool) {
-						this.mapEditing.setWall(false);
+						// set wall
 					} else if (holdingTileChangeTool) {
-						this.mapEditing.setTile(false);
+						// set tile
 					} else {
 						interact(this, this.input.shift);
 					}
@@ -764,7 +761,6 @@ export class PonyTownGame implements Game {
 		if (!this.webgl) {
 			this.initWebGL();
 		}
-		this.mapEditing.initRenderer();
 	}
 	leave() {
 		if (this.__socket) {
@@ -1086,13 +1082,6 @@ export class PonyTownGame implements Game {
 			else {
 				this.hover = hover;
 			}
-
-			this.mapEditing.tick(now, clicked);
-
-			if (input.wasPressed(UserInput.NEXT_ENTITY_TYPE) && !this.mapEditing.isCampfirePlacement) {
-				this.mapEditing.cycleColor();
-			}
-
 
 			if (this.fullyLoaded) {
 				/*
@@ -1810,8 +1799,6 @@ export class PonyTownGame implements Game {
 			}
 			paletteBatch.end();
 
-			this.mapEditing.render(mapPaletteShader, this.webgl!, this.__drawOptions, this.time);
-			this.mapEditing.renderOverlays(this.webgl!.paletteBatch);
 			// if (this.highlightEntity && this.highlightEntity.draw) {
 			// 	if (this.highlightEntity.unavailable) {
 			// 		gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColorUnavailable);

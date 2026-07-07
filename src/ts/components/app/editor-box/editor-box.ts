@@ -65,7 +65,6 @@ export class EditorBox implements OnInit {
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
 		this.game.editor.active = this.showEditor;
-		this.game.mapEditing.initMap();
 	}
 	ngOnInit () {
 		this.mapEntities();
@@ -460,7 +459,6 @@ export class EditorBox implements OnInit {
 			this.showEditor = !this.showEditor;
 			this.mapEntities();
 			this.game.editor.active = this.showEditor;
-			this.game.mapEditing.initMap();
 			this.selectingEntities = false;
 			this.editingWayPoints = false;
 			this.clearLiveWayPointsTimeout();
@@ -595,7 +593,6 @@ export class EditorBox implements OnInit {
 				server.action(Action.SwitchToPlaceTool);
 			});
 		}
-		this.game.mapEditing.setEntityByType(entity.type, false);
 		this.game.sysMsg(entity.name);
 	}
 	isFav({ name }: EntityTypeName) {
