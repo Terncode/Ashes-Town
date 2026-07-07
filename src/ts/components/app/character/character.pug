@@ -14,7 +14,6 @@ page-loader(*ngIf="!playing")
 		h2.sr-only Character selection
 		.mx-auto(style="max-width: 400px;")
 			visit-pt-button.mb-3
-			visit-pt-button(title="Visit Dust Town" link="http://dust.town" icon="images/dt-logo-small.png" ponyInfo="KAqvsLL/w3m2/203Tv9jQTL/kmZE/9rMsP+fXUX/fFxJ/7BlHP96aD//+wCQADUEEABExAsoACfgABgABggAOYAGJAEgABIUFBFUhQUGdwAQIKETQAABAACgABAA").mb-3
 			visit-pt-button(title="Visit Luminous Kingdom" link="http://luminouskingdom.com" icon="images/logo-lk-small.png" ponyInfo="KAn3g7P/6T2G/9qlIP//1wD/6VaU/+5rov/mJnf/5QNj/+U2f/9+BBIAFQARLKAAgTRE/BAEIQiggAAEUFQCVheACVheESFACyk4BZScgABgiwmAsrgLK5AgAIRAAoiPAQAOAALKTwAAWUngAAEAANAADuACAAzMCqqqEzIADg==").mb-3
 			character-select(
 				[(error)]="error" [newButton]="true" [removeButton]="true" (change)="updateMuzzles()"
