@@ -14,7 +14,7 @@ import { StorageService } from '../../services/storageService';
 import { ErrorReporter } from '../../services/errorReporter';
 import { REQUEST_DATE_OF_BIRTH } from '../../../common/constants';
 import { definedLocalization } from '../../../client/gameUtils';
-import * as lang from './../../../client/localization/langPlaybox';
+import * as lang from './../../../client/localization/langPonyBox';
 import { lUpdateNotif1 } from '../../../common/localization/langCommon';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 

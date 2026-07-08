@@ -45,12 +45,10 @@ export class WeaponActivator implements OnInit, OnDestroy {
 	onMouseDown = (event: MouseEvent) => {
 		if (event.button === 0) {
 			this.held = true;
-			this.game.attack();
 		}
 	};
 	onMouseUp = () => {
 		this.held = false;
-		this.game.attackStop();
 	};
 	held = false;
 

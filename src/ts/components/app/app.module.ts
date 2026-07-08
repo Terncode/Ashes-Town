@@ -57,8 +57,6 @@ export const routes: Routes = [
 		Account,
 		Character,
 		EditorBox,
-
-
 		EditSpecial,
 		EditTrigger,
 		EditStableDoor,

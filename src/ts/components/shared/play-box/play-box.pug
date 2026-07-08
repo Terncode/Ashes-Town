@@ -93,8 +93,6 @@
 	| or via an event organizer. Please look at the Discord for information on the event taking place.
 	| You agree to all normal rules as well as rules made by the organizer.
 
-article-button
-
 .form-group(*ngIf="!model.isUnder13 && isOffline(server) && server?.alert !== 'underage'")
 	.alert.alert-info(role="alert")
 		| {{getLang(lang.lSelectedServerOffline)}}

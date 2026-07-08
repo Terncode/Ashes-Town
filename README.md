@@ -1,4 +1,6 @@
 # ashes.town
+![Demo](./assets/preview.gif)
+
 
 A [Pony Town](https://pony.town) custom server
 

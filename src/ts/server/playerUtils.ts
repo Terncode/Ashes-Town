@@ -1988,8 +1988,6 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 // 	return (pony.options!.hold !== entityType || pony.options!.hold === undefined)  && getStateCounter(account, counterType);
 // }
 
-
-
 export function teleportTo(client: IClient, x: number, y: number) {
 	fixPosition(client.pony, client.map, x, y, true, true);
 	client.safeX = client.pony.x;
