@@ -155,7 +155,7 @@ async function loginUser(server: ServerConfig, req: Request, res: Response, acco
 
 	if (isBanned(account)) {
 		// const message = isTemporarilyBanned(account) ? `Account locked()` : 'Account locked';
-		throw new UserError(`Account locked.\nAccount ID: ${account.id}\nFor ban appeals please go to https://appeals.ashes.town/`,
+		throw new UserError(`Account locked.\nAccount ID: ${account.id}.`,
 		 undefined,
 		  getAccountAlertMessage(account),
 		  account.ban ? account.ban === -1 ? undefined : (new Date(account.ban)).toISOString() : ''
