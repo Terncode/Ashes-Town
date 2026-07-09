@@ -263,9 +263,9 @@ node --max_old_space_size=8192 pony-town.js --game main
 ### Recommended production server update procedure
 
 1. Build everything
-2. Issue a restart notice (from admin panel `<base_url>/admin/`)
+2. Issue a restart notice (from admin panel `<base_url>/nmm`)
 3. Wait around 30s
-4. Issue shutdown servers command (from admin panel `<base_url>/admin/`)
+4. Issue shutdown servers command (from admin panel `<base_url>/nmm`)
 5. Wait for the user count to become 0
 6. Restart the server
 
@@ -298,7 +298,7 @@ node cli.js --addrole <your_account_id> superadmin
 
 ### Additional tools
 
-Admin panel is accessible at `<base_url>/admin/` (requires admin or superadmin role to access)
+Admin panel is accessible at `<base_url>/nmm` (requires admin or superadmin role to access)
 Tools are accessible at `<base_url>/tools/` (only available in dev mode or when started with --tools flag)
 
 ## Customization
