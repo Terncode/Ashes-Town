@@ -1,5 +1,4 @@
 import { Component, NgZone } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { isEqual, range, random, times } from 'lodash';
 import { parseColorWithAlpha, parseColorFast, colorToHexRGB } from '../../../common/color';
 import { fillToOutline } from '../../../common/colors';
@@ -19,25 +18,14 @@ import { encodeString, encodeStringNew } from '../../../common/binaryUtils';
 export class ToolsPerf {
 	readonly homeIcon = faHome;
 	output = '';
-	ponies: string[] = [];
-	messages: string[] = [];
 	tests: { name: string; func: () => void; }[] = [];
-	constructor(http: HttpClient, private zone: NgZone) {
-		http.get<string[]>('/tests/ponies.json').subscribe(data => this.ponies = data);
-		http.get<string[]>('/tests/messages.json').subscribe(data => this.messages = data);
+	constructor(private zone: NgZone) {
 		this.output = createPostDecompressPony().toString();
 		this.tests.push({ name: 'arrays', func: () => this.runTest(arrayTest) });
 		this.tests.push({ name: 'compress colors', func: () => this.runTest(compressColorsTest) });
 		this.tests.push({ name: 'parse color', func: () => this.runTest(parseColorTest) });
 		this.tests.push({ name: 'compare arrays', func: () => this.runTest(compareArrays) });
-		this.tests.push({ name: 'utf', func: () => this.runTest(() => utfTest(this.messages)) });
 		this.tests.push({ name: 'includes', func: () => this.runTest(includeTest) });
-	}
-	run() {
-		this.runTest(() => utfTest(this.messages));
-	}
-	stats() {
-		swearEntryTest(this.messages, x => this.output = x);
 	}
 	private runTest(test: () => void) {
 		this.zone.runOutsideAngular(() => setTimeout(test, 20));

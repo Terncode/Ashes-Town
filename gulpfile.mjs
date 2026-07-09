@@ -18,8 +18,6 @@ import sizereport from 'gulp-sizereport';
 import { deleteAsync, deleteSync } from 'del';
 import os from 'os';
 import { hideBin } from 'yargs/helpers';
-//import mocha from 'gulp-spawn-mocha';
-//import remapIstanbul from 'remap-istanbul/lib/gulpRemapIstanbul';
 import childProcess from 'child_process';
 import yargs from 'yargs';
 import { marked } from 'marked';
@@ -37,11 +35,6 @@ const sass = gulpSass(dartSass);
 
 let development = true;
 let event = false;
-// function swallowError(e) {
-// 	console.log(e.message);
-// 	this.emit('end');
-// }
-
 function splitName(string) {
 	const dotIndex = string.lastIndexOf('.');
 	const fileName = dotIndex === -1 ? string : string.slice(0, dotIndex);
@@ -352,29 +345,7 @@ const sassTools = buildSass('tools', 'src/styles/style-tools.scss', 'build/asset
 const sassAdmin = buildSass('admin', 'src/styles/style-admin.scss', 'build/assets-admin');
 const sassTasks = gulp.series(sassMain, sassInline, sassTools, sassAdmin);
 
-//const testScripts = ['src/scripts/tests/**/*.js'];
 const ts = npmScript('ts');
-
-// const tests = () => gulp.src(testScripts, { read: false })
-// 	.pipe(mocha({
-// 		exit: true,
-// 		reporter: 'progress',
-// 		timeout: 10000,
-// 	}))
-// 	.on('error', swallowError);
-
-// const coverage = () => gulp.src(testScripts, { read: false })
-// 	.pipe(mocha({
-// 		exit: true,
-// 		reporter: 'progress',
-// 		timeout: 10000,
-// 		istanbul: {
-// 			print: 'none',
-// 		},
-// 	}));
-
-// const remap = () => gulp.src('coverage/coverage.json')
-// 	.pipe(remapIstanbul({ reports: { html: 'coverage-remapped' } }));
 
 const size = () => gulp.src([
 	'build/assets/*.js',
@@ -614,7 +585,6 @@ const sw = npmScript('sw');
 
 const assets = gulp.series(assetsCopy, assetsRev, copyMaps);
 const common = gulp.series(/*manifest,*/ hash, rollbar, changelogTask, icons, shaders, assets, sassTasks, seededRandomVars);
-//const covRemap = gulp.series(coverage, remap);
 
 const watch = cb => {
 	gulp.watch(['CHANGELOG.md'], changelogTask);
@@ -622,10 +592,6 @@ const watch = cb => {
 	gulp.watch(['src/ts/client/icons.ts'], icons);
 	gulp.watch(['src/styles/**/*.scss'], sassTasks);
 	gulp.watch(['src/ts/graphics/shaders/*.glsl'], shaders);
-
-	if (argv.coverage || argv.tests) {
-		//gulp.watch(['src/scripts/**/*.js'], { debounceDelay: 1000 }, argv.coverage ? covRemap : tests);
-	}
 
 	cb();
 };
@@ -640,12 +606,6 @@ const watchTools = cb => {
 
 	cb();
 };
-
-// const watchTestsTask = cb => {
-// 	//const task = argv.coverage ? covRemap : tests;
-// 	gulp.watch(['src/scripts/**/*.js', 'src/tests/**/*.txt', 'src/tests/**/*.png'], { debounceDelay: 1000 }, task);
-// 	cb();
-// };
 
 const setProd = cb => {
 	development = false;
@@ -686,7 +646,6 @@ export const eventdev = () => {
 };
 export const icn = icons;
 export const sprites = buildSpritesTask;
-//export const test = watchTestsTask;
 export const changelog = changelogTask;
 export const patchWebWorker = patchWebWorkerTask;
 export default devTask;

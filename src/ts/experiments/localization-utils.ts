@@ -158,7 +158,7 @@ export function processDirLocale(pathStr: string, onFile: (lines: string[], path
 		if (file.isDirectory()) {
 			processDirLocale(filePath, onFile);
 		} else if (file.isFile()) {
-			if (file.name.endsWith('.ts') && !file.name.endsWith('spec.ts')) {
+			if (file.name.endsWith('.ts')) {
 				const lines = fs.readFileSync(filePath, 'utf-8').split('\n');
 				onFile(lines, filePath);
 			}

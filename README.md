@@ -277,13 +277,10 @@ You do not need to shut down the server to build.
 npm run ts-watch    # terminal 1
 npm run wds         # terminal 2
 gulp dev            # terminal 3
-gulp test           # terminal 4 (optional)
 ```
 
 ```bash
 gulp dev --sprites  # run with generation of sprite sheets (use src/ts/tools/trigger.txt to trigger sprite generation without restarting gulp)
-gulp dev --test     # run with tests
-gulp dev --coverage # run with tests and code coverage
 ```
 
 ### Adding/removing roles

@@ -26,7 +26,6 @@
 		"tools",
 		"audit-logs",
 		"src/scripts",
-		"src/ts/tests",
 		"node_modules"
 	]
 }
