@@ -146,7 +146,7 @@ export function setRegion(map: WorldMap, x: number, y: number, region: Region) {
 		const oldRegion = map.__regions[index];
 
 		if (oldRegion) {
-			DEVELOPMENT && !TESTS && console.error(`Region already set (${x}, ${y})`);
+			DEVELOPMENT && console.error(`Region already set (${x}, ${y})`);
 
 			for (const e of oldRegion.entities.slice()) {
 				releaseAndRemoveEntityFromMap(map, e);
@@ -158,7 +158,7 @@ export function setRegion(map: WorldMap, x: number, y: number, region: Region) {
 		map.__regions[index] = region;
 		updateMinMaxRegion(map);
 	} else {
-		DEVELOPMENT && !TESTS && console.error(`Invalid region coords (${x}, ${y})`);
+		DEVELOPMENT && console.error(`Invalid region coords (${x}, ${y})`);
 	}
 }
 
@@ -343,7 +343,7 @@ export function addEntityToMapRegion(map: WorldMap, region: Region, entity: Enti
 		const existing = map.__entitiesById.get(entity.id);
 
 		if (existing) {
-			DEVELOPMENT && !TESTS && console.error(`Adding duplicate entity ${entity.id} (` +
+			DEVELOPMENT && console.error(`Adding duplicate entity ${entity.id} (` +
 				`${worldToRegionX(existing.x, map)}, ${worldToRegionY(existing.y, map)} => ` +
 				`${worldToRegionX(entity.x, map)}, ${worldToRegionY(entity.y, map)})`);
 

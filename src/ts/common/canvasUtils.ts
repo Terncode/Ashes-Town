@@ -1,4 +1,3 @@
-/* istanbul ignore next */
 export let createCanvas = (width: number, height: number): HTMLCanvasElement => {
 	const canvas = document.createElement('canvas');
 	canvas.width = width | 0;
@@ -6,7 +5,6 @@ export let createCanvas = (width: number, height: number): HTMLCanvasElement => 
 	return canvas;
 };
 
-/* istanbul ignore next */
 export let loadImage = (src: string): Promise<HTMLImageElement | ImageBitmap> => {
 	return new Promise<HTMLImageElement>((resolve, reject) => {
 		const img = new Image();
@@ -16,14 +14,12 @@ export let loadImage = (src: string): Promise<HTMLImageElement | ImageBitmap> =>
 	});
 };
 
-/* istanbul ignore next */
 function canUseImageBitmap() {
 	return typeof fetch === 'function' &&
 		typeof createImageBitmap === 'function' &&
 		!/yabrowser/i.test(navigator.userAgent); // disabled due to yandex browser bug
 }
 
-/* istanbul ignore next */
 if (canUseImageBitmap()) {
 	loadImage = src => fetch(src)
 		.then(response => response.blob())
@@ -38,7 +34,6 @@ export function setup(methods: {
 	loadImage = methods.loadImage;
 }
 
-/* istanbul ignore next */
 export const getPixelRatio = SERVER ? () => 1 : () => window.devicePixelRatio;
 
 export function resizeCanvas(canvas: HTMLCanvasElement, width: number, height: number) {
@@ -69,7 +64,6 @@ export function resizeCanvasWithRatio(canvas: HTMLCanvasElement, width: number, 
 	return resized;
 }
 
-/* istanbul ignore next */
 export function canvasToSource(canvas: HTMLCanvasElement) {
 	return new Promise<string>((resolve, reject) => {
 		canvas.toBlob(blob => {
@@ -82,7 +76,6 @@ export function canvasToSource(canvas: HTMLCanvasElement) {
 	});
 }
 
-/* istanbul ignore next */
 export function disableImageSmoothing(context: CanvasRenderingContext2D) {
 	if ('imageSmoothingEnabled' in context) {
 		context.imageSmoothingEnabled = false;

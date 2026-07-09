@@ -4,12 +4,10 @@ import { OAuthProvider } from '../common/interfaces/interfaces';
 import { createBinaryReader, readObject } from '../common/binary/binaryReader';
 import { STORAGE_KEY_AUDIO_DISABLE_LOADING, STORAGE_KEY_FAILSAFE_STATUS } from './constantsStorage';
 
-/* istanbul ignore next */
 function attr(name: string): string | undefined {
 	return typeof document !== 'undefined' ? (document.body.getAttribute(name) || undefined) : undefined;
 }
 
-/* istanbul ignore next */
 function data(id: string): string | undefined {
 	const element = typeof document !== 'undefined' ? document.getElementById(id) : undefined;
 	return element ? element.innerHTML : undefined;
@@ -33,15 +31,11 @@ export const twitterLink = attr('data-twitter-link');
 export const contactEmail = attr('data-email');
 export const copyrightName = attr('data-copyright');
 
-/* istanbul ignore next */
 export const oauthProviders = json<OAuthProvider[]>('oauth-providers', '[]')
 	.map(a => <OAuthProvider>{ ...a, url: `/auth/${a.id}` });
-/* istanbul ignore next */
 export const signUpProviders = oauthProviders.filter(i => !i.connectOnly);
-/* istanbul ignore next */
 export const signInProviders = oauthProviders.filter(i => i.connectOnly);
 
-/* istanbul ignore next */
 export function socketOptions(): ClientOptions {
 	const options = data('socket-options');
 
@@ -54,14 +48,12 @@ export function socketOptions(): ClientOptions {
 	}
 }
 
-/* istanbul ignore next */
 function setTouch() {
 	isUsingTouch = true;
 	window.removeEventListener('touchstart', setTouch);
 	document.body.classList.add('is-using-touch');
 }
 
-/* istanbul ignore next */
 function setKeyboard() {
 	isUsingKeyboard = true;
 	window.removeEventListener('keydown', setTouch);
@@ -73,7 +65,6 @@ export const isBraveBrowser =  typeof window !==  'undefined' &&
 								typeof window.navigator !== 'undefined' &&
 								typeof (window.navigator as any).brave !== 'undefined';
 
-/* istanbul ignore next */
 if (typeof window !== 'undefined') {
 	if (!/windows/i.test(navigator.userAgent)) {
 		window.addEventListener('touchstart', setTouch);

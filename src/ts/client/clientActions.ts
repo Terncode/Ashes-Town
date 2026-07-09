@@ -74,7 +74,7 @@ export class ClientActions extends ClientActionsTemplate {
 		this.apply(() => this.gameService.disconnected());
 	}
 	invalidVersion() {
-		DEVELOPMENT && !TESTS && console.error('Invalid version');
+		DEVELOPMENT && console.error('Invalid version');
 	}
 	// @Method({ binary: [Bin.U32] })
 	queue(place: number) {
@@ -188,7 +188,7 @@ export class ClientActions extends ClientActionsTemplate {
 	}
 	// @Method({ binary: [Bin.F32, Bin.F32, Bin.Bool] })
 	fixPosition(x: number, y: number, safe: boolean, resetVelocity: boolean) {
-		if (DEVELOPMENT && !TESTS && !safe) {
+		if (DEVELOPMENT && !safe) {
 			console.error(`fix position (${x.toFixed(3)}, ${y.toFixed(3)})`);
 		}
 		const player = this.game.__player;
@@ -257,7 +257,7 @@ export class ClientActions extends ClientActionsTemplate {
 				this.game.holdData = param as AdditionalHoldData;
 				break;
 			default:
-				DEVELOPMENT && !TESTS && console.error(`actionParam: Invalid action: ${action}`);
+				DEVELOPMENT && console.error(`actionParam: Invalid action: ${action}`);
 		}
 	}
 	// @Method({ binary: [Bin.U8] })

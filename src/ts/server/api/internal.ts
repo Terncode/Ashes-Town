@@ -410,7 +410,6 @@ export const createInventoryModifier =
 				}
 			};
 
-/* istanbul ignore next */
 export function createInternalApi(
 	world: World, server: ServerConfig, reloadSettings: () => Promise<void>, getSettings: GetSettings,
 	tokens: TokenService, hiding: HidingService, statsTracker: StatsTracker, live: ServerLiveSettings,

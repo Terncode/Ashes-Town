@@ -18,7 +18,7 @@ export function invalidEnum(value: never) {
 }
 
 export function invalidEnumReturn<T>(value: never, ret: T): T {
-	if (DEVELOPMENT && !TESTS) {
+	if (DEVELOPMENT) {
 		throw new Error(`Invalid enum value: ${value}`);
 	}
 
@@ -748,7 +748,6 @@ export function getTimer(time: string): string | undefined {
 	return `Expires ${moment(time).fromNow()}`;
 }
 
-/* istanbul ignore next */
 export function attachDebugMethod(name: string, method: any) {
 	if (DEVELOPMENT) {
 		if (SERVER) {
@@ -763,7 +762,6 @@ export function attachDebugMethod(name: string, method: any) {
 	}
 }
 
-/* istanbul ignore next */
 export function attachDebugMethodToDebugger(method: () => void, getName: string | (() => string)) {
 	if (DEVELOPMENT) {
 		if (!SERVER) {

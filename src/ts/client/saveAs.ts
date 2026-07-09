@@ -176,7 +176,6 @@ export function saveAs(data: string | Blob, fileName?: string | undefined, optio
 	}
 }
 
-/* istanbul ignore next */
 export function saveCanvas(canvas: HTMLCanvasElement, name: string) {
 	canvas.toBlob(blob => blob && saveAs(blob, name));
 }

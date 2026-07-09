@@ -273,7 +273,6 @@ export class PartyService implements IClientService {
 			party = this.createParty(leader);
 		}
 
-		/* istanbul ignore next */
 		if (!party)
 			throw new Error(`Party not created`);
 

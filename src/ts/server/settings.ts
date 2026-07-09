@@ -12,7 +12,6 @@ export const settings: Settings = cloneDeep(defaultSettings);
 
 const settingsPath = paths.pathTo('settings', `settings.json`);
 
-/* istanbul ignore next */
 export async function loadSettings() {
 	try {
 		const json = await readFileAsync(settingsPath, 'utf8');
@@ -34,13 +33,11 @@ export async function loadSettings() {
 	}
 }
 
-/* istanbul ignore next */
 export async function saveSettings(settings: Settings) {
 	const json = JSON.stringify(settings, undefined, 2);
 	await writeFileAsync(settingsPath, json, 'utf8');
 }
 
-/* istanbul ignore next */
 export async function updateSettings(update: Partial<Settings>) {
 	let settings = { ...defaultSettings };
 
@@ -52,7 +49,6 @@ export async function updateSettings(update: Partial<Settings>) {
 	await saveSettings(settings);
 }
 
-/* istanbul ignore next */
 export async function reloadSettings() {
 	try {
 		const current = await loadSettings();

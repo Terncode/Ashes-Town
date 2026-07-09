@@ -1,6 +1,5 @@
 import { REV } from '../generated/rev';
 
-/* istanbul ignore next */
 export function getUrl(name: string): string {
 	if (DEVELOPMENT)
 		return `/assets/${name}`;

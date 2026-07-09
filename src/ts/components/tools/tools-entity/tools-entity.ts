@@ -664,7 +664,7 @@ function drawBufferScaled(canvas: HTMLCanvasElement, buffer: HTMLCanvasElement, 
 function drawMixin(sprite: PaletteRenderable, dx: number, dy: number, paletteIndex = 0): EntityPart {
 	const bounds = getRenderableBounds(sprite, dx, dy);
 
-	if (SERVER && !TESTS)
+	if (SERVER)
 		return { bounds: {bounds}, rtBounds: {bounds} };
 
 	const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);

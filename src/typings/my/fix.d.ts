@@ -27,7 +27,6 @@ declare const TOOLS: boolean;
 declare const SERVER: boolean;
 declare const BETA: boolean;
 declare const TIMING: boolean;
-declare const TESTS: boolean;
 declare const EXPERIMENTAL: boolean;
 declare const MAPDEV: boolean;
 declare const EVENT: boolean;

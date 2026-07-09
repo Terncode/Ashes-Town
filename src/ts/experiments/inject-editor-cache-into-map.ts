@@ -1,7 +1,6 @@
 (global as any).BETA = true;
 (global as any).DEVELOPMENT = true;
 (global as any).SERVER = true;
-(global as any).TESTS = false;
 import * as fs from 'fs';
 import { argv } from 'yargs';
 import * as path from 'path';

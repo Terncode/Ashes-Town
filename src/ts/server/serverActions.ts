@@ -1321,7 +1321,6 @@ function validateObject<T>(value: T, fieldName: string): value is T {
 }
 
 if (DEVELOPMENT) {
-	/* istanbul ignore next */
 	getMethods(ServerActions)
 		.forEach(m => m.options.binary || console.error(`Missing binary encoding for ServerActions.${m.name}()`));
 }

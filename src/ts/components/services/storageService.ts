@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 
-/* istanbul ignore next */
 @Injectable({ providedIn: 'root' })
 export class StorageService {
 	private data?: Map<string, string> = undefined;

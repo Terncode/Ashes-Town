@@ -45,7 +45,6 @@ export const isAndroidBrowser = (() => {
 	return false;
 })();
 
-/* istanbul ignore next */
 export const isBrowserOutdated = (() => {
 	const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent;
 
@@ -72,18 +71,15 @@ export const isBrowserOutdated = (() => {
 	return false;
 })();
 
-/* istanbul ignore next */
 export function getLocale() {
 	return (navigator.languages ? navigator.languages[0] : navigator.language) || 'en-US';
 }
 
-/* istanbul ignore next */
 export function isLanguage(lang: string) {
 	const languages = navigator.languages || [navigator.language];
 	return languages.some(l => l === lang);
 }
 
-/* istanbul ignore next */
 export function sortServersForRussian(a: ServerInfo, b: ServerInfo) {
 	if (a.flag === 'ru' && a.flag !== b.flag) {
 		return -1;
@@ -117,7 +113,6 @@ export function readFileAsText(file: File) {
 	});
 }
 
-/* istanbul ignore next */
 export function isFileSaverSupported() {
 	try {
 		return !!new Blob;
@@ -134,7 +129,6 @@ export function setIsIncognitoMode(value: boolean) {
 
 
 // https://gist.github.com/jherax/a81c8c132d09cc354a0e2cb911841ff1
-/* istanbul ignore next */
 function checkIncognitoMode(wnd: Window) {
 	const yes = () => isInIncognitoMode = true;
 	const not = () => isInIncognitoMode = false;
@@ -220,12 +214,10 @@ function checkIncognitoMode(wnd: Window) {
 
 let focused = true;
 
-/* istanbul ignore next */
 export function isFocused() {
 	return focused;
 }
 
-/* istanbul ignore next */
 if (typeof window !== 'undefined') {
 	try {
 		checkIncognitoMode(window);
@@ -236,13 +228,11 @@ if (typeof window !== 'undefined') {
 	window.addEventListener('blur', () => focused = false);
 }
 
-/* istanbul ignore next */
 export function isStandalone() {
 	return !!window.matchMedia('(display-mode: standalone)').matches ||
 		(window.navigator as any).standalone === true; // safari
 }
 
-/* istanbul ignore next */
 export function supportsLetAndConst() {
 	try {
 		return (new Function('let x = true; return x;'))();
@@ -261,7 +251,6 @@ export function supportsLetAndConst() {
 // 	return false;
 // }
 
-/* istanbul ignore next */
 export function registerServiceWorker(url: string, onUpdate: () => void) {
 	try {
 		if ('serviceWorker' in navigator && typeof navigator.serviceWorker.register === 'function') {
@@ -289,7 +278,6 @@ export function registerServiceWorker(url: string, onUpdate: () => void) {
 	}
 }
 
-/* istanbul ignore next */
 export function unregisterServiceWorker() {
 	if ('serviceWorker' in navigator && typeof navigator.serviceWorker.getRegistrations === 'function') {
 		return navigator.serviceWorker.getRegistrations()
@@ -303,7 +291,6 @@ export function unregisterServiceWorker() {
 	}
 }
 
-/* istanbul ignore next */
 export function updateRangeIndicator(range: number | undefined, { __player: player, zoom, camera }: PonyTownGame) {
 	const e = document.getElementById('range-indicator')!;
 
@@ -323,7 +310,6 @@ export function updateRangeIndicator(range: number | undefined, { __player: play
 	}
 }
 
-/* istanbul ignore next */
 export function checkIframeKey(iframeId: string, expectedKey: string) {
 	try {
 		const iframe = document.getElementById(iframeId) as HTMLIFrameElement;

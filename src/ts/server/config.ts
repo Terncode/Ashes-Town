@@ -78,7 +78,7 @@ const INSECURE_RANDOM_VALUES = [
 	'<some_other_random_string_here>',
 ];
 
-if (!DEVELOPMENT && !TESTS &&
+if (!DEVELOPMENT &&
 	(!config.secret || !config.token
 	|| config.secret.length < 16
 	|| config.token.length < 16

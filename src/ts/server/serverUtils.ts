@@ -107,7 +107,6 @@ export function toSocialSite({ _id, name, provider, url }: IAuth): SocialSite {
 	return { id: _id.toString(), name, provider, url };
 }
 
-/* istanbul ignore next */
 export function execAsync(command: string, options?: ExecOptions) {
 	return new Promise<{ stdout: string; stderr: string; }>((resolve, reject) => {
 		exec(command, options || {}, (error, stdout, stderr) => {
@@ -120,7 +119,6 @@ export function execAsync(command: string, options?: ExecOptions) {
 	});
 }
 
-/* istanbul ignore next */
 export async function logErrorToFile(message: string, data: any) {
 	const fileName = `error-${Date.now()}.json`;
 	const filePath = paths.pathTo('store', fileName);
@@ -128,7 +126,6 @@ export async function logErrorToFile(message: string, data: any) {
 	return fileName;
 }
 
-/* istanbul ignore next */
 export async function getCpuUsage() {
 	const cpus = os.cpus();
 	const usage = cpus.reduce((acc, cpu) => {
@@ -148,7 +145,6 @@ export async function getCpuUsage() {
 }
 
 
-/* istanbul ignore next */
 export async function getDiskSpace() {
 	if (process.platform === 'win32') {
 		return getWindowsDiskSpace();
@@ -157,7 +153,6 @@ export async function getDiskSpace() {
 	}
 }
 
-/* istanbul ignore next */
 function getLinuxDiskSpace(): Promise<string> {
 	return new Promise((resolve) => {
 		exec('df -h /', (err, stdout) => {
@@ -173,7 +168,6 @@ function getLinuxDiskSpace(): Promise<string> {
 	});
 }
 
-/* istanbul ignore next */
 function getWindowsDiskSpace(): Promise<string> {
 	return new Promise((resolve) => {
 		exec('wmic logicaldisk get FreeSpace^,Size^,Caption', (err, stdout) => {
@@ -192,13 +186,11 @@ function getWindowsDiskSpace(): Promise<string> {
 }
 
 
-/* istanbul ignore next */
 export async function getCertificateExpirationDate() {
 	// NOTE: add your own code here
 	return '';
 }
 
-/* istanbul ignore next */
 export async function getMemoryUsage() {
 	try {
 		const totalMemory = os.totalmem();
@@ -212,7 +204,6 @@ export async function getMemoryUsage() {
 	}
 }
 
-/* istanbul ignore next */
 export function handlePromiseDefault(promise: Promise<any>, errorHandler: any = noop) {
 	Promise.resolve(promise).catch(errorHandler);
 }

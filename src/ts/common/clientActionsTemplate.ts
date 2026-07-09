@@ -71,7 +71,6 @@ export class ClientActionsTemplate implements SocketClient {
 	syncFirearmState(_type: number, _reloading: boolean, _rapidShooting: boolean) {}
 }
 
-/* istanbul ignore next */
 if (DEVELOPMENT) {
 	getMethods(ClientActionsTemplate)
 		.filter(m => !m.options.binary)

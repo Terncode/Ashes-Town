@@ -33,13 +33,11 @@ export function hidingDataPath(serverId: string) {
 }
 
 export async function saveHidingData(hiding: HidingService, serverId: string) {
-	if (!TESTS) {
-		try {
-			const data = hiding.serialize();
-			await fs.writeFileAsync(hidingDataPath(serverId), data, 'utf8');
-		} catch (e) {
-			logger.error(e);
-		}
+	try {
+		const data = hiding.serialize();
+		await fs.writeFileAsync(hidingDataPath(serverId), data, 'utf8');
+	} catch (e) {
+		logger.error(e);
 	}
 }
 

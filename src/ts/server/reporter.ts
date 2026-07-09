@@ -13,7 +13,6 @@ import { AuditLogAction } from '../common/interfaces/adminInterfaces';
 const maxDescLength = 300;
 const maxExtendedDescriptionLen = 4096;
 
-/* istanbul ignore next */
 const createLogEvent = (config: ServerConfig) =>
 	async (
 		sourceAccount: ID | undefined, account: ID | undefined, pony: ID | undefined, originInfo: IOriginInfo | undefined, type: string,
@@ -47,7 +46,6 @@ const createLogEvent = (config: ServerConfig) =>
 
 const ignoreWarnings = ['Suspicious message', 'Spam'];
 
-/* istanbul ignore next */
 export function createReporter(server: ServerConfig, account?: ID, pony?: ID, originInfo?: IOriginInfo): Reporter {
 	const logEvent = createLogEvent(server);
 	const accountId = `${account}`;
@@ -126,7 +124,6 @@ export function createReporter(server: ServerConfig, account?: ID, pony?: ID, or
 	}};
 }
 
-/* istanbul ignore next */
 export function createFromRequest(server: ServerConfig, req: Request, pony?: any) {
 	const user = req && req.user as IAccount | undefined;
 	const account = user ? user.id : undefined;

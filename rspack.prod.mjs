@@ -70,7 +70,7 @@ export default (args = {}) =>
 				} : undefined,
 				define: {
 					DEVELOPMENT: false, TOOLS, SERVER: false, BETA: !!args.beta,
-					EXPERIMENTAL: !!args.experimental, TIMING: !!args.timing, TESTS: false,
+					EXPERIMENTAL: !!args.experimental, TIMING: !!args.timing,
 					ngJitMode: false, // NOTE: Enable this if you need more detailed JIT compiler error
 					ngI18nClosureMode: false, // disables localization closure
 					ngDevMode: false, // Disable angular dev

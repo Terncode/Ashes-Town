@@ -57,7 +57,7 @@ import { updateEntityRuntimeBounds } from '../common/bounds';
 import { executeSnowballThrow } from './effects/throwable';
 
 function log(message: string) {
-	if (DEVELOPMENT && !TESTS) {
+	if (DEVELOPMENT) {
 		console.error(message);
 	}
 }
@@ -419,7 +419,7 @@ function createItemEntity(options: any, id: number, x: number, y: number, palett
 	entity.items = items;
 	entity.id = id;
 	entity.rtBounds.bounds = rect(-7, -7, 21, 21);
-	if (!SERVER || TESTS) {
+	if (!SERVER) {
 		for (const item of inventoryItems) {
 			let sprite = item.icon && item.icon.sprite;
 			const spriteAnimated = item.icon && item.icon.spriteAnimated;

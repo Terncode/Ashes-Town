@@ -11,7 +11,6 @@ function getId(notifications: ServerNotification[]) {
 		}
 	}
 
-	/* istanbul ignore next */
 	throw new Error('Unable to get unique id for notification');
 }
 

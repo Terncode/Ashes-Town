@@ -275,7 +275,6 @@ const omittableFields: FieldDefinition<any>[] = [
 	...colorFields,
 ].filter(f => !!f.omit);
 
-/* istanbul ignore next */
 if (DEVELOPMENT) {
 	(function () {
 		function verifyFields(obj: any, lengthBits: number, defs: FieldDefinition<any>[], verify: (field: any) => boolean) {
@@ -400,7 +399,6 @@ export function precompressSet<T>(
 	const sprite = att(patterns, pattern);
 	const colors = Math.max(getColorCount(sprite) - 0, def.minColors || 0);
 
-	/* istanbul ignore next */
 	if (type === 0 && pattern === 0 && colors === 0)
 		return undefined;
 

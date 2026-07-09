@@ -406,7 +406,7 @@ export function mixAnimation(
 	const bounds = getBoundsForFrames(anim.frames, -dx, -dy);
 	const lightSpriteBounds = lightSprite ? getBoundsForFrames(lightSprite.frames, -dx, -dy) : rect(0, 0, 0, 0);
 
-	if (SERVER && !TESTS) {
+	if (SERVER) {
 		return base => base.bounds.bounds = bounds;
 	}
 
@@ -540,7 +540,7 @@ export function mixDrawWindow(
 	return base => {
 		base.bounds.bounds = bounds;
 
-		if (!SERVER || TESTS) {
+		if (!SERVER) {
 			const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
 			const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 			base.palettes = [];
@@ -574,7 +574,7 @@ export function mixDraw(sprite: PaletteRenderable, dx: number, dy: number, palet
 		base.bounds.bounds = bounds;
 		base.drawableX = dx;
 		base.drawableY = dy;
-		if (!SERVER || TESTS) {
+		if (!SERVER) {
 			const defaultPalette = sprite.shadow && createPaletteForPaletteManager(sprites.defaultPalette);
 			const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 			base.palettes = [];
@@ -693,7 +693,7 @@ export function mixDrawSeasonal(setup: MixDrawSeasonal): MixinEntity {
 	return (base, _, worldState) => {
 		base.bounds.bounds = bounds;
 
-		if (!SERVER || TESTS) {
+		if (!SERVER) {
 			let season = Season.Summer;
 			let holiday = Holiday.None;
 			let { sprite, dx, dy, palette: paletteIndex } = setup.summer;
@@ -825,7 +825,7 @@ export function mixDrawDirectionSign(): MixinEntity {
 		base.bounds.bounds = rect(-20, -boundsH, 40, boundsH);
 		base.options = options;
 
-		if (SERVER && !TESTS)
+		if (SERVER)
 			return;
 
 		const {
@@ -887,7 +887,7 @@ export function mixDrawDirectionSign(): MixinEntity {
 
 export function mixLight(color: number, dx: number, dy: number, w: number, h: number): MixinEntity {
 	return base => {
-		if (!SERVER || TESTS) {
+		if (!SERVER) {
 			base.lightOn = true;
 			base.lightColor = color;
 			base.lightScale = 1;
@@ -929,7 +929,7 @@ export interface Light {
 
 export function mixLightSprite(sprite: Sprite, color: number, dx: number, dy: number): MixinEntity {
 	return base => {
-		if (!SERVER || TESTS) {
+		if (!SERVER) {
 			base.lightSpriteOn = true;
 			base.lightSpriteX = dx;
 			base.lightSpriteY = dy;
@@ -976,7 +976,7 @@ export function mixLightSprite(sprite: Sprite, color: number, dx: number, dy: nu
 //		if (TOOLS) {
 //			base.__lights = list;
 //		}
-//		if (!SERVER || TESTS) {
+//		if (!SERVER) {
 //			base.lightOn = true;
 //			//base.lightColor = color;
 //			base.lightScale = 1;
@@ -1011,7 +1011,7 @@ export function mixDrawRain(): MixinEntity {
 	return base => {
 		base.bounds.bounds = bounds;
 
-		if (SERVER && !TESTS)
+		if (SERVER)
 			return;
 
 		let time = 0;
@@ -1040,7 +1040,7 @@ export function mixDrawShadow(sprite: PaletteRenderable, dx: number, dy: number,
 	return base => {
 		base.bounds.bounds = bounds;
 
-		if (!SERVER || TESTS) {
+		if (!SERVER) {
 			const defaultPalette = createPaletteForPaletteManager(sprites.defaultPalette);
 			base.palettes = [defaultPalette];
 			base.draw = function (batch: PaletteSpriteBatch, options: DrawOptions) {
@@ -1068,7 +1068,7 @@ export function mixDrawShadowless(sprite: PaletteRenderable, dx: number, dy: num
 	return base => {
 		base.bounds.bounds = bounds;
 
-		if (!SERVER || TESTS) {
+		if (!SERVER) {
 			const defaultPalette = createPaletteForPaletteManager(sprites.defaultPalette);
 			const palette = createPaletteForPaletteManager(att(sprite.palettes, paletteIndex));
 			base.palettes = [];
@@ -1116,7 +1116,7 @@ export function mixDrawWall(
 	return base => {
 		base.bounds.bounds = fullBounds; // fullWalls ? fullBounds : halfBounds
 
-		if (SERVER && !TESTS)
+		if (SERVER)
 			return;
 
 		const fullPalette = createPaletteForPaletteManager(att(full.palettes, 0));
@@ -1153,7 +1153,7 @@ export function mixDrawSpider(
 		bounds.h += height;
 		base.bounds.bounds = bounds;
 
-		if (SERVER && !TESTS)
+		if (SERVER)
 			return;
 
 		const palette = createPaletteForPaletteManager(sprite.palettes && sprite.palettes[0]);

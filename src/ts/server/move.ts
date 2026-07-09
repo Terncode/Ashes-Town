@@ -62,7 +62,7 @@ export const createMove =
 						client.reporter.systemLog(`Fixed colliding (${x} ${y}) -> (${pony.x} ${pony.y})`);
 					}
 
-					DEVELOPMENT && !TESTS && logger.warn(`Fixing position due to collision`);
+					DEVELOPMENT && logger.warn(`Fixing position due to collision`);
 					fixPosition(pony, client.map, client.safeX, client.safeY, false, false);
 				} else {
 					pony.x = x;
