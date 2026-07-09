@@ -119,7 +119,6 @@ if (DEVELOPMENT) {
 	localizeInput(UserInput.DEBUGGER_SHOW_COLLIDERS, 'DEV show colliders');
 	localizeInput(UserInput.DEBUGGER_SHOW_ENTITIES_IDS, 'DEV show entities ids');
 	localizeInput(UserInput.DEBUGGER_SHOW_COVER_BOUNDS, 'DEV show cover bounds');
-	localizeInput(UserInput.DEBUGGER_SHOW_TAP_TO_LOOK, 'DEV show tap to look');
 	localizeInput(UserInput.DEBUGGER_SHOW_DEBUG_GRAPH, 'DEV show debug graph');
 	localizeInput(UserInput.DEBUGGER_SHOW_HIGHLIGHT_MAP, 'DEV show highlight map');
 	localizeInput(UserInput.DEBUGGER_SHOW_SHOW_WALKABLE_MAP, 'DEV show show walkable map');

@@ -2,7 +2,7 @@ import * as moment from 'moment';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
 import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces/interfaces';
 import { HOUR, INVENTORY_ROW_SIZE, SUPPORTED_INV_ROWS, SupporterTier } from '../common/constants';
-import { fromNow, removeItem, formatDuration, pushUniq, isErrorAlike, getSupData, clamp } from '../common/utils';
+import { fromNow, formatDuration, pushUniq, isErrorAlike, getSupData, clamp } from '../common/utils';
 import { hasRole } from '../common/accountUtils';
 import {
 	AccountState, AuthDetails, MergeAccountData,
@@ -16,7 +16,7 @@ import { TokenData } from './serverInterfaces';
 import { createDeferSubscription, toAccountData, toPonyObjectAdmin } from './serverUtils';
 import {
 	 Account, Character, Auth, checkIfAdmin, ID, findCharacterById, updateAuth, queryAuths,
-	nullToUndefined, findAccount, findFriendIds, updateAccount, findCharacter, removeHides, updateCharacterState,
+	nullToUndefined, findAccount, findFriendIds, findCharacter, removeHides, updateCharacterState,
 	Origin,
 	SuspiciousMessage
 } from './db';

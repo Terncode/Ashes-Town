@@ -100,7 +100,7 @@ export class AdminService {
 			fields: ADMIN_ACCOUNT_FIELDS as any,
 			clean: ({
 				_id, createdAt, updatedAt, lastVisit, name, birthdate, origins, ignoresCount, emails, note, counters, mute,
-				shadow, ban, flags, roles, characterCount, supporterLevel, supporterFlags, supporterDeclinedSince, auths, noteUpdated,
+				shadow, ban, flags, roles, characterCount, supporterLevel, supporterFlags, supporterDeclinedSince, noteUpdated,
 				alert, birthyear
 			}) =>
 				({

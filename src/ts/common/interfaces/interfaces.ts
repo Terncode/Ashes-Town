@@ -1159,6 +1159,7 @@ export interface AccountData extends AccountDataExtra {
 	roles?: string[] | undefined;
 	check?: any;
 	flags: AccountDataFlags;
+	alert?: string;
 	warningAlert?: string;
 }
 

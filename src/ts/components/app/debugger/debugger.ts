@@ -63,7 +63,6 @@ export class Debugger implements OnInit {
 				{name: 'Show colliders', flag: 'collider', userInput: UserInput.DEBUGGER_SHOW_COLLIDERS},
 				{name: 'Show entities ids', flag: 'id', userInput: UserInput.DEBUGGER_SHOW_ENTITIES_IDS},
 				{name: 'Show cover bounds', flag: 'cover', userInput: UserInput.DEBUGGER_SHOW_COVER_BOUNDS},
-				{name: 'Show tap to look', flag: 'look', userInput: UserInput.DEBUGGER_SHOW_TAP_TO_LOOK},
 				{name: 'Show debug graph', flag: 'showGraph', userInput: UserInput.DEBUGGER_SHOW_DEBUG_GRAPH},
 				{name: 'Show highlight map', flag: 'showHeightmap', userInput: UserInput.DEBUGGER_SHOW_HIGHLIGHT_MAP},
 				{name: 'Show walkable map', flag: 'showWalkableMap', userInput: UserInput.DEBUGGER_SHOW_SHOW_WALKABLE_MAP},
@@ -364,7 +363,7 @@ export class Debugger implements OnInit {
 	}
 	toggleBooleanOption(booleanFlag: keyof DebugFlags) {
 		if (BETA || MAPDEV) {
-			const requiresShowHelpers: (keyof DebugFlags)[] = ['id', 'interact', 'trigger', 'look', 'collider', 'bounds', 'cover'];
+			const requiresShowHelpers: (keyof DebugFlags)[] = ['id', 'interact', 'trigger', 'collider', 'bounds', 'cover'];
 
 			(this.game.__debug[booleanFlag] as any) = !this.game.__debug[booleanFlag];
 			if (requiresShowHelpers.includes(booleanFlag) && (this.game.__debug[booleanFlag] as any)) {
