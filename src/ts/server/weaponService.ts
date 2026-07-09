@@ -75,6 +75,7 @@ export class WeaponService {
 					saySystem(client, client.localization.get(partyMapUsage));
 					return false;
 				}
+				break;
 			default:
 				break;
 		}
@@ -223,8 +224,8 @@ export class WeaponService {
 		if (weaponDef.weaponDamage) {
 			const inv = getItemFromHoldable(hold);
 			if (inv && inv.maxDurability) {
-				holdData!!.damage += this.calculateRandomDamage(gunHoldWeapons.get(hold)!);
-				if (holdData!!.damage > inv.maxDurability) {
+				holdData.damage += this.calculateRandomDamage(gunHoldWeapons.get(hold)!);
+				if (holdData.damage > inv.maxDurability) {
 					const unhold = mouth ? unholdItem : unholdGun;
 					const item = weaponDef.magazine(1, weaponDef.magazine.maxDurability! - holdData.magazine);
 					const added = addItemToInventoryClient(client, item);

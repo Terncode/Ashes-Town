@@ -15,7 +15,7 @@ export function vibrate(game: PonyTownGame, duration: number) {
 	if (!game.settings.browser.vibrate)
 		return;
 
-	if (!!navigator.vibrate) {
+	if (navigator.vibrate) {
 		navigator.vibrate(duration);
 	}
 
