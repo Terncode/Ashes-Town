@@ -1,8 +1,8 @@
-import { Request, Response, NextFunction, RequestHandler } from 'express';
-import * as fs from 'fs';
-import * as path from 'path';
-import * as moment from 'moment';
-import * as ExpressBrute from 'express-brute';
+import { Request, Response, RequestHandler } from 'express';
+import fs from 'fs';
+import path from 'path';
+import moment from 'moment';
+import rateLimit from 'express-rate-limit';
 import { noop, random, sample } from 'lodash';
 import { HASH } from '../generated/hash';
 import { isAdmin } from '../common/accountUtils';
@@ -152,19 +152,15 @@ function adminUserStatus(req: Request): { admin: boolean, user?: IAccount, crawl
 	return { admin: req.isAuthenticated() && req.user && isAdmin(req.user), user: req.user as IAccount, crawler };
 }
 
-const store = new ExpressBrute.MemoryStore();
-
-export function limit(freeRetries: number, lifetime: number) {
-	const options: any = {
-		freeRetries,
-		lifetime,
-		failCallback(req: Request, res: Response, _next: NextFunction, nextValidRequestDate: any) {
+export function limit(freeRetries: number, lifetime: number): RequestHandler {
+	return rateLimit({
+		windowMs: lifetime * 1000,
+		limit: freeRetries,
+		handler(req, res) {
 			logger.warn(`rate limit ${req.url} ${req.ip}`);
-			res.status(429).send(`Too many requests, please try again ${moment(nextValidRequestDate).fromNow()}`);
+			res.status(429).send(`Too many requests, please try again ${moment(Date.now() + lifetime * 1000).fromNow()}`);
 		}
-	};
-
-	return (new (ExpressBrute as any)(store, options)).prevent;
+	});
 }
 
 function reportError(e: Error, server: ServerConfig, req: Request) {
