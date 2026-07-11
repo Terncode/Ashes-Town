@@ -34,31 +34,27 @@ declare const DB_PROFILER: boolean;
 
 declare module '*.json';
 declare module 'connect-mongo';
+declare module 'zone.js/plugins/long-stack-trace-zone';
 
-declare module 'passport-google-oauth20' { export const Strategy: any; }
-declare module 'passport-twitter' { export const Strategy: any; }
-declare module 'passport-facebook' { export const Strategy: any; }
 declare module '@passport-next/passport-google-oauth2' { export const Strategy: any; }
 declare module '@passport-next/passport-facebook' { export const Strategy: any; }
 declare module 'passport-github2' { export const Strategy: any; }
 declare module 'passport-vkontakte' { export const Strategy: any; }
-declare module 'passport-yahoo-oauth' { export const Strategy: any; }
-declare module 'passport-tumblr' { export const Strategy: any; }
-declare module 'passport-deviantart' { export const Strategy: any; }
 declare module 'passport-steam' { export const Strategy: any; }
+
+declare module 'passport-oauth1' {
+	export class Strategy {
+		constructor(options: any, verify: (...args: any[]) => void);
+		name: string;
+		protected _oauth: any;
+		authenticate(req: any, options?: any): void;
+		fail(...args: any[]): void;
+	}
+	export class InternalOAuthError extends Error {
+		constructor(message: string, err: any);
+	}
+}
 
 declare module 'timsort' {
 	export function sort<T>(array: T[], compare: (a: T, b: T) => number): void;
-}
-
-declare module 'color-convert' {
-	export const hex: {
-		lab(color: string): [number, number, number];
-	};
-}
-
-declare module 'yargs' {
-	export const argv : {
-		[key: string]: any
-	};
 }

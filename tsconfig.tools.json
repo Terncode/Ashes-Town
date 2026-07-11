@@ -1,6 +1,9 @@
 {
-  "extends": "./tsconfig.json",
-  "files": [
-    "src/ts/tools/create-sprites.ts"
-  ]
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"tsBuildInfoFile": "src/scripts/.tsbuildinfo-tools"
+	},
+	"files": [
+		"src/ts/tools/create-sprites.ts"
+	]
 }
