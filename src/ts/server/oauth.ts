@@ -3,14 +3,13 @@
 import { Request } from 'express';
 import { isString } from 'lodash';
 import { Strategy as GoogleStrategy } from '@passport-next/passport-google-oauth2';
-import { Strategy as TwitterStrategy } from 'passport-twitter';
 import { Strategy as FacebookStrategy } from '@passport-next/passport-facebook';
 import { Strategy as GithubStrategy } from 'passport-github2';
 import { Strategy as VKontakteStrategy } from 'passport-vkontakte';
-import { Strategy as DiscordStrategy } from 'passport-discord';
 import { Strategy as SteamStrategy } from 'passport-steam';
 import { Profile } from '../common/interfaces/interfaces';
 import { config } from './config';
+import { DiscordStrategy, TwitterStrategy } from './oauthStrategies';
 import { IAccount } from '../common/interfaces/dbInterfaces';
 
 export type OAuthProfileName = string | { familyName: string; givenName: string; };
