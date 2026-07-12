@@ -101,9 +101,9 @@ export async function updateSupporterInvites(model: Model<ISupporterInvite>) {
 	const invites = await model.find({}, '_id active')
 		.populate('source', '_id supporter roles')
 		.lean()
-		.exec() as LeanInvite[];
+		.exec() as unknown as LeanInvite[];
 
-	const itemsBySource = toPairs(groupBy(invites, i => i.source._id as string));
+	const itemsBySource = toPairs(groupBy(invites, i => i.source._id.toString()));
 	const itemsToUpdate = itemsBySource
 		.map(([_, items]) => {
 			const source = items[0].source;

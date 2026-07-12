@@ -5,7 +5,7 @@
 import mongoose from 'mongoose';
 import { Character, iterate } from '../server/db';
 import { config } from '../server/config';
-import * as fs from 'fs';
+import fs from 'fs';
 
 const file = './characters.txt';
 

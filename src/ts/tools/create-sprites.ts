@@ -6,8 +6,8 @@ require('source-map-support').install();
 (global as any).BETA = false;
 (global as any).SERVER = true;
 
-import * as fs from 'fs';
-import * as path from 'path';
+import fs from 'fs';
+import path from 'path';
 import {
 	max, range, flatten, mapValues, dropRightWhile, isEqual, uniq, times, compact, includes, toPairs,
 } from 'lodash';

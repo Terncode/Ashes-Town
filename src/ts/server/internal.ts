@@ -1,4 +1,3 @@
-import fetch from 'node-fetch';
 import { noop, flatMap, uniq } from 'lodash';
 import { HidingStats, CharacterStateEx, AccountParty } from '../common/interfaces/adminInterfaces';
 import { isMod } from '../common/accountUtils';

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'fs';
-import * as path from 'path';
-import { argv } from 'yargs';
+import path from 'path';
+import { argv } from '../server/argv';
 import { REGION_SIZE } from '../common/constants';
 import { escapeRegExp } from '../lodash';
 

@@ -26,7 +26,7 @@ export const createReportSuspicious =
 				counter.remove(accountId);
 
 				if (!(isMuted(account) || shadowed)) {
-					reportSuspiciousMessage(account._id, client.characterId,msg, serverId, client.map.id, client.origin);
+					reportSuspiciousMessage(account._id.toString(), client.characterId,msg, serverId, client.map.id, client.origin);
 				}
 			}
 		};
@@ -76,7 +76,7 @@ export const createReportForbidden =
 					const duration = FORBIDDEN_TIMEOUT * (settings.doubleTimeouts ? 2 : 1);
 					counter.remove(accountId);
 
-					reportSuspiciousMessage(account._id, client.characterId, msg, serverId, client.map.id, client.origin);
+					reportSuspiciousMessage(account._id.toString(), client.characterId, msg, serverId, client.map.id, client.origin);
 
 					if (newAccount || settings.autoBanSwearing) {
 						handlePromise(timeoutAccount(accountId, fromNow(duration))

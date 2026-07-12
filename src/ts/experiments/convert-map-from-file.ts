@@ -2,9 +2,9 @@
 (global as any).DEVELOPMENT = true;
 (global as any).SERVER = true;
 import { fromByteArray } from 'base64-js';
-import * as fs from 'fs';
-import * as path from 'path';
-import { argv } from 'yargs';
+import fs from 'fs';
+import path from 'path';
+import { argv } from '../server/argv';
 import { REGION_SIZE } from '../common/constants';
 import { camelCase } from '../lodash';
 import { deserializeMapEverything, SerializedMap } from '../server/serverMap';

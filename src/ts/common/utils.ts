@@ -3,7 +3,7 @@ import { lastValueFrom, Observable } from 'rxjs';
 import { Point, Rect, Entity, Dict, AccountData, PrimitiveValues } from './interfaces/interfaces';
 import { tileWidth, tileHeight, ROLES_ALLOW_JOINING_OFFLINE_SERVER } from './constants';
 import { ACCESS_ERROR, NOT_FOUND_ERROR, OFFLINE_ERROR, PROTECTION_ERROR } from './errors';
-import * as moment from 'moment';
+import moment from 'moment';
 import { Season, Holiday, SupporterDict, MapType } from './interfaces/commonInterfaces';
 
 export const empty: Readonly<any> = Object.freeze({});

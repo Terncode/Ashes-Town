@@ -1,5 +1,5 @@
-import * as fs from 'fs';
-import * as moment from 'moment';
+import fs from 'fs';
+import moment from 'moment';
 import {
 	eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId,
 	DBQueryResults, SearchQueryWithAccount
@@ -23,7 +23,7 @@ import { Settings, GameServerSettings } from '../../common/interfaces/settingsIn
 import { Query } from 'mongoose';
 import { TimestampData } from '../../common/interfaces/interfaces';
 import { SuspiciousSearcher } from '../dbSearcher/suspiciousSearcher';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 
 let cacheOtherStats: TimestampData<OtherStats> | undefined = undefined;
 
@@ -33,12 +33,12 @@ export async function taskCollectOtherStats(): Promise<TimestampData<OtherStats>
 	let totalIgnores = 0;
 	let authsWithEmptyAccount = 0;
 	let authsWithMissingAccount = 0;
-	const accounts = Account.find({ 'ignores.0': { $exists: true } }, 'ignores').lean() as Query<IAccount, IAccount>;
+	const accounts = Account.find({ 'ignores.0': { $exists: true } }, 'ignores').lean() as unknown as Query<IAccount, IAccount>;
 	await iterate(accounts, ({ ignores }) => {
 		totalIgnores += ignores!.length;
 	});
 	const promises: Promise<number>[] = [];
-	await iterateThrottle(() => Auth.find(empty, 'account').lean() as Query<IAuth, IAuth>, 512, async({ account }) => {
+	await iterateThrottle(() => Auth.find(empty, 'account').lean() as unknown as Query<IAuth, IAuth>, 512, async({ account }) => {
 		if (!account) {
 			authsWithEmptyAccount++;
 		} else {
@@ -98,7 +98,7 @@ const mods = createLiveEndPoint({
 	},
 });
 
-export async function findSuspicious(query: SearchQueryWithAccount<ObjectId>): Promise<DBQueryResults<string>> {
+export async function findSuspicious(query: SearchQueryWithAccount<Types.ObjectId>): Promise<DBQueryResults<string>> {
 	const searcher = await new SuspiciousSearcher('_id', query).find();
 
 	return {
@@ -309,7 +309,7 @@ export async function clearSessions(accountId: string) {
 				const user = data && data.passport && data.passport.user;
 
 				if (user === accountId) {
-					clearIds.push(session._id);
+					clearIds.push(session._id.toString());
 				}
 			}
 		} catch (e) {

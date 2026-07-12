@@ -1,4 +1,4 @@
-import { argv } from 'yargs';
+import { argv } from './argv';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 
 export interface AppConfig {

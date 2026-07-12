@@ -1,5 +1,5 @@
 import { SocketClient, ClientExtensions } from 'ag-sockets';
-import * as fs from 'fs';
+import fs from 'fs';
 import { noop, random } from 'lodash';
 import { HOUR,  SEASON, HOLIDAY, MINUTE } from '../common/constants';
 

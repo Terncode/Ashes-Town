@@ -1,9 +1,9 @@
 (global as any).BETA = true;
 (global as any).DEVELOPMENT = true;
 (global as any).SERVER = true;
-import * as fs from 'fs';
-import { argv } from 'yargs';
-import * as path from 'path';
+import fs from 'fs';
+import { argv } from '../server/argv';
+import path from 'path';
 
 import { generateAddable, guessFileLocation } from './map-converter';
 import { deserializeEditorCache } from '../server/serverMap';

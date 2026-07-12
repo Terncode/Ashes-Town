@@ -2,10 +2,10 @@ import { DBSearcher } from './searchBase';
 import { SuspiciousMessage as dbSuspiciousMessage } from '../db';
 import { SuspiciousMessage } from '../../common/interfaces/dbInterfaces';
 import { SearchQueryWithAccount } from '../../common/interfaces/adminInterfaces';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 
 export class SuspiciousSearcher extends DBSearcher<SuspiciousMessage> {
-	constructor(fields: string, private paramsEx: SearchQueryWithAccount<ObjectId>) {
+	constructor(fields: string, private paramsEx: SearchQueryWithAccount<Types.ObjectId>) {
 		super(dbSuspiciousMessage, fields, { ...paramsEx, sort: '-createdAt' });
 	}
 

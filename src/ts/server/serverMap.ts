@@ -32,7 +32,7 @@ import { getBufferLengthWithLength, getAnyLength, getLength } from '../common/bi
 import { readCoordX, readCoordY, writeCoordX, writeCoordY } from '../common/encoders/updateDecoder';
 import { createBinaryWriter, getWriterBuffer, writeAny, writeLength, writeUint16, writeUint8, writeUint8Array } from '../common/binary/binaryWriter';
 import { createBinaryReader, readAny, readLength, readUint16, readUint8, readUint8Array } from '../common/binary/binaryReader';
-import * as fs from 'fs';
+import fs from 'fs';
 import { Account } from './db';
 import { MapType } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';

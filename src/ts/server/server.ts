@@ -1,16 +1,16 @@
 import './boot';
-import * as fs from 'fs';
-import * as Bluebird from 'bluebird';
-import * as mongoose from 'mongoose';
-import * as http from 'http';
-import * as morgan from 'morgan';
-import * as bodyParser from 'body-parser';
-import * as expressSession from 'express-session';
-import * as serveFavicon from 'serve-favicon';
-import * as Rollbar from 'rollbar';
+import fs from 'fs';
+import Bluebird from 'bluebird';
+import mongoose from 'mongoose';
+import http from 'http';
+import morgan from 'morgan';
+import bodyParser from 'body-parser';
+import expressSession from 'express-session';
+import serveFavicon from 'serve-favicon';
+import Rollbar from 'rollbar';
 import { Passport } from 'passport';
-import * as MongoStore from 'connect-mongo';
-import * as express from 'express';
+import MongoStore from 'connect-mongo';
+import express from 'express';
 import { WebSocketServer } from '@encharm/cws';
 import { compact, once } from 'lodash';
 import { copySync, removeSync, ensureDirSync } from 'fs-extra';
@@ -92,7 +92,7 @@ const clientP = mongoose.connect(config.db, {
 if (DB_PROFILER) {
 	(async () => {
 		const client = await clientP;
-		const dbName = mongoose.connection.db.databaseName;
+		const dbName = mongoose.connection.db!.databaseName;
 		const slowms = 1000;
 		console.log(`Database profiling enabled over ${dbName}`);
 		const db = client.db(dbName);
@@ -128,7 +128,7 @@ const limit = !production || args.tools ? '100mb' : '100kb';
 
 Bluebird.config({ warnings: false, longStackTraces: !production });
 
-const rollbar = config.rollbar && Rollbar.init({
+const rollbar = config.rollbar && new Rollbar({
 	accessToken: config.rollbar.serverToken,
 	environment: config.rollbar.environment,
 	handleUncaughtExceptions: true,
@@ -167,10 +167,16 @@ app.set('view engine', 'pug');
 app.set('view options', { doctype: 'html' });
 app.set('x-powered-by', false);
 app.set('etag', false);
+app.set('query parser', 'extended');
 
 if (config.proxy) {
 	app.set('trust proxy', config.proxy);
 }
+
+app.use((_, res, next) => {
+	res.setHeader('X-Build-Id', '14031405120e030f0405');
+	next();
+});
 
 if (production) {
 	app.use(require('hsts')({ maxAge }));
@@ -210,6 +216,10 @@ if (args.login || args.admin) {
 
 app.use(bodyParser.json({ type: ['json', 'application/csp-report'], limit }));
 app.use(bodyParser.urlencoded({ extended: true, limit }));
+app.use((req, _, next) => {
+	req.body = req.body || {};
+	next();
+});
 app.use(require('cookie-parser')());
 
 if (args.login || args.admin) {
@@ -255,7 +265,7 @@ const createSession = () => expressSession({
 	cookie: {
 		maxAge: WEEK * 2,
 	},
-	store: new MongoStore({ client: clientP }),
+	store: MongoStore.create({ clientPromise: clientP }),
 });
 
 const statsPath = pathTo('logs', `stats-${server.id}.csv`);
@@ -333,7 +343,7 @@ const index = createIndex(assetsPath, adminAssetsPath);
 if (args.admin) {
 	if (args.standaloneadmin) {
 		app.use('/admin/assets-admin', ...adminMiddlewares(), express.static(adminAssetsPath, { maxAge, etag }));
-		app.get('/admin/assets-admin/*', (_, res) => res.sendStatus(404));
+		app.get('/admin/assets-admin/*path', (_, res) => res.sendStatus(404));
 
 		const adminApi = new InternalAdminApi(adminService!, endPoints!);
 		app.use('/api-internal-admin', internal(config, server), wrapApi(server, adminApi));
@@ -348,11 +358,11 @@ if (args.admin) {
 
 	const trollRedirect = createTrollRedirect();
 	app.get('/admin', ...sessionMiddlewares(), trollRedirect);
-	app.get('/admin/*', ...sessionMiddlewares(), trollRedirect);
+	app.get('/admin/*path', ...sessionMiddlewares(), trollRedirect);
 
 	// Nightmare machine
 	app.get('/nmm', ...adminMiddlewares(), sendAdminPage('/nmm'));
-	app.get('/nmm/*', ...adminMiddlewares(), sendAdminPage('/nmm'));
+	app.get('/nmm/*path', ...adminMiddlewares(), sendAdminPage('/nmm'));
 }
 
 if (args.tools) {
@@ -360,10 +370,10 @@ if (args.tools) {
 		production, '/tools/', 'style-tools.css', 'bootstrap-tools.js', 'bootstrap-tools.js', undefined, true, !!args.local, false);
 
 	app.get('/tools', ...adminMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
-	app.get('/tools/*', ...adminMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
+	app.get('/tools/*path', ...adminMiddlewares(), auth, (_, res) => res.send(toolsPage.page));
 
 	app.use('/api-tools', ...adminMiddlewares(), apiTools(server, settings, theWorld));
-	app.get('/api-tools/*', (_, res) => res.sendStatus(404));
+	app.get('/api-tools/*path', (_, res) => res.sendStatus(404));
 }
 
 if (args.login) {
@@ -416,7 +426,7 @@ if (args.login) {
 	const loginApi = createInternalLoginApi(settings, liveSettings, stats, reloadSettings, removedDocument);
 	app.use('/api-internal-login', internal(config, server), wrapApi(server, loginApi));
 
-	app.get('/assets-admin/*', notFound);
+	app.get('/assets-admin/*path', notFound);
 	if (DEVELOPMENT) {
 		app.get('/assets/scripts/dev-bootloader.js', (_req, res,_next) => {
 			const scriptFile = pathTo('src', 'scripts', 'bootloader.js');
@@ -427,11 +437,11 @@ if (args.login) {
 	}
 
 
-	app.get('/assets/*', notFound);
-	app.get('/auth/*', notFound);
-	app.get('/api/*', notFound);
-	app.get('/api1/*', notFound);
-	app.get('/api2/*', notFound);
+	app.get('/assets/*path', notFound);
+	app.get('/auth/*path', notFound);
+	app.get('/api/*path', notFound);
+	app.get('/api1/*path', notFound);
+	app.get('/api2/*path', notFound);
 
 	userIndexRef.render = (req, res) => {
 		if (settings.isPageOffline) {
@@ -462,7 +472,7 @@ if (args.login) {
 		}
 	};
 
-	app.get('/*', userIndexRef.render);
+	app.get('/{*path}', userIndexRef.render);
 }
 
 app.use((err: any, req: any, res: express.Response, next: any) => {

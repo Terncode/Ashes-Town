@@ -1,4 +1,4 @@
-import * as Bluebird from 'bluebird';
+import Bluebird from 'bluebird';
 import { updateCharacterCount, getCharacterLimit } from '../accountUtils';
 import { Character as dbCharacter, findAccountSafe } from '../db';
 import { RemovedDocument } from '../internal';

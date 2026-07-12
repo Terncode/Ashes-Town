@@ -7,7 +7,7 @@ import { meetsRequirement } from '../../common/accountUtils';
 import { supporterData } from '../../common/admin/adminUtils';
 import { isServerDead, isServerOffline } from '../serverUtils';
 import { getAccountAlertMessage } from '../accountUtils';
-import * as moment from 'moment';
+import moment from 'moment';
 import { InternalGameServerState } from '../../common/interfaces/apisInterfaces';
 import { IAccount, ICharacter, IOriginInfo } from '../../common/interfaces/dbInterfaces';
 import { isServerActuallyOffline } from '../../common/utils';

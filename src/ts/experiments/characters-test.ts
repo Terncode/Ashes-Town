@@ -2,8 +2,8 @@
 (global as any).DEVELOPMENT = true;
 (global as any).SERVER = true;
 
-import * as fs from 'fs';
-import * as readline from 'readline';
+import fs from 'fs';
+import readline from 'readline';
 import { compressPonyString, decompressPonyString } from '../common/compressPony';
 
 const file = './characters.txt';

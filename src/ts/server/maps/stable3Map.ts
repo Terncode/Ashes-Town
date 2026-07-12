@@ -1,4 +1,4 @@
-import * as fs from 'fs';
+import fs from 'fs';
 import { pathTo } from '../paths';
 import { ServerMap, ServerEntity, MapUsage } from '../serverInterfaces';
 import { World, goToMap } from '../world';

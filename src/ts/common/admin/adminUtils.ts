@@ -1,4 +1,4 @@
-import * as moment from 'moment';
+import moment from 'moment';
 import { escapeRegExp, range, uniq, compact } from 'lodash';
 import { toInt, hasFlag, compareDates, removeItem, includes, isNullUndefined } from '../utils';
 import { SupporterFlags, BannedMuted, DuplicateResult, DuplicateBase,

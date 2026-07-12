@@ -1,6 +1,6 @@
 import { escapeRegExp, flatten, isInteger } from 'lodash';
-import * as path from 'path';
-import * as fs from 'fs';
+import path from 'path';
+import fs from 'fs';
 import { DecodedEntity } from '../server/serverMap';
 import { hasFlag } from '../common/utils';
 import { EntityState } from '../common/interfaces/interfaces';

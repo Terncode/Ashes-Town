@@ -7,7 +7,7 @@ import { AccountData } from '../../common/interfaces/interfaces';
 import { parseLanguage } from '../playerUtils';
 import { DefinedLocalization } from '../../common/localization';
 import { createReporter, createFromRequest } from '../reporter';
-import * as fs from 'fs';
+import fs from 'fs';
 import { pathTo } from '../paths';
 import { lUnauthorizedApp } from '../localization/langMisc';
 import { isMod } from '../../common/accountUtils';
@@ -173,7 +173,7 @@ export default function (server: ServerConfig, settings: Settings) {
 			if (lang.length > 50) throw new Error('Lang to long to query');
 
 			const changelogData = await changelog(lang, fallback);
-			handleJSON(server, req, res, changelogData);
+			return handleJSON(server, req, res, changelogData);
 		} catch (error) {
 			return notFound(req, res, next);
 		}

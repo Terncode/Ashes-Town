@@ -172,22 +172,22 @@ export class AdminService {
 			onAdd: origin => {
 				origin.accounts = [];
 				getAccountsFromOrigin(origin).then(accounts => {
-					origin.accounts = accounts as Account[];
+					origin.accounts = accounts as unknown as Account[];
 					for (const account of accounts) {
-						addOrignToAccount(account as Account, origin);
+						addOrignToAccount(account as unknown as Account, origin);
 					}
 				});
 			},
 			onUpdate: (_origin, newOrigin) => {
 				newOrigin.accounts = [];
 				getAccountsFromOrigin(newOrigin).then(acc => {
-					newOrigin.accounts = acc as Account[];
+					newOrigin.accounts = acc as unknown as Account[];
 				});
 			},
 			onDelete: origin => {
 				if (origin.accounts) {
 					for (const account of origin.accounts) {
-						removeOriginFromAccount(account as Account, origin);
+						removeOriginFromAccount(account as unknown as Account, origin);
 					}
 				}
 			},

@@ -1,6 +1,6 @@
 
 import { console, dailyfile } from 'tracer';
-import * as chalk from 'chalk';
+import chalk from 'chalk';
 import { ChatType, isPublicChat } from '../common/interfaces/interfaces';
 import { IClient } from './serverInterfaces';
 import { getChatPrefix } from './commands/commands';
@@ -8,7 +8,7 @@ import { isMutedOrShadowed } from './playerUtils';
 import { pathTo } from './paths';
 import { ID } from './db';
 import { appendFile, existsSync, mkdirSync, readFile } from 'fs';
-import * as moment from 'moment';
+import moment from 'moment';
 import { OriginInfo } from '../common/interfaces/dbInterfaces';
 import { ServerConfig } from '../common/interfaces/settingsInterfaces';
 import { AuditLogAction } from '../common/interfaces/adminInterfaces';

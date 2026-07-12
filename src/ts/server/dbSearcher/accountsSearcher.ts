@@ -2,9 +2,8 @@
 import { compact } from 'lodash';
 import { Auth as dbAuth, Account as dbAccount } from '../db';
 import { Account, Auth } from '../../common/interfaces/dbInterfaces';
-import { FilterQuery } from 'mongoose';
 import { DBQueryResults, FindAccountQuery } from '../../common/interfaces/adminInterfaces';
-import { ObjectId } from 'mongodb';
+import { QueryFilter, Types } from 'mongoose';
 import { DAY } from '../../common/constants';
 import { DBSearcher } from './searchBase';
 import { empty } from '../../common/utils';
@@ -145,7 +144,7 @@ export class AccountsSearcher extends DBSearcher<Account> {
 			);
 		}) || this.genericSearch(not);
 	}
-	protected override performSearch (query: FilterQuery<Account>): Promise<DBQueryResults<Account>> {
+	protected override performSearch (query: QueryFilter<any>): Promise<DBQueryResults<Account>> {
 		switch (this.paramsEx.showOnly) {
 			case 'banned': {
 				const now = new Date();
@@ -199,8 +198,8 @@ export class AccountsSearcher extends DBSearcher<Account> {
 	}
 
 	private async genericSearch(not: boolean): Promise<DBQueryResults<Account>> {
-		const isValidObjectId = ObjectId.isValid(this.search) && /^[a-fA-F0-9]{24}$/.test(this.search);
-  		const searchById = isValidObjectId ? new ObjectId(this.search) : this.search;
+		const isValidObjectId = Types.ObjectId.isValid(this.search) && /^[a-fA-F0-9]{24}$/.test(this.search);
+  		const searchById = isValidObjectId ? new Types.ObjectId(this.search) : this.search;
 
 		let queryExtra: undefined | any[];
 		const regex = this.getRegexSearch();
@@ -216,7 +215,7 @@ export class AccountsSearcher extends DBSearcher<Account> {
 			queryExtra = [];
 		}
 		if (isValidObjectId || queryExtra.length) {
-			const query: FilterQuery<Account> = {
+			const query: QueryFilter<any> = {
 				[not ?  '$nor' : '$or']: compact([
 					isValidObjectId ? { _id: searchById } : null,
 					...queryExtra
@@ -227,7 +226,7 @@ export class AccountsSearcher extends DBSearcher<Account> {
 
 		return this.searchWithAuths(empty);
 	}
-	private async searchWithAuths(query: FilterQuery<Account>) {
+	private async searchWithAuths(query: QueryFilter<any>) {
 		const accounts = await this.performSearch(query);
 		if (accounts.items.length < accounts.itemsPerPage) {
 			const count = accounts.items.length - accounts.itemsPerPage;
@@ -248,13 +247,13 @@ export class AccountsSearcher extends DBSearcher<Account> {
 		}, itemsPerPage);
 	}
 
-	private async performAuthSearch(query: FilterQuery<Auth>, itemsPerPage = this.itemsPerPage) {
+	private async performAuthSearch(query: QueryFilter<any>, itemsPerPage = this.itemsPerPage) {
 		const authItems = await dbAuth.find(query, 'account')
 			.limit(this.itemsPerPage)
 			.sort(this.sortStr)
 			.skip(this.page * itemsPerPage)
-			.lean()
-			.exec() as Auth[];
+			.lean<Auth[]>()
+			.exec();
 
 		const queryAccounts = {_id : {$in : authItems.map(a => a.account)}};
 		return this.performSearch(queryAccounts);

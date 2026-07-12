@@ -1,5 +1,5 @@
-import * as fs from 'fs';
-import * as Bluebird from 'bluebird';
+import fs from 'fs';
+import Bluebird from 'bluebird';
 import { BannedMuted } from '../common/interfaces/adminInterfaces';
 import { fromNow, delay } from '../common/utils';
 import { logPerformance } from './logger';

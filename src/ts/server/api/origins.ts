@@ -1,4 +1,4 @@
-import * as Bluebird from 'bluebird';
+import Bluebird from 'bluebird';
 import { compact, difference } from 'lodash';
 import { DAY } from '../../common/constants';
 import { fromNow } from '../../common/utils';
@@ -25,7 +25,7 @@ export async function taskCollectOriginStats() {
 
 	await iterateThrottle(() => dbAccount
 		.find({ 'origins.0': { $exists: true } }, 'origins')
-		.lean() as Query<Account, Account>, 512, ({ origins }) => {
+		.lean() as unknown as Query<Account, Account>, 512, ({ origins }) => {
 
 		for (const origin of origins) {
 			totalOrigins++;
@@ -160,7 +160,7 @@ async function getOriginsToRemove(account: Account, { old, singles, trim, veryOl
 		originsWithAccount.filter(({ accounts, origin }) => {
 			return (!old || (!origin.last || origin.last.getTime() < date))
 				&& (!singles || accounts!.length === 1)
-				&& !isBanned(origin);
+				&& !isBanned(origin as unknown as Origin);
 		});
 
 	const ips = filtered.map(({ origin }) => origin.ip);

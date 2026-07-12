@@ -1,4 +1,4 @@
-import * as moment from 'moment';
+import moment from 'moment';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
 import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces/interfaces';
 import { HOUR, INVENTORY_ROW_SIZE, SUPPORTED_INV_ROWS, SupporterTier } from '../common/constants';
@@ -61,7 +61,6 @@ import {
 } from '../common/interfaces/dbInterfaces';
 import { ServerConfig, Settings, GameServerSettings } from '../common/interfaces/settingsInterfaces';
 import { SubscriptionLike } from 'rxjs';
-import { ObjectId } from 'mongodb';
 import { Types } from 'mongoose';
 
 @Socket({
@@ -348,7 +347,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async getPoniesCreators(account: string) {
 		const items = await Character.find({ account }, '_id name creator').lean().exec() as ICharacter[];
-		return items.map(({ _id, name, creator }) => <PonyCreator>{ _id, name, creator });
+		return items.map(({ _id, name, creator }) => <PonyCreator>{ _id: _id.toString(), name, creator });
 	}
 	@Method({ promise: true })
 	async getPoniesForAccount(account: string) {
@@ -364,7 +363,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async findSuspicious(query: SearchQueryWithAccount<string>) {
-		const queryObjectAccount:SearchQueryWithAccount<ObjectId> = {
+		const queryObjectAccount:SearchQueryWithAccount<Types.ObjectId> = {
 			search: query.search,
 			page: query.page,
 			itemsPerPage: query.itemsPerPage,

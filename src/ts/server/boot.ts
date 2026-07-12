@@ -4,9 +4,9 @@ require('source-map-support').install();
 
 import 'core-js/stable/promise/finally';
 import 'reflect-metadata';
-import * as Promise from 'bluebird';
-import * as fs from 'fs';
-import { argv } from 'yargs';
+import Bluebird from 'bluebird';
+import fs from 'fs';
+import { argv } from './argv';
 
 (global as any).DEVELOPMENT = process.env.NODE_ENV !== 'production';
 (global as any).BETA = !!argv.beta;
@@ -17,6 +17,6 @@ import { argv } from 'yargs';
 (global as any).DB_PROFILER = !!argv.dbprofiler;
 (global as any).SERVER = true;
 (global as any).TIMING = false;
-(global as any).performance = Date;
+Object.defineProperty(performance, 'now', { value: Date.now });
 
-Promise.promisifyAll(fs);
+Bluebird.promisifyAll(fs);

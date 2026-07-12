@@ -1,6 +1,6 @@
 
 import { clamp, escapeRegExp } from 'lodash';
-import { Expression, FilterQuery, Model } from 'mongoose';
+import { Expression, QueryFilter, Model } from 'mongoose';
 import { DBQueryResults, SearchQuery } from '../../common/interfaces/adminInterfaces';
 
 export abstract class DBSearcher<A> {
@@ -9,7 +9,7 @@ export abstract class DBSearcher<A> {
 	public async find(): Promise<DBQueryResults<A>> {
 		throw new Error('Method not implemented');
 	}
-	protected async performSearch(query: FilterQuery<A>): Promise<DBQueryResults<A>> {
+	protected async performSearch(query: QueryFilter<any>): Promise<DBQueryResults<A>> {
 		const result = await this.model.aggregate([
 			{ $match: query },
 			{

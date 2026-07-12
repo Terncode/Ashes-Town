@@ -176,6 +176,7 @@ export interface HideRequestBase<ID> {
 }
 
 export interface Doc extends MongoDoc {
+	id: string;
 	updatedAt: Date;
 }
 

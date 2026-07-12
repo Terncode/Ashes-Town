@@ -3,7 +3,7 @@ import { DBQueryResults, SearchQuery } from '../../common/interfaces/adminInterf
 import { Character } from '../../common/interfaces/dbInterfaces';
 import { DBSearcher } from './searchBase';
 import { Character as dbCharacter } from '../db';
-import { FilterQuery } from 'mongoose';
+import { QueryFilter } from 'mongoose';
 
 export class CharacterSearcher extends DBSearcher<Character> {
 	constructor(fields: string, params: SearchQuery) {
@@ -11,7 +11,7 @@ export class CharacterSearcher extends DBSearcher<Character> {
 	}
 
 	public find() {
-		let query: FilterQuery<Character> = {};
+		let query: QueryFilter<Character> = {};
 
 		if (this.search) {
 			if (this.search === 'orphan') {

@@ -1,5 +1,5 @@
-import { argv } from 'yargs';
-import * as fs from 'fs';
+import { argv } from '../server/argv';
+import fs from 'fs';
 import { extractLocalization, LocaleDefine, processDirLocale } from './localization-utils';
 
 interface LocaleParser {

@@ -1,4 +1,4 @@
-import * as fs from 'fs';
+import fs from 'fs';
 import { exec, ExecOptions } from 'child_process';
 import { noop, sample } from 'lodash';
 import { Server } from 'ag-sockets';
@@ -8,7 +8,7 @@ import { AccountFlags, AccountState, CharacterFlags } from '../common/interfaces
 import { supporterData, isPastSupporter } from '../common/admin/adminUtils';
 import { hasFlag, cloneDeep, formatISODate, removeItem } from '../common/utils';
 import * as paths from './paths';
-import * as os from 'os';
+import os from 'os';
 import { World } from './world';
 import { deathgripGhost, getEntityType, halloweenGhoul, devPoleYellow, trigger2x2 } from '../common/entities';
 import { updateAccountState } from './accountUtils';
@@ -113,7 +113,7 @@ export function execAsync(command: string, options?: ExecOptions) {
 			if (error) {
 				reject(error);
 			} else {
-				resolve({ stdout, stderr });
+				resolve({ stdout: stdout.toString(), stderr: stderr.toString() });
 			}
 		});
 	});

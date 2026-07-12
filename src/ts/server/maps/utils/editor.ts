@@ -10,7 +10,7 @@ import { goToMap, World } from '../../world';
 import { mainMinimapMap } from './minimap';
 import { deserializeTilesFromString } from '../../../common/compress';
 import * as paths from '../../paths';
-import * as fs from 'fs';
+import fs from 'fs';
 import { MINUTE } from '../../../common/constants';
 import { createFSSafeName, removeItem } from '../../../common/utils';
 import { createAnEntity, getEntityType, getEntityTypeName } from '../../../common/entities';

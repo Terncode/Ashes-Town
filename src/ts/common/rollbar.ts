@@ -1,7 +1,9 @@
 import { escapeRegExp } from 'lodash';
-import { LogArgument } from 'rollbar';
+import type Rollbar from 'rollbar';
 import { CHARACTER_LIMIT_ERROR } from './errors';
 import { isErrorAlike } from './utils';
+
+type LogArgument = Rollbar.LogArgument;
 
 const IGNORE = new RegExp([
 	// adware / extensions

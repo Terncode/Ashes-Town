@@ -820,7 +820,7 @@ export class DeadlyChaseNPCCore implements AI {
 							}
 						} else {
 							const safer = score[0][0] > score[1][0] ? score[0] : score[1];
-							if (safer[0] <= 5) {
+							if ((safer[0] as number) <= 5) {
 								return this.target?.pony;
 							} else {
 								const selector = safer[1] as number[];

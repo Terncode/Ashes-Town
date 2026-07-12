@@ -209,7 +209,7 @@ async function handleAuth(
 	req: Request, res: Response, error: Error | null, account: IAccount | null,
 ) {
 	const user = req.user as IAccount | undefined;
-	const merge = isMerge(user && user.id);
+	const merge = isMerge(user ? user.id : '');
 
 	try {
 		if (error) {

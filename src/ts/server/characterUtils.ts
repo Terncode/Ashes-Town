@@ -24,7 +24,7 @@ import {
 } from './playerUtils';
 import { encodeExpression } from '../common/encoders/expressionEncoder';
 import { Action, EntityState, PonyInfoNumber, PonyOptions, UpdateFlags } from '../common/interfaces/interfaces';
-import { FilterQuery } from 'mongoose';
+import { QueryFilter } from 'mongoose';
 import { ServerConfig } from '../common/adminInterfaces';
 import {
 	lCantFindChar, lCantSwitchToSameChar, lCantSwapCharInFlight, lCantSwapDrunkCharInFlight
@@ -228,7 +228,7 @@ export function logRemovedCharacter({ _id, account, name, info }: ICharacter) {
 const COPY_DISTANCE = 20;
 const COPY_DETECTION = SECOND * 30;
 const COPY_MATCH = 0.85; // 85%
-export async function swapCharacter(client: IClient, world: World, query: FilterQuery<ICharacter>) {
+export async function swapCharacter(client: IClient, world: World, query: QueryFilter<ICharacter>) {
 	const { server, offlineClients, activeClients } = world;
 	if (client.isSwitchingMap)
 		return;

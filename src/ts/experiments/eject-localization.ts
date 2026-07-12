@@ -1,7 +1,7 @@
 import { extractLocalization, LocaleDefine, processDirLocale } from './localization-utils';
-import * as fs from 'fs';
+import fs from 'fs';
 const { version } = require('../../../package.json');
-import { argv } from 'yargs';
+import { argv } from '../server/argv';
 
 const ejectLocaleVersion = '1.0.0';
 

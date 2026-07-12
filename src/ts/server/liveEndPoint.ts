@@ -1,5 +1,5 @@
-import * as Promise from 'bluebird';
-import { FilterQuery, Model } from 'mongoose';
+import Promise from 'bluebird';
+import { QueryFilter, Model } from 'mongoose';
 import { remove, noop } from 'lodash';
 import { ITEM_LIMIT } from '../common/interfaces/adminInterfaces';
 import { MINUTE } from '../common/constants';
@@ -26,7 +26,7 @@ export interface LiveEndPointConfig<T extends Doc> {
 	model: Model<T>;
 	fields: string[];
 	fix?: boolean;
-	query?: FilterQuery<T>,
+	query?: QueryFilter<T>,
 	encode: (items: T[], base: BaseValues) => any[][];
 	beforeDelete?: (item: T) => any;
 	afterDelete?: (item: T) => any;
@@ -90,8 +90,8 @@ export function createLiveEndPoint<T extends Doc>(
 			.exec() as any);
 	}
 
-	function hasItem(items: T[], id: string) {
-		return items.some(i => i._id === id);
+	function hasItem(items: T[], id: any) {
+		return items.some(i => i._id.toString() === id.toString());
 	}
 
 	function addTailItems(items: T[]): Promise<{ items: T[]; more: boolean; }> {

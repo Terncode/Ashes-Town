@@ -1,4 +1,4 @@
-import { stringLengthInBytes } from 'ag-sockets/dist/utf8';
+import { stringLengthInBytes } from './binaryUTF8';
 import { BYTE_LEN_UINT8, BYTE_LEN_UINT16, BYTE_LEN_UINT32, BYTE_LEN_INT8,
 	BYTE_LEN_INT16, BYTE_LEN_INT32, BYTE_LEN_FLOAT32, BYTE_LEN_FLOAT64 } from './binaryConstants';
 
@@ -123,6 +123,6 @@ export function getStringLengthWithLength(value?: string | null) {
 	return getLength(len) + len;
 }
 
-export function getBufferLengthWithLength(buffer?: ArrayBufferLike | null) {
+export function getBufferLengthWithLength(buffer?: Uint8Array | ArrayBufferLike | null) {
 	return buffer ? getLength(buffer.byteLength) + buffer.byteLength : BYTE_LEN_UINT8;
 }

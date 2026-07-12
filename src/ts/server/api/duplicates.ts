@@ -8,7 +8,7 @@ import { Account as DBAccount, Character, Auth, dbCatch, getAccountsFromOrigin }
 import { removeItem, flatten, uniqById } from '../../common/utils';
 import { AdminService } from '../services/adminService';
 import { Account, ICharacter, IAccount, OriginInfoBase } from '../../common/interfaces/dbInterfaces';
-import { ObjectId } from 'mongodb';
+import { Types } from 'mongoose';
 import { globalReporter } from '../reporter';
 import { getAccountsByBrowserId, getAccountsByEmailName } from './admin-accounts';
 
@@ -36,7 +36,7 @@ export async function getDuplicateEmails(): Promise<DuplicateObjectEmail> {
 				email: '$_id',
 				accounts: 1
 			}
-		}]) as { accounts: ObjectId[], email: string }[];
+		}]) as { accounts: Types.ObjectId[], email: string }[];
 	return {
 		type: 'email',
 		duplicates: result.map(a => {
@@ -64,7 +64,7 @@ export async function getDuplicateAuths(): Promise<DuplicateObjectAuth> {
 				url: '$_id',
 				accounts: 1
 			}}
-	]) as { accounts: ObjectId[], url: string }[];
+	]) as { accounts: Types.ObjectId[], url: string }[];
 
 	return {
 		type: 'auth',
@@ -201,7 +201,7 @@ async function getDuplicatesOrigins(account: Account) {
 }
 
 async function getDuplicatesByNote(account: Account) {
-	const linkedTo = compact(await Promise.all(getIdsFromNote(account.note).map(id => DBAccount.findById(id)))) as Account[];
+	const linkedTo = compact(await Promise.all(getIdsFromNote(account.note).map(id => DBAccount.findById(id)))) as unknown as Account[];
 	let linkedFrom: Account[] = [];
 	try {
 		const regex = new RegExp(account._id, 'i');
@@ -238,7 +238,7 @@ async function collectDuplicatesOrigins(accounts: Account[], origins: OriginInfo
 				origins.push(origin);
 				let accountsOnOrigin = map.get(origin.ip);
 				if (!accountsOnOrigin) {
-					accountsOnOrigin = await getAccountsFromOrigin(origin) as Account[];
+					accountsOnOrigin = await getAccountsFromOrigin(origin) as unknown as Account[];
 					map.set(origin.ip, accountsOnOrigin);
 				}
 				accountsOnOrigin.forEach(a => collectDuplicatesOrigins(accounts, origins, a, level - 1, map));

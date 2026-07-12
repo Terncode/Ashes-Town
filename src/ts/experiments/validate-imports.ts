@@ -1,5 +1,5 @@
-import * as path from 'path';
-import * as fs from 'fs';
+import path from 'path';
+import fs from 'fs';
 
 const lookForClient = ['common', 'client' , 'graphics', 'components'];
 const lookForServer = ['common', 'server' , 'graphics', 'components'];

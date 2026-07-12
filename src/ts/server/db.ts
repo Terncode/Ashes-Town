@@ -1,4 +1,4 @@
-import { model, Schema, Types, Document, Query, FilterQuery, UpdateQuery, Aggregate } from 'mongoose';
+import { mongo, model, Schema, Types, Document, Query, QueryFilter, UpdateQuery, Aggregate } from 'mongoose';
 import { CharacterState, MergeHideData } from '../common/interfaces/adminInterfaces';
 import { logger } from './logger';
 import { isAdmin } from '../common/accountUtils';
@@ -8,7 +8,6 @@ import { filterForbidden } from './characterUtils';
 import { filterName } from '../common/swears';
 import { noop } from '../lodash';
 import { globalReporter } from './reporter';
-import { MongoError } from 'mongodb';
 import { isErrorAlike } from '../common/utils';
 import {
 	IAccount, IAuth, ICharacter, IEvent,
@@ -58,7 +57,6 @@ const authSchema = new Schema({
 
 authSchema.index({ updatedAt: 1 });
 authSchema.index({ openId: 1, provider: 1 }, { unique: true });
-authSchema.index({ account: 1 });
 
 
 const bannedMuted = {
@@ -133,7 +131,6 @@ accountSchema.index({ 'origins.ip': 1 });
 accountSchema.index({ name: 1 });
 accountSchema.index({ note: 1 });
 accountSchema.index({ roles: 1 });
-accountSchema.index({ emails: 1 });
 accountSchema.index({ 'merges.id': 1 });
 accountSchema.index({ emails: 'text' });
 accountSchema.index({ lastBrowserId: 1 });
@@ -178,7 +175,6 @@ const suspiciousMessageSchema = new Schema({
 suspiciousMessageSchema.index({ updatedAt: 1 });
 suspiciousMessageSchema.index({ message: 1 });
 suspiciousMessageSchema.index({ status: 1, message: 1 });
-suspiciousMessageSchema.index({ account: 1 });
 suspiciousMessageSchema.index({ status: 1, account: 1 });
 
 const eventSchema = new Schema({
@@ -321,7 +317,7 @@ export type FindCharacter = (characterId: ID, accountId: ID) => Promise<ICharact
 export type FindCharacterSafe = (characterId: ID, accountId: ID) => Promise<ICharacter>;
 export type FindCharacters = (accountId: ID, fields?: string) => Promise<ICharacter[]>;
 export type UpdateCharacterState = (characterId: ID, serverName: string, state: CharacterState) => Promise<void>;
-export type QueryCharacter = (query: FilterQuery<ICharacter>, fields?: string) => Promise<ICharacter | undefined>;
+export type QueryCharacter = (query: QueryFilter<ICharacter>, fields?: string) => Promise<ICharacter | undefined>;
 
 export function createCharacter(account: IAccount) {
 	return new Character({ account: account._id, creator: `${account.name} [${account._id}]` });
@@ -355,7 +351,7 @@ export function findLatestCharacters(account: ID, count: number): Promise<IChara
 }
 
 export function removeCharacter(id: ID, account: ID): Promise<ICharacter | undefined> {
-	return Character.findOneAndRemove({ _id: id, account }).exec().then(nullToUndefined);
+	return Character.findOneAndDelete({ _id: id, account }).exec().then(nullToUndefined);
 }
 
 export const updateCharacterState: UpdateCharacterState = (characterId, serverName, state) =>
@@ -369,7 +365,7 @@ export const queryCharacter: QueryCharacter = (query, fields) =>
 export type FindAuth = (authId: ID, accountId: ID, fields?: string) => Promise<IAuth | undefined>;
 export type FindAuths = (accountId: ID, fields?: string) => Promise<IAuth[]>;
 export type CountAuths = (accountId: ID) => Promise<number>;
-export type QueryAuths = (query: FilterQuery<IAuth>, fields?: string) => Promise<IAuth[]>;
+export type QueryAuths = (query: QueryFilter<IAuth>, fields?: string) => Promise<IAuth[]>;
 export type UpdateAuth = (authId: ID, update: UpdateQuery<IAuth>) => Promise<void>;
 
 export const findAuthByOpenId = (openId: string, provider: string): Promise<IAuth | undefined> =>
@@ -400,9 +396,9 @@ export const updateAuth: UpdateAuth = (id, update) =>
 
 export type FindAccountSafe = (accountId: ID, projection?: string) => Promise<IAccount>;
 export type UpdateAccount = (accountId: ID, update: UpdateQuery<IAccount>) => Promise<void>;
-export type UpdateAccounts = (query: FilterQuery<IAccount>, update: UpdateQuery<IAccount>) => Promise<void>;
-export type QueryAccounts = (query: FilterQuery<IAccount>, fields?: string) => Promise<IAccount[]>;
-export type QueryAccount = (query: FilterQuery<IAccount>, fields?: string) => Promise<IAccount | undefined>;
+export type UpdateAccounts = (query: QueryFilter<IAccount>, update: UpdateQuery<IAccount>) => Promise<void>;
+export type QueryAccounts = (query: QueryFilter<IAccount>, fields?: string) => Promise<IAccount[]>;
+export type QueryAccount = (query: QueryFilter<IAccount>, fields?: string) => Promise<IAccount | undefined>;
 
 export const findAccount = (account: ID, projection?: string): Promise<IAccount | undefined> =>
 	Account.findById(account, projection).exec().then(nullToUndefined);
@@ -459,7 +455,7 @@ export async function findFriends(accountId: ID, withCharacters: boolean): Promi
 	let characters: ICharacter[] = [];
 
 	if (withCharacters) {
-		const characterIds = accounts.map(a => a.lastCharacter).filter(id => id);
+		const characterIds = accounts.map(a => a.lastCharacter).filter(id => !!id);
 		characters = await Character.find({ _id: { $in: characterIds } }, '_id name info').lean().exec() as ICharacter[];
 	}
 
@@ -543,7 +539,7 @@ export function dbCatch() {
 	return (error: any) => {
 		if (isErrorAlike(error)) {
 			const errorObj = error as any;
-			if (errorObj instanceof MongoError) {
+			if (errorObj instanceof mongo.MongoError) {
 				globalReporter.danger(errorObj.name, `${errorObj.code} ${errorObj.message}`);
 			} else if (errorObj instanceof Error || errorObj instanceof SyntaxError || errorObj instanceof RangeError) {
 				globalReporter.danger(errorObj.name, `${errorObj.message}\n${errorObj.stack}`);
