@@ -2,6 +2,7 @@ import { Directive, ElementRef, Input, HostListener, HostBinding, Output, EventE
 
 @Directive({
 	selector: '[fixToTop]',
+	standalone: false,
 })
 export class FixToTop {
 	@Input() fixToTopOffset = 0;

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { fromNow, pushUniq } from '../../../../common/utils';
 import { AdminModel, EventTypes } from '../../../services/adminModel';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
@@ -14,6 +14,8 @@ interface Time {
 	selector: 'event-clear-modal',
 	templateUrl: 'event-clear-modal.pug',
 	styleUrls: ['event-clear-modal.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class EventClearModal implements OnInit {
 	eventTypes: (EventTypes | 'all' )[] = ['all', 'events', 'Mod-Report', 'Mod-Other'];

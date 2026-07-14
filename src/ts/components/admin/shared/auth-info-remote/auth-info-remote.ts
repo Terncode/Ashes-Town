@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Auth } from '../../../../common/interfaces/dbInterfaces';
 import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
@@ -6,6 +6,8 @@ import { AdminModel } from '../../../services/adminModel';
 @Component({
 	selector: 'auth-info-remote',
 	templateUrl: 'auth-info-remote.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AuthInfoRemote implements OnDestroy {
 	@Input() showName = false;

@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { faCertificate, faHdd, faMemory, faMicrochip } from '../../../client/icons';
 import { AdminModel } from '../../services/adminModel';
 
 @Component({
 	selector: 'admin-reports',
 	templateUrl: 'admin-reports.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminReports {
 	readonly hddIcon = faHdd;

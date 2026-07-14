@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { definedLocalization } from '../../../client/gameUtils';
 import { faArrowDown, faArrowLeft, faArrowRight, faArrowUp } from '../../../client/icons';
 import { KeyString } from '../../../client/input/input';
@@ -8,6 +8,8 @@ import { includes } from '../../../common/utils';
 @Component({
 	selector: 'kbd-key-auto',
 	templateUrl: 'kbd-key-auto.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class KbdKeyAuto {
 	@Input() keys = [KeyString.ARROW_DOWN];

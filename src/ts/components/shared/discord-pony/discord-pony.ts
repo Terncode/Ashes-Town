@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
 import { DISCORD_PONY } from '../../../common/constants';
 import { Expression, Muzzle, HeadAnimation, Iris } from '../../../common/interfaces/interfaces';
@@ -27,6 +27,8 @@ const DERP: Expression = {
 @Component({
 	selector: 'discord-pony',
 	templateUrl: 'discord-pony.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DiscordPony implements OnInit, OnDestroy {
 	@ViewChild('characterPreview', { static: true }) characterPreview!: CharacterPreview;

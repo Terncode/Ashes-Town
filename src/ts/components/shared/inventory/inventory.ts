@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, OnDestroy, OnInit, Input, HostListener } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnDestroy, OnInit, Input, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { clearItemCache } from '../../../client/buttonActions';
 import { InventoryItem, InventoryObject, Point, Subscription } from '../../../common/interfaces/interfaces';
@@ -41,7 +41,8 @@ interface InventoryItemDraggable {
 	selector: 'inventory',
 	templateUrl: 'inventory.pug',
 	styleUrls: ['inventory.scss'],
-
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Inventory implements OnInit, OnDestroy {
 	@ViewChild('scroller', { static: true }) scroller!: ElementRef<HTMLDivElement>;

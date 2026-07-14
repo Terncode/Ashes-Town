@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { /*faBugSlash*/ faBug, faTimes } from '../../../client/icons';
 import { ChatType, Engine, GraphicsQuality, Point, PonyStateFlags } from '../../../common/interfaces/interfaces';
@@ -25,6 +25,8 @@ interface DebugDef {
 	selector: 'debugger',
 	templateUrl: 'debugger.pug',
 	styleUrls: ['debugger.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Debugger implements OnInit {
 	@ViewChild('wnd', { static: true }) wnd!: ElementRef<HTMLDivElement>;
@@ -324,9 +326,9 @@ export class Debugger implements OnInit {
 		this.x = event.touches[0].clientX - this.point.x;
 		this.y = event.touches[0].clientY - this.point.y;
 	}
-	@HostListener('window:mouseup', ['$event'])
-	@HostListener('window:touchend', ['$event'])
-	@HostListener('window:resize', ['$event'])
+	@HostListener('window:mouseup')
+	@HostListener('window:touchend')
+	@HostListener('window:resize')
 	cancel() {
 		this.correctWindow();
 		this.point = undefined;

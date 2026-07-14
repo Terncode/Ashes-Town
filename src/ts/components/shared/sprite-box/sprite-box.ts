@@ -1,5 +1,5 @@
 import {
-	Component, Input, AfterViewInit, ViewChild, ElementRef, NgZone, DoCheck, IterableDiffers, IterableDiffer, OnChanges
+	Component, Input, AfterViewInit, ViewChild, ElementRef, NgZone, DoCheck, IterableDiffers, IterableDiffer, OnChanges, ChangeDetectionStrategy
 } from '@angular/core';
 import { ColorExtra, Palette } from '../../../common/interfaces/interfaces';
 import { parseColor, colorToCSS } from '../../../common/color';
@@ -26,6 +26,8 @@ function drawAll() {
 	selector: 'sprite-box',
 	templateUrl: 'sprite-box.pug',
 	styleUrls: ['sprite-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SpriteBox implements AfterViewInit, OnChanges, DoCheck {
 	readonly debug = DEVELOPMENT;

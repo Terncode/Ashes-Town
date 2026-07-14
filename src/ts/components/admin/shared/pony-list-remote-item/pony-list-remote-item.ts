@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel } from '../../../services/adminModel';
 import { faTrash, faArrowRight } from '../../../../client/icons';
 import { DuplicateResult } from '../../../../common/interfaces/adminInterfaces';
@@ -10,6 +10,8 @@ import { Character } from '../../../../common/interfaces/dbInterfaces';
 	selector: 'pony-list-remote-item',
 	templateUrl: 'pony-list-remote-item.pug',
 	styleUrls: ['pony-list-remote-item.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PonyListRemoteItem {
 	readonly trashIcon = faTrash;

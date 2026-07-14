@@ -4,6 +4,7 @@ import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
 	selector: 'site-links',
 	templateUrl: 'site-links.pug',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class SiteLinks {
 	@Input() links: string[] = [];

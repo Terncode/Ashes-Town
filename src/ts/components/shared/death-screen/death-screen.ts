@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { definedLocalization } from '../../../client/gameUtils';
@@ -11,6 +11,8 @@ import { DeathScreen as IDeathScreen } from '../../../common/interfaces/interfac
 	selector: 'death-screen',
 	templateUrl: 'death-screen.pug',
 	styleUrls: ['death-screen.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DeathScreen implements OnInit, OnDestroy {
 	private details?: IDeathScreen;

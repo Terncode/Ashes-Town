@@ -1,7 +1,8 @@
 import { Directive, OnInit, ElementRef } from '@angular/core';
 
 @Directive({
-	selector: 'a[href]'
+	selector: 'a[href]',
+	standalone: false,
 })
 export class Anchor implements OnInit {
 	constructor(private element: ElementRef) {

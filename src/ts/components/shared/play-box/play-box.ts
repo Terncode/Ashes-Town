@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ServerInfo, AccountDataFlags } from '../../../common/interfaces/interfaces';
 import { RequestError, delay, includes, hasFlag, isServerActuallyOffline } from '../../../common/utils';
 import {
@@ -35,6 +35,8 @@ const ignoredErrors = [
 	selector: 'play-box',
 	templateUrl: 'play-box.pug',
 	styleUrls: ['play-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PlayBox implements OnInit {
 	readonly lang = lang;

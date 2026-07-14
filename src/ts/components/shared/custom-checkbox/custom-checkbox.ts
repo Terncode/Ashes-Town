@@ -6,6 +6,7 @@ import { uniqueId } from 'lodash';
 	templateUrl: 'custom-checkbox.pug',
 	styleUrls: ['custom-checkbox.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class CustomCheckbox {
 	@Input() disabled = false;

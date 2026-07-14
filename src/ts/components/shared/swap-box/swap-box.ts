@@ -1,4 +1,4 @@
-import { Component, NgZone, ViewChild } from '@angular/core';
+import { Component, NgZone, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { PonyObject, Action } from '../../../common/interfaces/interfaces';
 import { Dropdown } from '../directives/dropdown';
@@ -14,6 +14,8 @@ import { mockPaletteManager } from '../../../common/paletteManager';
 	selector: 'swap-box',
 	templateUrl: 'swap-box.pug',
 	styleUrls: ['swap-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SwapBox {
 	readonly lang = lang;

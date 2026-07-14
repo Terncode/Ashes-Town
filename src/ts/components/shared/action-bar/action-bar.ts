@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, ElementRef, TemplateRef } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { ButtonAction } from '../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../client/game';
@@ -18,6 +18,8 @@ import { definedLocalization } from '../../../client/gameUtils';
 	selector: 'action-bar',
 	templateUrl: 'action-bar.pug',
 	styleUrls: ['action-bar.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ActionBar {
 	@ViewChild('scroller', { static: true }) scroller!: ElementRef;

@@ -1,4 +1,4 @@
-import { Component, Directive, Input, Output, EventEmitter, ElementRef, OnInit, Injectable, OnDestroy } from '@angular/core';
+import { Component, Directive, Input, Output, EventEmitter, ElementRef, OnInit, Injectable, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { noop } from 'lodash';
 import { AgDragEvent, handleDrag } from './agDrag';
 import { clamp, setTransform, removeItem, pointInRect } from '../../../common/utils';
@@ -79,6 +79,8 @@ export class DraggableService {
 	selector: 'draggable-outlet',
 	template: `<div></div>`,
 	styles: [`:host { position: fixed; top: 0; left: 0; z-index: 10000; }`],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DraggableOutlet {
 	constructor(element: ElementRef, service: DraggableService) {
@@ -86,7 +88,7 @@ export class DraggableOutlet {
 	}
 }
 
-@Directive({ selector: '[draggableDrop]' })
+@Directive({ selector: '[draggableDrop]', standalone: false })
 export class DraggableDrop<T> implements OnInit, OnDestroy {
 	@Input('draggablePad') pad = 0;
 	@Output('draggableDrop') drop = new EventEmitter<T>();
@@ -122,7 +124,8 @@ export class DraggableDrop<T> implements OnInit, OnDestroy {
 	selector: '[draggableItem]',
 	host: {
 		'[style.touch-action]': `touchAction`,
-	}
+	},
+	standalone: false,
 })
 export class DraggableItem<T> implements OnInit, OnDestroy {
 	@Input('draggableItem') item: T | undefined;

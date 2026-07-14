@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { discordInviteLinkGlobal } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
 import { GENERAL_RULES, RU_GENERAL_RULES } from '../../../common/constants';
@@ -18,6 +18,8 @@ const rules = DefinedLocalization.define({
 @Component({
 	selector: 'play-notice',
 	templateUrl: 'play-notice.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PlayNotice {
 	readonly discordLink = discordInviteLinkGlobal;

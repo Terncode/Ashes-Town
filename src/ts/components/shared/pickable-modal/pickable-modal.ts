@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
@@ -13,6 +13,8 @@ import { modalMobileFix } from '../../../client/clientUtils';
 	selector: 'pickable-modal',
 	styleUrls: ['pickable-modal.scss'],
 	templateUrl: 'pickable-modal.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PickableModal implements OnInit, OnDestroy {
 	readonly lang = lang;

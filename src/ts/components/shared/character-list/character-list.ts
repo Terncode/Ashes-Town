@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, ViewChild, ElementRef, OnInit, Input, NgZone } from '@angular/core';
+import { Component, Output, EventEmitter, ViewChild, ElementRef, OnInit, Input, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { uniq } from 'lodash';
 import { KeyString } from '../../../client/input/input';
 import { PonyObject } from '../../../common/interfaces/interfaces';
@@ -48,6 +48,8 @@ function comparePonies(a: PonyObject, b: PonyObject) {
 	selector: 'character-list',
 	templateUrl: 'character-list.pug',
 	styleUrls: ['character-list.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class CharacterList implements OnInit {
 	readonly lang = lang;

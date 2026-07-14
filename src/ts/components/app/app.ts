@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener, ViewChild, ElementRef, TemplateRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ViewChild, ElementRef, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { TooltipConfig } from 'ngx-bootstrap/tooltip';
 import { PopoverConfig } from 'ngx-bootstrap/popover';
@@ -42,7 +42,9 @@ export function popoverConfig() {
 	providers: [
 		{ provide: TooltipConfig, useFactory: tooltipConfig },
 		{ provide: PopoverConfig, useFactory: popoverConfig },
-	]
+	],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class App implements OnInit, OnDestroy {
 	@ViewChild('announcer', { static: true }) announcer!: ElementRef;

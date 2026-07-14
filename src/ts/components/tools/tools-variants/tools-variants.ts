@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PonyInfo } from '../../../common/interfaces/interfaces';
 import { createCanvas, disableImageSmoothing } from '../../../common/canvasUtils';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -14,6 +14,8 @@ import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 	selector: 'tools-variants',
 	templateUrl: 'tools-variants.pug',
 	styleUrls: ['tools-variants.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsVariants implements OnInit {
 	readonly homeIcon = faHome;

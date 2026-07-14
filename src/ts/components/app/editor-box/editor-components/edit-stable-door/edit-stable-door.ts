@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Entity, ObjectData } from '../../../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../../../client/game';
 import {
@@ -18,6 +18,8 @@ function createTemplateDoor(): ObjectData<SerializableStableDoor> {
 	selector: 'edit-stable-door',
 	styleUrls: ['edit-stable-door.scss'],
 	templateUrl: 'edit-stable-door.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class EditStableDoor {
 	@Input() _door?: Entity;

@@ -1,9 +1,8 @@
-import { NgModule } from '@angular/core';
+import { ANIMATION_MODULE_TYPE, NgModule, provideZoneChangeDetection } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { BrowserModule } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { PopoverModule } from 'ngx-bootstrap/popover';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
@@ -68,13 +67,12 @@ export const routes: Routes = [
 		FormsModule,
 		HttpClientModule,
 		SharedModule,
-		PopoverModule.forRoot(),
-		TypeaheadModule.forRoot(),
-		ButtonsModule.forRoot(),
+		PopoverModule,
+		TypeaheadModule,
+		ButtonsModule,
 		RouterModule.forRoot(routes),
 		FontAwesomeModule,
 		TmNgOdometerModule,
-		NoopAnimationsModule,
 	],
 	declarations: [
 		ToolsRange,
@@ -102,6 +100,8 @@ export const routes: Routes = [
 		ToolsAudio,
 	],
 	providers: [
+		provideZoneChangeDetection(),
+		{ provide: ANIMATION_MODULE_TYPE, useValue: 'NoopAnimations' },
 		ErrorReporter,
 	],
 	bootstrap: [ToolsApp],

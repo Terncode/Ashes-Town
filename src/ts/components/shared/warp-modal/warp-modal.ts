@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, OnDestroy, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
@@ -11,6 +11,8 @@ import { modalMobileFix } from '../../../client/clientUtils';
 	selector: 'warp-modal',
 	styleUrls: ['warp-modal.scss'],
 	templateUrl: 'warp-modal.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WarpModal implements OnInit, OnDestroy {
 	readonly lang = lang;

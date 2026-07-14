@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 // import { range, sample } from 'lodash';
 // import { PonyState, Palette, Sprite } from '../../../common/interfaces';
 // import { startGameLoop } from '../../../client/gameLoop';
@@ -28,6 +28,8 @@ import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 @Component({
 	selector: 'tools-webgl',
 	templateUrl: 'tools-webgl.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsWebgl implements OnInit {
 	@ViewChild('canvas', { static: true }) canvasElement!: ElementRef;

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, EventEmitter, Output, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, EventEmitter, Output, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { CHANGELOG } from '../../../generated/changelog/changelog';
 import { getUrl } from '../../../client/rev';
 import { PonyTownGame } from '../../../client/game';
@@ -13,6 +13,8 @@ interface ChangeLog {
 @Component({
 	selector: 'changelog-modal',
 	templateUrl: 'changelog-modal.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ChangelogModal implements OnInit, OnDestroy {
 	private readonly MAX_LINES = 60;

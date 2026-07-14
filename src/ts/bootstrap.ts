@@ -1,5 +1,5 @@
 import './bootstrap-common';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { platformBrowser } from '@angular/platform-browser';
 import { AppModule } from './components/app/app.module';
 import { host, local } from './client/data';
 import { handleLoad } from './client/gameFileLoader';
@@ -56,6 +56,6 @@ if (DEVELOPMENT || local || host === `${location.protocol}//${location.host}/`) 
 		};
 	}
 	handleLoad().then(() => {
-		platformBrowserDynamic().bootstrapModule(AppModule, { preserveWhitespaces: true });
+		platformBrowser().bootstrapModule(AppModule, { preserveWhitespaces: true });
 	});
 }

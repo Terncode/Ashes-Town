@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { defaultExpression } from '../../../client/ponyUtils';
 import { Expression, Muzzle, HeadAnimation, BodyAnimation, Eye } from '../../../common/interfaces/interfaces';
 import { exciteMeno, happyTongueMeno, stand, boop, happyTongueMeno2 } from '../../../common/ponyAnimations';
@@ -26,6 +26,8 @@ const OvermareVISITPT = 'IBH08/SEymvxs8+4kL80TGM2W36KpMZsaGa/s043LUlhYWEb/xI+xgD
 @Component({
 	selector: 'visit-pt-pony',
 	templateUrl: 'visit-pt-pony.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class VisitPTPony implements OnInit, OnDestroy {
 	@ViewChild('characterPreview', { static: true }) characterPreview!: CharacterPreview;

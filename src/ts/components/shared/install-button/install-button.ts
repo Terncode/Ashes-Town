@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { faTimes } from '../../../client/icons';
 import { InstallService } from '../../services/installService';
 import { isUsingTouch } from '../../../client/data';
@@ -7,6 +7,8 @@ import { isUsingTouch } from '../../../client/data';
 	selector: 'install-button',
 	templateUrl: 'install-button.pug',
 	styleUrls: ['install-button.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class InstallButton {
 	readonly closeIcon = faTimes;

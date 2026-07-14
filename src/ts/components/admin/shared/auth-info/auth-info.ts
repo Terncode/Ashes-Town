@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { oauthIcons, faGlobe } from '../../../../client/icons';
 import { Auth } from '../../../../common/interfaces/dbInterfaces';
 
@@ -9,6 +9,8 @@ import { Auth } from '../../../../common/interfaces/dbInterfaces';
 	host: {
 		'[class.deleted]': 'deleted',
 	},
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AuthInfo {
 	@Input() auth?: Auth;

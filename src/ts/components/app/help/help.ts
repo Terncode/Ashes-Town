@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { emojis } from '../../../common/emoji';
 import { contactEmail } from '../../../client/data';
 import { ActivatedRoute } from '@angular/router';
@@ -14,6 +14,8 @@ import * as lang from '../../../client/localization/langHelp';
 	selector: 'help',
 	templateUrl: 'help.pug',
 	styleUrls: ['help.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Help implements OnInit, OnDestroy {
 	readonly lang = lang;

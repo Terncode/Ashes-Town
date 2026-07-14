@@ -1,5 +1,5 @@
 import './bootstrap-common';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { platformBrowser } from '@angular/platform-browser';
 import { ToolsAppModule } from './components/tools/tools.module';
 
-platformBrowserDynamic().bootstrapModule(ToolsAppModule, { preserveWhitespaces: true });
+platformBrowser().bootstrapModule(ToolsAppModule, { preserveWhitespaces: true });

@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel } from '../../services/adminModel';
 import { faBell, faClone, faComment, faFilter, faMagnifyingGlass, faSpinner, faSync, faTrash } from '../../../client/icons';
 import { NMMEvent, ChatEvent, SuspiciousMessage,
-	IAccount, Account } from '../../../common/interfaces/dbInterfaces';
+	Account } from '../../../common/interfaces/dbInterfaces';
 import { escapeRegExp } from 'lodash';
 import { Pagination, SERVER_LABELS } from '../../../common/interfaces/adminInterfaces';
 import { Subscription } from '../../../common/interfaces/interfaces';
@@ -20,6 +20,8 @@ let globalCurrentPage = 1;
 @Component({
 	selector: 'admin-mods-suspicious',
 	templateUrl: 'admin-mods-suspicious.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminModsSuspicious implements OnDestroy {
 	@Output() addChatOut = new EventEmitter<ChatEvent<SuspiciousMessage>>();
@@ -37,7 +39,7 @@ export class AdminModsSuspicious implements OnDestroy {
 	_loading = false;
 	_search = '';
 	private _currentPage = 1;
-	private _account: IAccount | undefined;
+	private _account: Account | undefined;
 	private response: Pagination<string> & { search: string, account: string } = {
 		items: [],
 		page: 0,

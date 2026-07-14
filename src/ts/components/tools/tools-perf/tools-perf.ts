@@ -1,4 +1,4 @@
-import { Component, NgZone } from '@angular/core';
+import { Component, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { isEqual, range, random, times } from 'lodash';
 import { parseColorWithAlpha, parseColorFast, colorToHexRGB } from '../../../common/color';
 import { fillToOutline } from '../../../common/colors';
@@ -14,6 +14,8 @@ import { encodeString, encodeStringNew } from '../../../common/binaryUtils';
 @Component({
 	selector: 'tools-perf',
 	templateUrl: 'tools-perf.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsPerf {
 	readonly homeIcon = faHome;

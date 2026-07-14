@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
+import { Component, HostListener, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Action, PartyMember } from '../../../common/interfaces/interfaces';
 import { PARTY_LIMIT, SupporterTier } from '../../../common/constants';
@@ -19,6 +19,8 @@ const maxMembers = PARTY_LIMIT[SupporterTier.SupporterTier3] ?? 300;
 	selector: 'party-list',
 	templateUrl: 'party-list.pug',
 	styleUrls: ['party-list.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PartyList implements OnInit, OnDestroy {
 	readonly lang = lang;

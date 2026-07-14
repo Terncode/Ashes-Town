@@ -1,5 +1,5 @@
 import {
-	Component, ViewChild, ElementRef, NgZone, AfterViewInit, OnDestroy, HostListener, Output, EventEmitter, DoCheck, OnInit
+	Component, ViewChild, ElementRef, NgZone, AfterViewInit, OnDestroy, HostListener, Output, EventEmitter, DoCheck, OnInit, ChangeDetectionStrategy
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { clamp, escapeRegExp } from 'lodash';
@@ -13,7 +13,7 @@ import { faCaretUp, faArrowDown, faSearch } from '../../../client/icons';
 import { sampleMessages } from '../../../common/debugData';
 import { findEntityById } from '../../../client/worldMap';
 import { colorToRGBA, rgb2hsl, HSL, hsl2CSS } from '../../../common/color';
-import * as moment from 'moment';
+import moment from 'moment';
 import { isUsingTouch } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langChatLog';
@@ -206,6 +206,8 @@ function findUserIndex(users: IndexEntryUser[], id: number, crc: number | undefi
 	selector: 'chat-log',
 	templateUrl: 'chat-log.pug',
 	styleUrls: ['chat-log.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	readonly toBottomIcon = faArrowDown;

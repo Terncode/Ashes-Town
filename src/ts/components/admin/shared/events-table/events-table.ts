@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { SERVER_LABELS } from '../../../../common/interfaces/adminInterfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faLanguage, faTrash, faComment, faClipboard } from '../../../../client/icons';
@@ -11,6 +11,8 @@ import { NMMEvent, ChatEvent, Account } from '../../../../common/interfaces/dbIn
 	selector: 'events-table',
 	templateUrl: 'events-table.pug',
 	styleUrls: ['events-table.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class EventsTable {
 	readonly clipboardIcon = faClipboard;

@@ -1,5 +1,5 @@
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
 	selector: 'confirm-modal',
@@ -12,7 +12,9 @@ import { Component } from '@angular/core';
       <button type="button" class="btn btn-default" (click)="cancel()">Cancel</button>
       <button type="button" class="btn btn-primary" (click)="ok()">OK</button>
     </div>
-  `
+  `,
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ConfirmModalComponent {
 	title = `${origin} says`;

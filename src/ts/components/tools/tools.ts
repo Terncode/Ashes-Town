@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TooltipConfig } from 'ngx-bootstrap/tooltip';
 import { PopoverConfig } from 'ngx-bootstrap/popover';
 
@@ -16,7 +16,9 @@ export function popoverConfig() {
 	providers: [
 		{ provide: TooltipConfig, useFactory: tooltipConfig },
 		{ provide: PopoverConfig, useFactory: popoverConfig },
-	]
+	],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsApp {
 }

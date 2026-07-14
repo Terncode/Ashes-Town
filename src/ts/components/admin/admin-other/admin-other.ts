@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { compact } from 'lodash';
 import { AdminModel } from '../../services/adminModel';
 import { Subscription } from '../../../common/interfaces/interfaces';
@@ -16,6 +16,8 @@ interface Field {
 @Component({
 	selector: 'admin-other',
 	templateUrl: 'admin-other.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminOther implements OnInit, OnDestroy {
 	fields: Field[] = [

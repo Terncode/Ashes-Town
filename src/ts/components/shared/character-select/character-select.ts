@@ -1,4 +1,4 @@
-import { Component, Input, EventEmitter, Output, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, EventEmitter, Output, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { PonyObject } from '../../../common/interfaces/interfaces';
 import { PLAYER_NAME_MAX_LENGTH } from '../../../common/constants';
@@ -12,7 +12,7 @@ import { delay } from '../../../common/utils';
 import { isUsingTouch } from '../../../client/data';
 import * as lang from './../../../client/localization/langApp';
 import { definedLocalization } from './../../../client/gameUtils';
-import * as JSZip from 'jszip';
+import JSZip from 'jszip';
 import { saveAs } from '../../../client/saveAs';
 import { drawCanvas } from '../../../graphics/contextSpriteBatch';
 import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
@@ -29,6 +29,8 @@ import { disableImageSmoothing } from '../../../common/canvasUtils';
 	selector: 'character-select',
 	templateUrl: 'character-select.pug',
 	styleUrls: ['character-select.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class CharacterSelect {
 	readonly lang = lang;

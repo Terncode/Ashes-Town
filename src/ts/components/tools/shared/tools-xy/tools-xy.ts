@@ -6,6 +6,7 @@ import { faChevronRight, faChevronLeft, faChevronUp, faChevronDown } from '../..
 	templateUrl: 'tools-xy.pug',
 	styleUrls: ['tools-xy.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class ToolsXY {
 	readonly rightIcon = faChevronRight;

@@ -4,7 +4,7 @@ import { faHome, faSpinner } from "../../../client/icons";
 import { MusicSource, Playable, Point } from "../../../common/interfaces/interfaces";
 import { getLoadedFile, handleLoad } from "../../../client/gameFileLoader";
 import { waitingForUserGesture } from "../../../client/audio/audioCTX";
-import { ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { AudioEngine } from "../../../client/audio/audioEngine";
 import { PlayingSound } from "../../../client/audio/playingSound";
 import { throttle } from "lodash";
@@ -16,6 +16,8 @@ const STORAGE_KEY = '_TOOLS_AUDIO_SEARCH';
 @Component({
 	selector: 'tools-audio',
 	templateUrl: 'tools-audio.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsAudio implements OnInit {
 	readonly homeIcon = faHome;

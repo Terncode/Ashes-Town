@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TabCommunicator } from '../../../client/tabCommunicator';
 import { StorageService } from '../../services/storageService';
 
@@ -12,6 +12,8 @@ export enum AdminUserSettingsEnum {
 	selector: 'admin-user-settings-cheat',
 	templateUrl: 'admin-user-settings.pug',
 	styleUrls: ['admin-user-settings.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminUserSettings {
 	constructor(private storage: StorageService) {

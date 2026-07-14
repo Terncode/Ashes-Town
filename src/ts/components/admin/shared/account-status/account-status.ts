@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel, EntitiesMapping } from '../../../services/adminModel';
 import { AccountStatus as IAccountStatus } from '../../../../common/interfaces/adminInterfaces';
 import { faUserSecret } from '../../../../client/icons';
@@ -9,6 +9,8 @@ import { Account } from '../../../../common/interfaces/dbInterfaces';
 @Component({
 	selector: 'account-status',
 	templateUrl: 'account-status.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AccountStatus implements OnInit, OnChanges {
 	readonly incognitoIcon = faUserSecret;

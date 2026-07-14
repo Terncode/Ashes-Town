@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild, HostListener } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { disableImageSmoothing, createCanvas } from '../../../common/canvasUtils';
 import { tileHeight, tileWidth, REGION_SIZE } from '../../../common/constants';
@@ -45,6 +45,8 @@ export interface ToolsMapInfo {
 @Component({
 	selector: 'tools-map',
 	templateUrl: 'tools-map.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsMap implements OnInit {
 	readonly homeIcon = faHome;

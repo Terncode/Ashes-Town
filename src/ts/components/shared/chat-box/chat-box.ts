@@ -1,4 +1,4 @@
-import { Component, ElementRef, NgZone, AfterViewInit, ViewChild, OnDestroy, Input } from '@angular/core';
+import { Component, ElementRef, NgZone, AfterViewInit, ViewChild, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ChatType, isPartyChat, Entity, FakeEntity } from '../../../common/interfaces/interfaces';
 import { SAY_MAX_LENGTH, MAX_DRUNK, SECOND } from '../../../common/constants';
@@ -41,6 +41,8 @@ function isActionCommand(message: string) {
 	selector: 'chat-box',
 	templateUrl: 'chat-box.pug',
 	styleUrls: ['chat-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ChatBox implements AfterViewInit, OnDestroy {
 	readonly maxSayLength = SAY_MAX_LENGTH;

@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
 import { CreateInventoryItem, InventoryItem as InvItem, Point } from '../../../common/interfaces/interfaces';
 import * as sprites from '../../../generated/sprites';
@@ -17,6 +17,8 @@ const cache = new Map<String, HTMLCanvasElement>();
 	selector: 'inventory-item',
 	templateUrl: 'inventory-item.pug',
 	styleUrls: ['inventory-item.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class InventoryItem implements  OnInit, OnDestroy {
 	private ICON_SIZE = 16;

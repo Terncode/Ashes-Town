@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter } from '@angular/core';
+import { Component, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { faCog, faUserFriends, faUserPlus, faUserCog, faCircle } from '../../../client/icons';
 import { Model, Friend } from '../../services/model';
 import { PonyTownGame } from '../../../client/game';
@@ -13,6 +13,8 @@ import { PONY_TYPE } from '../../../common/constants';
 	selector: 'friends-box',
 	templateUrl: 'friends-box.pug',
 	styleUrls: ['friends-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class FriendsBox {
 	readonly lang = lang;

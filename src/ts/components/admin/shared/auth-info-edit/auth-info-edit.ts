@@ -1,4 +1,4 @@
-import { Component, OnDestroy, Input } from '@angular/core';
+import { Component, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { DuplicateResult } from '../../../../common/interfaces/adminInterfaces';
 import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
@@ -10,6 +10,8 @@ import { Auth } from '../../../../common/interfaces/dbInterfaces';
 @Component({
 	selector: 'auth-info-edit',
 	templateUrl: 'auth-info-edit.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AuthInfoEdit implements OnDestroy {
 	readonly assignIcon = faArrowRight;

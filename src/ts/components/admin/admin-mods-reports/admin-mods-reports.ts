@@ -1,4 +1,4 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { faFilter } from '../../../client/icons';
 import { AdminModel, EventTypes } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
@@ -8,6 +8,8 @@ import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
 @Component({
 	selector: 'admin-mods-reports',
 	templateUrl: 'admin-mods-reports.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminModsReports extends BaseEventTable {
 	readonly filterIcon = faFilter;

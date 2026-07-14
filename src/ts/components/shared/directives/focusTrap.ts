@@ -4,6 +4,7 @@ import { isUsingTouch } from '../../../client/data';
 
 @Directive({
 	selector: '[focusTrap]',
+	standalone: false,
 })
 export class FocusTrap implements OnInit, OnDestroy {
 	private on = true;

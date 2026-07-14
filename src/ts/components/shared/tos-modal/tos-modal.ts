@@ -1,5 +1,5 @@
 
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { modalMobileFix } from '../../../client/clientUtils';
 import { PonyTownGame } from '../../../client/game';
@@ -13,6 +13,8 @@ import { TOSDate } from '../../../common/constants';
 	selector: 'tos-modal',
 	templateUrl: 'tos-modal.pug',
 	styleUrls: ['tos-modal.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class TOSModal implements OnInit, OnDestroy {
 	readonly lang = lang;

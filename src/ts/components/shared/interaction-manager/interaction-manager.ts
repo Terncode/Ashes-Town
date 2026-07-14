@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild, TemplateRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { debounce } from 'lodash';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
@@ -18,6 +18,8 @@ type ModalsKeyRef = {
 @Component({
 	selector: 'interaction-manager',
 	templateUrl: 'interaction-manager.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class InteractionManager implements OnInit, OnDestroy {
 	@ViewChild('tradeModal', { static: true }) tradeModal!: TemplateRef<any>;

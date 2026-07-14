@@ -1,9 +1,11 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { times } from 'lodash';
 
 @Component({
 	selector: 'scale-picker',
 	templateUrl: 'scale-picker.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ScalePicker {
 	@Input() scale = 1;

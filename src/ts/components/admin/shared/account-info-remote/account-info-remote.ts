@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { isModTab } from '../../../../common/admin/adminUtils';
 import { Account } from '../../../../common/interfaces/dbInterfaces';
@@ -8,6 +8,8 @@ import { AdminModel } from '../../../services/adminModel';
 @Component({
 	selector: 'account-info-remote',
 	templateUrl: 'account-info-remote.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AccountInfoRemote implements OnDestroy {
 	@Input() extendedAuths = false;

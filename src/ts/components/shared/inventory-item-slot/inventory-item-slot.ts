@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { SECOND } from '../../../common/constants';
 import { InventoryItem, Point } from '../../../common/interfaces/interfaces';
 import { getInventoryItemById } from '../../../common/inventory';
@@ -62,6 +62,8 @@ interface ItemLocationPlusCount extends ItemLocation {
 	selector: 'inventory-item-slot',
 	templateUrl: 'inventory-item-slot.pug',
 	styleUrls: ['inventory-item-slot.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 
 // TODO: add adding animation!

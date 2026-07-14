@@ -1,5 +1,5 @@
 import {
-	Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef, HostListener
+	Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef, HostListener, ChangeDetectionStrategy
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
@@ -73,6 +73,8 @@ const MAP_ICONS = new Map<MapPoint, [sprites.ColorExtra, number]>([
 	selector: 'game-map-modal',
 	styleUrls: ['game-map-modal.scss'],
 	templateUrl: 'game-map-modal.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class GameMapModal implements OnInit, OnDestroy {
 	@ViewChild('ref', { static: true }) ref!: ElementRef<HTMLDivElement>;

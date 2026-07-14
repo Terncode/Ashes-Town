@@ -1,11 +1,12 @@
 import {
-	Component, Directive, TemplateRef, Input, ContentChild, ContentChildren, QueryList, Output, EventEmitter
+	Component, Directive, TemplateRef, Input, ContentChild, ContentChildren, QueryList, Output, EventEmitter, ChangeDetectionStrategy
 } from '@angular/core';
 import { uniqueId } from 'lodash';
 import { KeyString } from '../../../client/input/input';
 
 @Directive({
-	selector: '[tabTitle]'
+	selector: '[tabTitle]',
+	standalone: false,
 })
 export class TabTitle {
 	constructor(public templateRef: TemplateRef<any>) {
@@ -14,6 +15,7 @@ export class TabTitle {
 
 @Directive({
 	selector: '[tabContent]',
+	standalone: false,
 })
 export class TabContent {
 	constructor(public templateRef: TemplateRef<any>) {
@@ -22,6 +24,7 @@ export class TabContent {
 
 @Directive({
 	selector: 'tab',
+	standalone: false,
 })
 export class Tab {
 	@Input() id = uniqueId(`tabset-tab`);
@@ -35,6 +38,8 @@ export class Tab {
 @Component({
 	selector: 'tabset',
 	templateUrl: 'tabset.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Tabset {
 	justifyClass?: string;

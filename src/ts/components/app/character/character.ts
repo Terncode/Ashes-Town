@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { clamp } from 'lodash';
 import { PLAYER_NAME_MAX_LENGTH, PLAYER_DESC_MAX_LENGTH } from '../../../common/constants';
 import { findById, toInt, cloneDeep, delay, attachDebugMethod } from '../../../common/utils';
@@ -109,6 +109,8 @@ function eyeSprite(e: sprites.PonyEye | undefined) {
 	selector: 'character',
 	templateUrl: 'character.pug',
 	styleUrls: ['character.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Character implements OnInit, OnDestroy {
 	readonly lang = lang;

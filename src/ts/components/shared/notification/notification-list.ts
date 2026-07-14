@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Notification } from '../../../common/interfaces/interfaces';
 import { faEllipsisV } from '../../../client/icons';
 
@@ -8,6 +8,8 @@ const LIMIT = 8;
 	selector: 'notification-list',
 	templateUrl: 'notification-list.pug',
 	styleUrls: ['notification-list.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class NotificationList {
 	readonly ellipsisIcon = faEllipsisV;

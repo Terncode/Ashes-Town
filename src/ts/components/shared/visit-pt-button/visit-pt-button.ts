@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import * as lang from '../../../client/localization/langApp';
 import { definedLocalization } from '../../../client/gameUtils';
 
@@ -6,6 +6,8 @@ import { definedLocalization } from '../../../client/gameUtils';
 	selector: 'visit-pt-button',
 	templateUrl: 'visit-pt-button.pug',
 	styleUrls: ['visit-pt-button.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class VisitPTButton {
 	readonly lang = lang;

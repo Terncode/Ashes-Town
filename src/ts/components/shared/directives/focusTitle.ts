@@ -5,6 +5,7 @@ import { Directive, AfterViewInit, ElementRef } from '@angular/core';
 	host: {
 		'tabindex': '-1',
 	},
+	standalone: false,
 })
 export class FocusTitle implements AfterViewInit {
 	constructor(private element: ElementRef) {

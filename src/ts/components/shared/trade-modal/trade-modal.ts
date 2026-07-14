@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
@@ -15,6 +15,8 @@ import { modalMobileFix } from '../../../client/clientUtils';
 	selector: 'trade-modal',
 	styleUrls: ['trade-modal.scss'],
 	templateUrl: 'trade-modal.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class TradeModal implements OnInit, OnDestroy {
 	readonly lang = lang;

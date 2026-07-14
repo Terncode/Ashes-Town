@@ -1,5 +1,5 @@
-import { Component, Input, OnDestroy, ElementRef, ViewChild, TemplateRef, OnInit } from '@angular/core';
-import * as moment from 'moment';
+import { Component, Input, OnDestroy, ElementRef, ViewChild, TemplateRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import moment from 'moment';
 import { AdminModel } from '../../../services/adminModel';
 import { ChatDate, createChatDate, isAccountId } from '../../../../common/admin/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight, faPlus } from '../../../../client/icons';
@@ -8,7 +8,7 @@ import { includes, pushUniq, removeItem, times } from '../../../../common/utils'
 import { debounce } from 'lodash';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { DAY} from '../../../../common/constants';
-import * as Bluebird from 'bluebird';
+import Bluebird from 'bluebird';
 import { replaceSwears } from '../../../../client/adminHtmlUtils';
 import { saveAs } from '../../../../client/saveAs';
 import { Account } from '../../../../common/interfaces/dbInterfaces';
@@ -22,6 +22,8 @@ const mapsIdPartySet = new Set<MapId>(mapsIdParty);
 	selector: 'admin-chat-log',
 	templateUrl: 'admin-chat-log.pug',
 	styleUrls: ['admin-chat-log.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminChatLog implements OnDestroy, OnInit {
 	private _account!: Account;

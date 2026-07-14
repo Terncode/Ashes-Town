@@ -4,6 +4,7 @@ import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from 
 	selector: 'on-off-switch',
 	templateUrl: 'on-off-switch.pug',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class OnOffSwitch {
 	@Input() on = false;

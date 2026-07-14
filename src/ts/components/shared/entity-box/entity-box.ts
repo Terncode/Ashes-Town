@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { disableImageSmoothing } from '../../../common/canvasUtils';
 import { item } from '../../../common/entities';
 import { PONY_TYPE } from '../../../common/constants';
@@ -10,6 +10,8 @@ const animatorCache = new Map<string, AnimationCache>();
 	selector: 'entity-box',
 	templateUrl: 'entity-box.pug',
 	styleUrls: ['entity-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class EntityBox implements AfterViewInit, OnDestroy {
 	@ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;

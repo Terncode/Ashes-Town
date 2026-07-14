@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { MAX_MONEY_TRANSFER } from '../../../common/constants';
 import { clamp } from '../../../common/utils';
@@ -7,6 +7,8 @@ import { clamp } from '../../../common/utils';
 	selector: 'money-buttons',
 	styleUrls: ['money-buttons.scss'],
 	templateUrl: 'money-buttons.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class MoneyButtons {
 	@Input() value = 0;

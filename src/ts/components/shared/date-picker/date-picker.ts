@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { times, formatISODate, parseISODate, createValidBirthDate } from '../../../common/utils';
 import { getLocale } from '../../../client/clientUtils';
 import * as lang from './../../../client/localization/langCommon';
@@ -10,6 +10,8 @@ import { SettingsService } from '../../services/settingsService';
 @Component({
 	selector: 'date-picker',
 	templateUrl: 'date-picker.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DatePicker {
 	readonly lang = lang;

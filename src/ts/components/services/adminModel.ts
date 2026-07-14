@@ -26,7 +26,7 @@ import { StorageService } from './storageService';
 import { decompressPonyString } from '../../common/compressPony';
 import { ModelSubscriber } from './modelSubscriber';
 import { hasRole } from '../../common/accountUtils';
-import * as moment from 'moment';
+import moment from 'moment';
 import { formatChat, formatEventDesc } from '../../client/adminHtmlUtils';
 import { loadAndInitSpriteSheets } from '../../client/loadSprites';
 import { filter, Subject } from 'rxjs';

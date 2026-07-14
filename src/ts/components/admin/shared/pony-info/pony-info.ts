@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { hasFlag } from '../../../../common/utils';
 import { CharacterFlags } from '../../../../common/interfaces/adminInterfaces';
 import { isForbiddenName } from '../../../../common/security';
@@ -12,6 +12,8 @@ let entities: EntitiesMapping;
 	selector: 'pony-info',
 	templateUrl: 'pony-info.pug',
 	styleUrls: ['pony-info.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PonyInfo implements OnChanges {
 	@Input() pony?: Character;

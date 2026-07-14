@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { fromPairs } from 'lodash';
 import { faHome } from '../../../client/icons';
 import { ponyStates, } from '../../../common/ponyStates';
@@ -51,6 +51,8 @@ const defaultPositions: any = {
 	selector: 'tools-states',
 	templateUrl: 'tools-states.pug',
 	styleUrls: ['tools-states.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsStates {
 	readonly homeIcon = faHome;

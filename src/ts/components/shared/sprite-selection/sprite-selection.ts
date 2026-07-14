@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ElementRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { uniqueId } from 'lodash';
 import { ColorExtra } from '../../../common/interfaces/interfaces';
 import { KeyString } from '../../../client/input/input';
@@ -16,6 +16,8 @@ const MAX = 999999;
 		'(keydown)': 'keydown($event)',
 		'[attr.aria-activedescendant]': 'activeDescendant',
 	},
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SpriteSelection {
 	@Input() selected = 0;

@@ -1,4 +1,4 @@
-import { NgModule, ErrorHandler } from '@angular/core';
+import { NgModule, ErrorHandler, provideZoneChangeDetection } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
@@ -41,10 +41,10 @@ export const routes: Routes = [
 		RouterModule.forRoot(routes, { anchorScrolling: 'enabled' }),
 		FormsModule,
 		HttpClientModule,
-		PopoverModule.forRoot(),
-		ButtonsModule.forRoot(),
-		TooltipModule.forRoot(),
-		// TypeaheadModule.forRoot(),
+		PopoverModule,
+		ButtonsModule,
+		TooltipModule,
+		// TypeaheadModule,
 		SharedModule,
 		RouterModule.forRoot(routes),
 		FontAwesomeModule,
@@ -62,6 +62,7 @@ export const routes: Routes = [
 		EditStableDoor,
 	],
 	providers: [
+		provideZoneChangeDetection(),
 		{ provide: RollbarService, useFactory: rollbarFactory },
 		{ provide: ErrorHandler, useClass: RollbarErrorHandler },
 		{ provide: ErrorReporter, useClass: RollbarErrorReporter },

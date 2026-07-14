@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Character } from '../../../../common/interfaces/dbInterfaces';
 import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
@@ -6,6 +6,8 @@ import { AdminModel } from '../../../services/adminModel';
 @Component({
 	selector: 'pony-info-remote',
 	templateUrl: 'pony-info-remote.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PonyInfoRemote implements OnDestroy {
 	@Input() highlight = false;

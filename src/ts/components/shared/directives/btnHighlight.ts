@@ -7,6 +7,7 @@ import { NgModel } from '@angular/forms';
 		'[class.btn-default]': '!on',
 		'[class.btn-primary]': 'on',
 	},
+	standalone: false,
 })
 export class BtnHighlight {
 	@Input() btnHighlight?: boolean = undefined;
@@ -25,6 +26,7 @@ export class BtnHighlight {
 		'[class.btn-default]': '!btnHighlightDanger',
 		'[class.btn-danger]': 'btnHighlightDanger',
 	},
+	standalone: false,
 })
 export class BtnHighlightDanger {
 	@Input() btnHighlightDanger = false;

@@ -1,4 +1,4 @@
-import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AdminModel } from '../../services/adminModel';
 import { faSync, faComment, faFilter, faEraser, faSpinner,
@@ -22,6 +22,8 @@ let itemsOnPageIds: string[] = [];
 @Component({
 	selector: 'admin-accounts',
 	templateUrl: 'admin-accounts.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminAccounts {
 	@ViewChild('duplicateModal', { static: true }) duplicateModal!: TemplateRef<any>;

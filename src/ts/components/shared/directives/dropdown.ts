@@ -1,6 +1,6 @@
 import {
 	Directive, HostListener, Input, Output, EventEmitter, TemplateRef, ViewContainerRef, ContentChild,
-	Renderer2, ElementRef, EmbeddedViewRef, Component, Injectable
+	Renderer2, ElementRef, EmbeddedViewRef, Component, Injectable, ChangeDetectionStrategy
 } from '@angular/core';
 import { uniqueId } from 'lodash';
 import { focusFirstElement } from '../../../client/htmlUtils';
@@ -14,6 +14,8 @@ export class DropdownOutletService {
 @Component({
 	selector: 'dropdown-outlet',
 	template: `<ng-template></ng-template>`,
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DropdownOutlet {
 	constructor(service: DropdownOutletService, viewContainer: ViewContainerRef, element: ElementRef) {
@@ -24,6 +26,7 @@ export class DropdownOutlet {
 
 @Directive({
 	selector: '[dropdownMenu]',
+	standalone: false,
 })
 export class DropdownMenu {
 	ref?: EmbeddedViewRef<any>;
@@ -113,6 +116,7 @@ export class DropdownMenu {
 	host: {
 		'[class.show]': 'isOpen',
 	},
+	standalone: false,
 })
 export class Dropdown {
 	dropdownToggle?: DropdownToggle;
@@ -207,6 +211,7 @@ export class Dropdown {
 		'[attr.aria-expanded]': 'dropdown.isOpen',
 		'[attr.aria-controls]': 'dropdown.isOpen ? dropdown.menuId : undefined',
 	},
+	standalone: false,
 })
 export class DropdownToggle {
 	constructor(private element: ElementRef, public dropdown: Dropdown) {

@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { createCanvas } from 'canvas';
 import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 import { createPony, ensurePonyInfoDecoded } from '../../../client/pony';
@@ -27,6 +27,8 @@ const DEFAULT_OPTIONS = defaultDrawPonyOptions();
 	selector: 'tools-weapons',
 	templateUrl: 'tools-weapons.pug',
 	styles: [`:host { display: block; } canvas { width: 100%; height: 400px; }`],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsWeapons implements OnInit {
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { MAX_HEALTH } from '../../../common/constants';
@@ -35,6 +35,8 @@ interface SpecShow {
 	selector: 'player-hud',
 	templateUrl: 'player-hud.pug',
 	styleUrls: ['player-hud.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PlayerHud implements OnInit, OnDestroy {
 	private shake = false;

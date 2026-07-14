@@ -10,6 +10,7 @@ import { faChevronRight, faChevronLeft, faChevronUp, faChevronDown } from '../..
 		{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => ToolsRange), multi: true },
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class ToolsRange implements ControlValueAccessor {
 	readonly rightIcon = faChevronRight;

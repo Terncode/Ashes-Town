@@ -112,7 +112,7 @@ h1(focusTitle) {{getLang(lang.lAbout)}}
 			div.d-flex.justify-content-center
 				button.btn.btn-primary(*ngIf="canShowLoadMoreChangelogButton" (click)="loadMoreChangelog()") 
 					span(*ngIf="fetchingChangelog")
-						fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+						fa-icon.mr-1([icon]="spinnerIcon" animation="spin")
 						| {{getLang(lang.lAccLoading)}}
 					span(*ngIf="!fetchingChangelog")
 						fa-icon.mr-1([icon]="changelogIcon")

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ACCOUNT_NAME_MAX_LENGTH, ACCOUNT_NAME_MIN_LENGTH, HIDES_PER_PAGE } from '../../../common/constants';
 import { UpdateAccountData, SocialSiteInfo, OAuthProvider, HiddenPlayer } from '../../../common/interfaces/interfaces';
 import {
@@ -21,6 +21,8 @@ import { urlRegexTexts } from '../../../common/filterUtils';
 	selector: 'account',
 	templateUrl: 'account.pug',
 	styleUrls: ['account.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Account implements OnInit, OnDestroy {
 	readonly lang = lang;

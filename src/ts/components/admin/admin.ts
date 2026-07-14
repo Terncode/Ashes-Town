@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { TooltipConfig } from 'ngx-bootstrap/tooltip';
 import { PopoverConfig } from 'ngx-bootstrap/popover';
@@ -8,7 +8,7 @@ import {
 	faSpinner, faSlidersH, faExclamationCircle, faUsers, faHorseHead, faMapMarkerAlt, faChartPie, faCog, faComment, faStickyNote, faComments, faFlag
 } from '../../client/icons';
 import { StorageService } from '../../components/services/storageService';
-import * as moment from 'moment';import { isModTab } from '../../common/admin/adminUtils';
+import moment from 'moment';import { isModTab } from '../../common/admin/adminUtils';
 import { AdminTabCommunicatorService } from '../services/adminTabCommunicator';
 import { AdminUserSettingsEnum } from './admin-user-settings/admin-user-settings';
 
@@ -28,7 +28,9 @@ export function popoverConfig() {
 	providers: [
 		{ provide: TooltipConfig, useFactory: tooltipConfig },
 		{ provide: PopoverConfig, useFactory: popoverConfig },
-	]
+	],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminApp {
 	readonly spinnerIcon = faSpinner;

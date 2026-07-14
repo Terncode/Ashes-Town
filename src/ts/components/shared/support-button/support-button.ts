@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Model } from '../../services/model';
 import { isNullUndefined } from '../../../common/utils';
 import * as lang from '../../../client/localization/langSupporter';
@@ -9,6 +9,8 @@ import { faHeart } from '../../../generated/fa-icons';
 	selector: 'support-button',
 	templateUrl: 'support-button.pug',
 	styleUrls: ['support-button.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SupportButton {
 	@Input() readonly forceDropdown = false;

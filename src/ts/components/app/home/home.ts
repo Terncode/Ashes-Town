@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Model, getPonyTag } from '../../services/model';
 import { GameService } from '../../services/gameService';
 import { OAuthProvider, PonyObject } from '../../../common/interfaces/interfaces';
@@ -14,6 +14,8 @@ import { PonyState } from '../../../common/ponyHelpers';
 	selector: 'home',
 	templateUrl: 'home.pug',
 	styleUrls: ['home.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Home implements  OnDestroy, OnInit {
 	state = new PonyState();

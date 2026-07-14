@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { MAX_HEALTH, SECOND } from '../../../common/constants';
 import { SettingsService } from '../../services/settingsService';
@@ -7,6 +7,8 @@ import { SettingsService } from '../../services/settingsService';
 	selector: 'health-bar',
 	templateUrl: 'health-bar.pug',
 	styleUrls: ['health-bar.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class HealthBar {
 	private timeout?: NodeJS.Timeout;

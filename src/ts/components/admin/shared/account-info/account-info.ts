@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, OnInit, TemplateRef, ViewChild, HostListener } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, OnInit, TemplateRef, ViewChild, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { compact } from 'lodash';
 import { DAY, MINUTE, ALERT_EXPIRES } from '../../../../common/constants';
@@ -74,6 +74,8 @@ const predefinedAlerts = [
 	selector: 'account-info',
 	templateUrl: 'account-info.pug',
 	styleUrls: ['account-info.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AccountInfo implements OnInit, OnChanges {
 	readonly counters = accountCounters;

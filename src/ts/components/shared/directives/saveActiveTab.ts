@@ -5,6 +5,7 @@ import { StorageService } from '../../services/storageService';
 
 @Directive({
 	selector: '[saveActiveTab]',
+	standalone: false,
 })
 export class SaveActiveTab implements OnInit, OnDestroy {
 	@Input('saveActiveTab') key!: string;

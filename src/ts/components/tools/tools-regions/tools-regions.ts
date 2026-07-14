@@ -1,5 +1,5 @@
 import { times, fill } from 'lodash';
-import { Component, OnInit, HostListener, OnDestroy } from '@angular/core';
+import { Component, OnInit, HostListener, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { rect } from '../../../common/rect';
 import { AgDragEvent } from '../../shared/directives/agDrag';
 import { updateCamera, centerCameraOn, isAreaVisible, createCamera } from '../../../common/camera';
@@ -27,6 +27,8 @@ export function getRegionsBoundsCameraBased(_entity: Point, camera: Rect, region
 @Component({
 	selector: 'tools-regions',
 	templateUrl: 'tools-regions.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsRegions implements OnInit, OnDestroy {
 	currentMapSize = 80;

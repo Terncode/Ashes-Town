@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { discordInviteLinkGlobal, discordInviteLinkRu } from '../../../client/data';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langApp';
@@ -8,6 +8,8 @@ import { faGlobe } from '../../../generated/fa-icons';
 	selector: 'discord-button',
 	templateUrl: 'discord-button.pug',
 	styleUrls: ['discord-button.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class DiscordButton {
 	readonly lang = lang;

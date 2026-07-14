@@ -2,7 +2,7 @@ a.btn.btn-default(routerLink="/")
 	fa-icon([icon]="homeIcon" [fixedWidth]="true")
 
 div(*ngIf="loading")
-	fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+	fa-icon.mr-1([icon]="spinnerIcon" animation="spin")
 	| {{ error || awaitingUser ? 'Waiting for user gesture' : 'Audio engine loading...' }} 
 	
 h1 Audio

@@ -18,6 +18,7 @@ import { KeyString } from '../../../client/input/input';
 		'[attr.aria-valuenow]': 'value',
 		'[attr.aria-disabled]': 'disabled',
 	},
+	standalone: false,
 })
 export class SliderBar {
 	@Input() min = 0;

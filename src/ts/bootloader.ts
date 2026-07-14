@@ -91,7 +91,7 @@ async function startReading(scripts: ClientLoaderDataObject[], toLoad: number) {
 	}
 }
 
-async function arrayReader(reader: ReadableStreamDefaultReader<Uint8Array>, arrays: Uint8Array[], progress: (number: number) => void) {
+async function arrayReader(reader: ReadableStreamDefaultReader<Uint8Array<ArrayBuffer>>, arrays: Uint8Array<ArrayBuffer>[], progress: (number: number) => void) {
 	let result = await reader.read();
 	while (!result.done && result.value) {
 		arrays.push(result.value);
@@ -101,7 +101,7 @@ async function arrayReader(reader: ReadableStreamDefaultReader<Uint8Array>, arra
 }
 
 async function readScript(script: ClientLoaderDataObject, progress: (percent: number, bytes: number, size: number) => void) {
-	const arrays: Uint8Array[] = [];
+	const arrays: Uint8Array<ArrayBuffer>[] = [];
 	const response = await fetch(script.src, { cache: 'default' });
 	if (!response.body) {
 		throw new Error('Missing body');

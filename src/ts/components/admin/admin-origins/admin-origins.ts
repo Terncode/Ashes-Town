@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { OriginStats, OtherStats } from '../../../common/interfaces/adminInterfaces';
 import { faSync, faEraser, faClock, faUser, faChevronDown, faSpinner } from '../../../client/icons';
 import { AdminModel } from '../../services/adminModel';
@@ -8,6 +8,8 @@ import { TimestampData } from '../../../common/interfaces/interfaces';
 @Component({
 	selector: 'admin-origins',
 	templateUrl: 'admin-origins.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminOrigins implements OnInit {
 	readonly syncIcon = faSync;

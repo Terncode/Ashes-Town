@@ -41,7 +41,7 @@
 			button.btn.btn-lg.btn-success.text-ellipsis.flex-grow-1(
 				#playButton (click)="joining ? cancel() : play()" [disabled]="!canPlay && !joining" [hidden]="!canShowPlayButton")
 				div(*ngIf="joining")
-					fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+					fa-icon.mr-1([icon]="spinnerIcon" animation="spin")
 					| {{getLang(lang.lCancel)}}
 				div(*ngIf="!joining && server")
 					| #[strong {{label || getLang(lang.lPlay)}}] {{getLang(lang.lOn).toLowerCase()}} #[span {{server.name}}]

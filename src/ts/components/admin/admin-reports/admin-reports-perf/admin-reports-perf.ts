@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel } from '../../../services/adminModel';
 import { TimingEntry, TimingEntryType, WorldPerfStats, defaultWorldPerfStats } from '../../../../common/interfaces/adminInterfaces';
 import { findById, pointInRect, clamp } from '../../../../common/utils';
@@ -28,6 +28,8 @@ const timePadding = 10; // ms
 @Component({
 	selector: 'admin-reports-perf',
 	templateUrl: 'admin-reports-perf.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminReportsPerf {
 	@ViewChild('container', { static: true }) container!: ElementRef;

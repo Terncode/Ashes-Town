@@ -9,6 +9,7 @@ import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 	template: '<img #image class="emote-box pixelart" />',
 	styles: ['.emote-box { pointer-events: none; }'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class EmoteBox implements AfterViewInit {
 	@ViewChild('image', { static: true }) image!: ElementRef;

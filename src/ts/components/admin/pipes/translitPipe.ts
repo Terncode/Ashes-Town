@@ -3,6 +3,7 @@ import { transliterate } from 'transliteration';
 
 @Pipe({
 	name: 'translit',
+	standalone: false,
 })
 export class TranslitPipe implements PipeTransform {
 	transform(value: string) {

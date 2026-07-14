@@ -3,7 +3,8 @@ import { Playable } from '../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../client/game';
 
 @Directive({
-	selector: '[sound]'
+	selector: '[sound]',
+	standalone: false,
 })
 export class SoundEffectDirective {
 	@Input('sound') sound: Playable | '' = '';

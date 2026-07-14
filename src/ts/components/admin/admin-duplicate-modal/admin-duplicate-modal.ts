@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel } from '../../services/adminModel';
 import { DuplicateObject, DuplicateTypeAuth, DuplicateTypeEmail } from '../../../common/interfaces/adminInterfaces';
 import { debounce } from 'lodash';
@@ -12,6 +12,8 @@ export type PropertyKey = ['email' | 'auth' | 'unknown', string];
 @Component({
 	selector: 'admin-duplicate-modal',
 	templateUrl: 'admin-duplicate-modal.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminDuplicateModal {
 	closeIcon = faTimes;

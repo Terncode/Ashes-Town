@@ -1,10 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { UserInput } from '../../../client/input/input';
 
 @Component({
 	selector: 'kbd-key-mapped-multiple',
 	templateUrl: 'kbd-key-mapped-multiple.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class KbdKeyMappedMultiple {
 	@Input() inputEvents?: UserInput[];

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Stats, StatsTable
 } from '../../../common/interfaces/adminInterfaces';
 import { hasRole } from '../../../common/accountUtils';
@@ -14,6 +14,8 @@ import { LOGIN_SERVER_SETTINGS, SERVER_SETTINGS } from '../../../common/interfac
 	selector: 'admin-state',
 	templateUrl: 'admin-state.pug',
 	styleUrls: ['admin-state.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminState {
 	readonly cogIcon = faCog;

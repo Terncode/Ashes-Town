@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { BannedMuted } from '../../../../common/interfaces/adminInterfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { countryCodeToName } from '../../../../common/countries';
@@ -10,6 +10,8 @@ import { Origin } from '../../../../common/interfaces/dbInterfaces';
 	selector: 'origin-info',
 	templateUrl: 'origin-info.pug',
 	styleUrls: ['origin-info.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class OriginInfo {
 	@Input() origin?: Origin;

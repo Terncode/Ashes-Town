@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
 	name: 'siteName',
+	standalone: false,
 })
 export class SiteNamePipe implements PipeTransform {
 	transform(value: string | undefined) {

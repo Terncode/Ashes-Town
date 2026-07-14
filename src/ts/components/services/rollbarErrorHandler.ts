@@ -1,5 +1,5 @@
 import { ErrorHandler, Injectable, Injector, InjectionToken } from '@angular/core';
-import * as Rollbar from 'rollbar';
+import Rollbar from 'rollbar';
 import { version } from '../../client/data';
 import { HASH } from '../../generated/hash';
 import { ROLLBAR_ENV, ROLLBAR_TOKEN } from '../../generated/rollbarConfig';
@@ -11,7 +11,7 @@ const rollbarConfig = {
 	environment: ROLLBAR_ENV,
 	accessToken: ROLLBAR_TOKEN,
 	ignoredMessages: ['disconnected'],
-	hostWhiteList: [host],
+	hostSafeList: [host],
 	captureUncaught: true,
 	captureUnhandleRejections: true,
 	// checkIgnore,
@@ -38,7 +38,7 @@ export function rollbarFactory() {
 	if (DEVELOPMENT) {
 		return undefined;
 	} else {
-		const rollbar = Rollbar.init(rollbarConfig);
+		const rollbar = new Rollbar(rollbarConfig as any);
 		rollbar.configure({ checkIgnore: rollbarCheckIgnore });
 		return rollbar;
 	}

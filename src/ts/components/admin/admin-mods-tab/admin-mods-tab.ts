@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AdminModel } from '../../services/adminModel';
 import { StorageService } from '../../services/storageService';
@@ -9,6 +9,8 @@ import { AdminUserSettingsEnum } from '../admin-user-settings/admin-user-setting
 	selector: 'admin-mods-tab',
 	templateUrl: 'admin-mods-tab.pug',
 	styleUrls: ['admin-mods-tab.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminModsTab {
 	private _search = '';

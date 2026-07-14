@@ -24,7 +24,7 @@ import { StorageService } from './storageService';
 import { decompressPonyString, compressPonyString, decodePonyInfo } from '../../common/compressPony';
 import { SECOND, PLAYER_DESC_MAX_LENGTH, NEW_ACCOUNT_PONY_NAME } from '../../common/constants';
 import { canUseTag } from '../../common/tags';
-import * as moment from 'moment';
+import moment from 'moment';
 import { definedLocalization } from '../../client/gameUtils';
 import { Changelog } from '../../generated/changelog/changelog';
 import { GameService } from './gameService';

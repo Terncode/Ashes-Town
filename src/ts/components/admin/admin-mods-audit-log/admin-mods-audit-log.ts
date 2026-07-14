@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { faFilter } from '../../../client/icons';
 import { AdminModel } from '../../services/adminModel';
 import { BaseEventTable } from '../base-event-tab';
-import * as moment from 'moment';
+import moment from 'moment';
 import { debounce } from 'lodash';
 import { SECOND } from '../../../common/constants';
 import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
@@ -73,6 +73,8 @@ const auditLogActions: AuditOptions[] = [
 	selector: 'admin-mods-audit-log',
 	templateUrl: 'admin-mods-audit-log.pug',
 	styleUrls: ['admin-mods-audit-log.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminModsAuditLog extends BaseEventTable {
 	readonly filterIcon = faFilter;

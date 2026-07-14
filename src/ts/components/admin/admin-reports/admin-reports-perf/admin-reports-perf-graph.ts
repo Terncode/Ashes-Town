@@ -1,9 +1,11 @@
-import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, } from '@angular/core';
+import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { DebugArray } from '../../../../common/utilClasses';
 
 @Component({
 	selector: 'admin-reports-perf-graph',
 	templateUrl: 'admin-reports-perf-graph.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminReportsPerfGraph implements OnInit, OnDestroy {
 	@ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;

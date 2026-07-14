@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ElementRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Sprite, PonyInfo } from '../../../../common/interfaces/interfaces';
 
 let openedPopover: ToolsFrame;
@@ -7,6 +7,8 @@ let openedPopover: ToolsFrame;
 	selector: 'tools-frame',
 	templateUrl: 'tools-frame.pug',
 	styleUrls: ['tools-frame.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsFrame {
 	@Input() x = 0;

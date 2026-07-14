@@ -8,6 +8,7 @@ import { getProviderIcon } from '../sign-in-box/sign-in-box';
 	templateUrl: 'site-info.pug',
 	styleUrls: ['site-info.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class SiteInfo {
 	info?: SocialSiteInfo;

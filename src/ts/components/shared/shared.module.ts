@@ -225,10 +225,10 @@ const declarations = [
 		BrowserModule,
 		RouterModule,
 		FormsModule,
-		TooltipModule.forRoot(),
+		TooltipModule,
 		PopoverModule,
 		ButtonsModule,
-		ModalModule.forRoot(),
+		ModalModule,
 		FontAwesomeModule,
 		DragDropModule,
 		TmNgOdometerModule,
@@ -236,11 +236,6 @@ const declarations = [
 	],
 	declarations: declarations,
 	exports: [declarations, DragDropModule],
-	entryComponents: [
-		AlertModalComponent,
-		PromptModalComponent,
-		ConfirmModalComponent,
-	]
 })
 export class SharedModule {
 }

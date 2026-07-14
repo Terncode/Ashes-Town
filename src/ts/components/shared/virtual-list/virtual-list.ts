@@ -1,6 +1,6 @@
 import {
 	Directive, DoCheck, Input, ViewContainerRef, TemplateRef, IterableDiffers, IterableDiffer,
-	EmbeddedViewRef, Component, ElementRef, ViewChild, NgZone, OnDestroy, ChangeDetectorRef, AfterViewInit
+	EmbeddedViewRef, Component, ElementRef, ViewChild, NgZone, OnDestroy, ChangeDetectorRef, AfterViewInit, ChangeDetectionStrategy
 } from '@angular/core';
 
 interface Context<T> {
@@ -17,6 +17,8 @@ interface Context<T> {
 	host: {
 		'tabindex': '0',
 	},
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class VirtualList {
 	@Input() itemSize = 50;
@@ -28,6 +30,7 @@ export class VirtualList {
 
 @Directive({
 	selector: '[virtualFor][virtualForOf]',
+	standalone: false,
 })
 export class VirtualFor<T> implements DoCheck, OnDestroy, AfterViewInit {
 	@Input()

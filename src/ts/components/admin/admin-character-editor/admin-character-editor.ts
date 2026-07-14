@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { toyButtonAction } from '../../../client/buttonActions';
@@ -36,6 +36,8 @@ interface EntityMap {
 	selector: 'admin-character-editor',
 	templateUrl: 'admin-character-editor.pug',
 	styleUrls: ['admin-character-editor.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminCharacterEditor implements OnInit, OnDestroy {
 	readonly syncIcon = faSync;

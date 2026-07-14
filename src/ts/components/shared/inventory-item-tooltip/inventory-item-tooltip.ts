@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { InventoryItem as InvItem } from '../../../common/interfaces/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import { getInventoryItemById } from '../../../common/inventory';
@@ -7,6 +7,8 @@ import { getInventoryItemById } from '../../../common/inventory';
 	selector: 'inventory-item-tooltip',
 	templateUrl: 'inventory-item-tooltip.pug',
 	styleUrls: ['inventory-item-tooltip.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class InventoryItemTooltip {
 	@Input() item: InvItem = {} as any;

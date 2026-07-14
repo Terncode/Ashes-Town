@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, OnInit } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AgDragEvent } from '../../shared/directives/agDrag';
 import { Rect, Point } from '../../../common/interfaces/interfaces';
 import { roundPosition } from '../../../common/positionUtils';
@@ -40,6 +40,8 @@ function toScreen(pt: Point) {
 @Component({
 	selector: 'tools-collisions',
 	templateUrl: 'tools-collisions.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsCollisions implements OnInit {
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;

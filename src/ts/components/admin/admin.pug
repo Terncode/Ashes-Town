@@ -36,7 +36,7 @@
 							| Sign out
 	.admin-first-row.d-flex.w-100
 		div(*ngIf="loading")
-			fa-icon.mr-1([icon]="spinnerIcon" [spin]="true")
+			fa-icon.mr-1([icon]="spinnerIcon" animation="spin")
 			| {{loading}}...
 		.empty-flex
 		.admin-view.float-right.m-2

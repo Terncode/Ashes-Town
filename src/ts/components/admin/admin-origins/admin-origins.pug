@@ -1,5 +1,5 @@
 .text-center.pt-5(*ngIf="!ready") 
-	fa-icon.text-muted([icon]="spinnerIcon" [fixedWidth]="true" [spin]="true" size="3x")
+	fa-icon.text-muted([icon]="spinnerIcon" [fixedWidth]="true" animation="spin" size="3x")
 
 .text-center.pt-5(*ngIf="!stats && ready")
 	div.alert.alert-warning() Stats not ready yet! Try again in few minutes

@@ -1,10 +1,12 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { faLock } from '../../../client/icons';
 
 @Component({
 	selector: 'fill-outline',
 	templateUrl: 'fill-outline.pug',
 	styleUrls: ['fill-outline.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class FillOutline {
 	readonly lockIcon = faLock;

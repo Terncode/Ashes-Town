@@ -2,7 +2,7 @@ import { AdminModel, EventTypes } from '../services/adminModel';
 import { BaseTable, BaseTableState } from './base-table';
 import { faClock, faTrash, faComments, faSync, faBell } from '../../client/icons';
 import { fromNow } from '../../common/utils';
-import { OnDestroy, OnInit, Component } from '@angular/core';
+import { OnDestroy, OnInit, Component, ChangeDetectionStrategy } from '@angular/core';
 import { NMMEvent } from '../../common/interfaces/dbInterfaces';
 
 type BaseTableStateDesc = {
@@ -12,7 +12,9 @@ type BaseTableStateDesc = {
 let state: BaseTableStateDesc = {};
 
 @Component({
-	template: ''
+	template: '',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export abstract class BaseEventTable extends BaseTable<NMMEvent> implements OnInit, OnDestroy {
 	readonly bellIcon = faBell;

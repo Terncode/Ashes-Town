@@ -4,6 +4,7 @@ import { findParentElement } from '../../../client/htmlUtils';
 
 @Directive({
 	selector: '[labelledBy]',
+	standalone: false,
 })
 export class LabelledBy implements OnInit {
 	@Input('labelledBy') selector!: string;

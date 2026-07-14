@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { PlayerAction, Pony, EntityPlayerState, Entity, EntityFlags } from '../../../common/interfaces/interfaces';
 import { getPaletteInfo } from '../../../client/pony';
 import { Model } from '../../services/model';
@@ -23,6 +23,8 @@ import * as lang from '../../../client/localization/langPonyBox';
 	selector: 'pony-box',
 	templateUrl: 'pony-box.pug',
 	styleUrls: ['pony-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PonyBox {
 	readonly lang = lang;

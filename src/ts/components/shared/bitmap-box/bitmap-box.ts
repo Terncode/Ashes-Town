@@ -1,10 +1,12 @@
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { parseColor, colorToCSS } from '../../../common/color';
 
 @Component({
 	selector: 'bitmap-box',
 	templateUrl: 'bitmap-box.pug',
 	styleUrls: ['bitmap-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class BitmapBox implements OnChanges {
 	@Input() width = 5;

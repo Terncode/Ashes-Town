@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Entity } from '../../../../../common/interfaces/interfaces';
 import { trigger } from '../../../../../common/entities/definitions/triggers';
 import { stableDoor } from '../../../../../common/entities';
@@ -7,6 +7,8 @@ import { stableDoor } from '../../../../../common/entities';
 	selector: 'edit-special',
 	styleUrls: ['edit-special.scss'],
 	templateUrl: 'edit-special.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class EditSpecial {
 	@Input() entity?: Entity;

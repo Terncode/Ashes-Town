@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { createMeasureText } from '../../../client/htmlUtils';
 import { fixStringForCalculation, calculateMathExpression, canEvaluateMathExpression } from '../../../common/mathExpressionProcessor';
 import { clamp, toFixed } from '../../../common/utils';
@@ -14,6 +14,8 @@ enum InputStatus {
 	selector: 'smart-number-input',
 	templateUrl: 'smart-number-input.pug',
 	styleUrls: ['smart-number-input.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SmartNumberInput implements OnInit {
 	upIcon = faArrowUp;

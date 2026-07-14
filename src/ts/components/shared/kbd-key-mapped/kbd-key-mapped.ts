@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { faArrowDown, faArrowLeft, faArrowRight, faArrowUp } from '../../../client/icons';
 import { UserInput, KeyString } from '../../../client/input/input';
@@ -6,6 +6,8 @@ import { UserInput, KeyString } from '../../../client/input/input';
 @Component({
 	selector: 'kbd-key-mapped',
 	templateUrl: 'kbd-key-mapped.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class KbdKeyMapped {
 	@Input() inputEvent: UserInput = UserInput.NONE;

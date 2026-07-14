@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { toPalette } from '../../../common/ponyInfo';
 import { decompressPonyString } from '../../../common/compressPony';
 import { PonyTownGame } from '../../../client/game';
@@ -9,6 +9,8 @@ import { Model } from '../../services/model';
 @Component({
 	selector: 'invites-modal',
 	templateUrl: 'invites-modal.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class InvitesModal implements OnInit {
 	@Output() close = new EventEmitter();

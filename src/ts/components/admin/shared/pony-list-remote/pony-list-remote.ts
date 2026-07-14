@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faTrash, faArrowRight } from '../../../../client/icons';
@@ -12,6 +12,8 @@ import { Character } from '../../../../common/interfaces/dbInterfaces';
 	selector: 'pony-list-remote',
 	templateUrl: 'pony-list-remote.pug',
 	styleUrls: ['pony-list-remote.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PonyListRemote implements OnDestroy {
 	readonly trashIcon = faTrash;

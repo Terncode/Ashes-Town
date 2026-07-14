@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, HostListener, ViewChild, TemplateRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, ViewChild, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { AccountData, OAuthProvider } from '../../../common/interfaces/interfaces';
 import { signUpProviders, signInProviders } from '../../../client/data';
 import { getProviderIcon } from '../sign-in-box/sign-in-box';
@@ -15,6 +15,8 @@ import * as lang from './../../../client/localization/langCommon';
 	selector: 'menu-bar',
 	templateUrl: 'menu-bar.pug',
 	styleUrls: ['menu-bar.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class MenuBar {
 	readonly lang = lang;

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { chunk, debounce, remove, uniq } from 'lodash';
 import {
@@ -50,6 +50,8 @@ interface ToyObj {
 	selector: 'admin-account-details',
 	templateUrl: 'admin-account-details.pug',
 	styleUrls: ['admin-account-details.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminAccountDetails implements OnInit, OnDestroy {
 	readonly maxSlots = INVENTORY_ROW_SIZE + (INVENTORY_ROW_SIZE * getSupData(SUPPORTED_INV_ROWS, SupporterTier.SupporterTier3));

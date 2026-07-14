@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, HostListener, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { isUsingTouch } from '../../../client/data';
 import { UserInput, KeyString } from '../../../client/input/input';
@@ -21,6 +21,8 @@ type KeySelector = {
 	selector: 'keybinding-modal',
 	templateUrl: 'keybinding-modal.pug',
 	styleUrls: ['keybinding-modal.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class KeybindingModal implements OnInit {
 	lang = lang;
@@ -49,7 +51,7 @@ export class KeybindingModal implements OnInit {
 		this.adjustModal();
 		this.mappingCopy = this.game.input.keyMapper.stringify();
 	}
-	@HostListener('window:resize', ['$event'])
+	@HostListener('window:resize')
 	adjustModal() {
 		const modal = this.ref.nativeElement.parentElement!.parentElement!.parentElement!; // TODO: Find better solution
 		const s = modal.style;

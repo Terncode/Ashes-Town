@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
+import { Component, HostListener, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { flatMap, dropRightWhile, compact } from 'lodash';
@@ -94,6 +94,8 @@ function eyeSprite(e: PonyEye | undefined) {
 	selector: 'tools-animation',
 	templateUrl: 'tools-animation.pug',
 	styleUrls: ['tools-animation.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsAnimation implements OnInit, OnDestroy {
 	readonly lockIcon = faLock;
@@ -466,7 +468,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		if (this.mode === 'body') {
 			const frames = this.bodyAnimation.frames
 				.map(f => [f.duration, '[' + compressBodyFrame(f).join(', ') + ']'])
-				.map(([repeat, frame]) => repeat > 1 ? `...repeat(${repeat}, ${frame})` : frame);
+				.map(([repeat, frame]) => +repeat > 1 ? `...repeat(${repeat}, ${frame})` : frame);
 			console.log(`frames: [\n${frames.map(x => `\t${x}`).join(',\n')}\n]`);
 
 			if (this.bodyAnimation.frames.some(f => !!f.shadowFrame || !!f.shadowOffset)) {
@@ -476,7 +478,7 @@ export class ToolsAnimation implements OnInit, OnDestroy {
 		} else {
 			const frames = this.headAnimation.frames
 			.map(f => [f.duration, '[' + compressHeadFrame(f).join(', ') + ']'])
-			.map(([repeat, frame]) => repeat > 1 ? `...repeat(${repeat}, ${frame})` : frame);
+			.map(([repeat, frame]) => +repeat > 1 ? `...repeat(${repeat}, ${frame})` : frame);
 			console.log(`frames: [\n${frames.map(x => `\t${x}`).join(',\n')}\n]`);
 		}
 	}

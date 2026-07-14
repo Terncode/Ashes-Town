@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
 
@@ -6,6 +6,8 @@ import { AdminModel } from '../../../services/adminModel';
 	selector: 'auth-list-remote',
 	templateUrl: 'auth-list-remote.pug',
 	styleUrls: ['auth-list-remote.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AuthListRemote implements OnDestroy {
 	@Input() limit = 6;

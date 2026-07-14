@@ -13,6 +13,7 @@ import { useLocale } from '../../../common/localization';
 	host: {
 		'[class.empty]': '!editable && !action',
 	},
+	standalone: false,
 })
 export class ActionButton {
 	@Input() action?: ButtonAction;

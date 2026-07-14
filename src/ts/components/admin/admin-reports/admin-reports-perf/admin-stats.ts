@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../../client/popups/confirm';
 import { saveAs } from '../../../../client/saveAs';
@@ -11,6 +11,8 @@ const frameTime = SECOND; //1000 / SERVER_FPS;
 	selector: 'admin-stats',
 	templateUrl: 'admin-stats.pug',
 	styleUrls: ['admin-stats.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminStats implements OnInit, OnDestroy {
 	adminStatsEntries: [string, any][] = [];

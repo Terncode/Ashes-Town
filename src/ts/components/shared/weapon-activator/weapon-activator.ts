@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { holdWeapons } from '../../../common/weapons';
 import { gunHoldWeapons, battleSaddleWeapons as gunBattleSaddleWeapons } from '../../../common/weapons/weaponCommon';
@@ -9,6 +9,8 @@ import { MapFlags } from '../../../common/interfaces/interfaces';
 	selector: 'weapon-activator',
 	templateUrl: 'weapon-activator.pug',
 	styleUrls: ['weapon-activator.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WeaponActivator implements OnInit, OnDestroy {
 	private activatorColor = ['#00a200', '#b70016'];

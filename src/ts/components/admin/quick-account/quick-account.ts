@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { isAccountId, isModTab } from '../../../common/admin/adminUtils';
 
@@ -6,6 +6,8 @@ import { isAccountId, isModTab } from '../../../common/admin/adminUtils';
 	selector: 'quick-account',
 	templateUrl: 'quick-account.pug',
 	styleUrls: ['quick-account.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class QuickAccount {
 	constructor(private router: Router) {}

@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, OnDestroy, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
@@ -18,6 +18,8 @@ import { DedupedQueue } from '../../../common/utilClasses';
 	selector: 'player-trade-modal',
 	styleUrls: ['player-trade-modal.scss'],
 	templateUrl: 'player-trade-modal.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PlayerTradeModal implements OnInit, OnDestroy {
 	@ViewChild('inv', { static: true }) inv!: ElementRef<HTMLDivElement>;

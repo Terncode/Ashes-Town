@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Auth } from '../../../../common/interfaces/dbInterfaces';
 
 @Component({
@@ -8,6 +8,8 @@ import { Auth } from '../../../../common/interfaces/dbInterfaces';
 	host: {
 		'[class.extended]': 'extended',
 	},
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AuthList {
 	@Input() limit = 6;

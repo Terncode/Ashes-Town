@@ -1,5 +1,5 @@
 import {
-	Component, Input, ElementRef, AfterViewInit, OnDestroy, NgZone, ViewChild, OnChanges, HostListener
+	Component, Input, ElementRef, AfterViewInit, OnDestroy, NgZone, ViewChild, OnChanges, HostListener, ChangeDetectionStrategy
 } from '@angular/core';
 import { PonyInfo } from '../../../common/interfaces/interfaces';
 import { toPalette } from '../../../common/ponyInfo';
@@ -26,6 +26,8 @@ const DEFAULT_OPTIONS = defaultDrawPonyOptions();
 	selector: 'character-preview',
 	template: '<canvas class="rounded" #canvas></canvas>',
 	styles: [`:host { display: block; } canvas { width: 100%; height: 100%; }`],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class CharacterPreview implements OnDestroy, OnChanges, AfterViewInit {
 	@Input() scale = 3;

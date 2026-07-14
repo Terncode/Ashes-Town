@@ -3,6 +3,7 @@ import { RouterLinkActive } from '@angular/router';
 
 @Directive({
 	selector: '[linkCurrent]',
+	standalone: false,
 })
 export class LinkCurrent {
 	constructor(private routerLinkActive: RouterLinkActive) {

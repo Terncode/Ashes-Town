@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Entity, ObjectData } from '../../../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../../../client/game';
 import { SerializableTriggerData, TriggerGoto, TriggerType } from '../../../../../common/editorInterfaces';
@@ -15,6 +15,8 @@ function createTemplateTrigger() {
 	selector: 'edit-trigger',
 	styleUrls: ['edit-trigger.scss'],
 	templateUrl: 'edit-trigger.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class EditTrigger {
 	@Input() _trigger?: Entity;

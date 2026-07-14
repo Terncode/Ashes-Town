@@ -5,6 +5,7 @@ import { Model } from '../../services/model';
 
 @Directive({
 	selector: '[hasFeature]',
+	standalone: false,
 })
 export class HasFeature implements AfterViewInit, OnDestroy {
 	private subscriptions: Subscription[] = [];

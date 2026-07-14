@@ -4,6 +4,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 	selector: 'time-field',
 	templateUrl: 'time-field.pug',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class TimeField {
 	@Input() time: any;

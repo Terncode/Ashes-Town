@@ -17,6 +17,7 @@ const ICONS = {
 	templateUrl: 'ban-icon.pug',
 	styleUrls: ['ban-icon.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class BanIcon implements OnInit, OnDestroy, OnChanges {
 	readonly timeouts = TIMEOUTS;

@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import {
 	createButtionActionActions, createButtionHouseActions, expressionButtonAction, createButtonCommandActions,
@@ -28,6 +28,8 @@ function eyeSprite(e: PonyEye | undefined) {
 	selector: 'actions-modal',
 	templateUrl: 'actions-modal.pug',
 	styleUrls: ['actions-modal.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ActionsModal implements OnInit, OnDestroy {
 	readonly lang = lang;

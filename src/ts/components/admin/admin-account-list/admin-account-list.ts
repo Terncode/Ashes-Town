@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Account, IAccount } from '../../../common/interfaces/dbInterfaces';
 import { Subscription } from '../../../common/interfaces/interfaces';
 import { debounce } from '../../../lodash';
@@ -14,6 +14,8 @@ interface AccountMap {
 	selector: 'admin-account-list',
 	templateUrl: 'admin-account-list.pug',
 	styleUrls: ['admin-account-list.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminAccountsList implements OnInit, OnDestroy {
 	@Input() icon?: {

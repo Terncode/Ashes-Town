@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, OnInit, OnDestroy } from '@angular/core';
+import { Component, ElementRef, ViewChild, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { SECOND } from '../../../common/constants';
 import { createHtmlNodes, removeAllNodes, element } from '../../../client/htmlUtils';
@@ -9,6 +9,8 @@ import { SettingsService } from '../../../components/services/settingsService';
 	selector: 'money-text',
 	templateUrl: 'money-text.pug',
 	styleUrls: ['money-text.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class MoneyText implements OnInit, OnDestroy {
 	@ViewChild('moneyEmoji', { static: true }) moneyText!: ElementRef<HTMLHeadElement>;

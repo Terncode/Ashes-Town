@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
 import { AdminModel } from '../../services/adminModel';
@@ -6,6 +6,8 @@ import { AdminModel } from '../../services/adminModel';
 @Component({
 	selector: 'admin-origin-details',
 	templateUrl: 'admin-origin-details.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminOriginDetails implements OnInit {
 	events?: NMMEvent[];

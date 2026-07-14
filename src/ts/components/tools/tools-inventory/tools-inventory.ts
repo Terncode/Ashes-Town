@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild, OnDestroy } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { faHome } from '../../../client/icons';
 import { getInventoryItemById, inventoryItems } from '../../../common/inventory';
 import { getItemButton } from '../../../client/buttonActions';
@@ -19,6 +19,8 @@ interface Item {
 	selector: 'tools-inventory',
 	styleUrls: ['tools-inventory.scss'],
 	templateUrl: 'tools-inventory.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsInventory implements OnInit, OnDestroy {
 	readonly homeIcon = faHome;

@@ -6,6 +6,7 @@ import { faCheck } from '../../../client/icons';
 	templateUrl: 'check-box.pug',
 	styleUrls: ['check-box.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class CheckBox {
 	@Input() icon = faCheck;

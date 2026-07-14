@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PonyInfo } from '../../../common/interfaces/interfaces';
 import { toPalette, createDefaultPony, syncLockedPonyInfo } from '../../../common/ponyInfo';
 import { defaultDrawPonyOptions, PonyState } from '../../../common/ponyHelpers';
@@ -16,6 +16,8 @@ import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 @Component({
 	selector: 'tools-expressions',
 	templateUrl: 'tools-expressions.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsExpressions implements OnInit {
 	readonly homeIcon = faHome;

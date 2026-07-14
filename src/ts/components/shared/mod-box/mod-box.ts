@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, OnDestroy, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ModAction, Pony, RoleState } from '../../../common/interfaces/interfaces';
 import { TIMEOUTS, ALERT_EXPIRES, SECOND, DAY } from '../../../common/constants';
 import { Model } from '../../services/model';
@@ -7,7 +7,7 @@ import { faFlag, faStickyNote, faMicrophoneSlash, faEyeSlash,
 	faUserCog, faExclamationCircle, faLink, faCommentDots, faAlignJustify } from '../../../client/icons';
 import { StorageService } from '../../../components/services/storageService';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import * as moment from 'moment';
+import moment from 'moment';
 import { isHidden } from '../../../common/entities/entityUtils';
 import { getSignature, writeClipboard } from '../../../common/utils';
 
@@ -15,6 +15,8 @@ import { getSignature, writeClipboard } from '../../../common/utils';
 	selector: 'mod-box',
 	templateUrl: 'mod-box.pug',
 	styleUrls: ['mod-box.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ModBox implements OnDestroy {
 	private alertModalRef?: BsModalRef;

@@ -17,6 +17,7 @@ const extensions = {
 	templateUrl: 'ua-info.pug',
 	styles: [`:host { display: inline-block; }`],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class UAInfo {
 	osClass?: string;

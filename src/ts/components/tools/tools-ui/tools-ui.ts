@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone, TemplateRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, NgZone, TemplateRef, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { OFFLINE_PONY, CM_SIZE, SUPPORTER_PONY, DEFAULT_CHATLOG_OPACITY, WEEK, MAX_HEALTH } from '../../../common/constants';
 import { toPalette, getBaseFill, syncLockedPonyInfo } from '../../../common/ponyInfo';
@@ -50,6 +50,8 @@ interface RoleDesc {
 @Component({
 	selector: 'tools-ui',
 	templateUrl: 'tools-ui.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsUI implements OnInit, OnDestroy {
 	readonly homeIcon = faHome;

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
@@ -10,7 +10,9 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
   <div class="modal-body line-break popup-text">{{message}}</div>
   <div class="modal-footer">
     <button type="button" class="btn btn-primary" (click)="close()">OK</button>
-  </div>`
+  </div>`,
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AlertModalComponent {
 	public title = `${origin} says`;

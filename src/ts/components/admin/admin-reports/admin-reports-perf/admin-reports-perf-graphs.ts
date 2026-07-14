@@ -1,5 +1,5 @@
 import { AdminModel } from '../../../services/adminModel';
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from '../../../../common/interfaces/interfaces';
 import { debounce } from 'lodash';
 import { DebugArray } from '../../../../common/utilClasses';
@@ -7,6 +7,8 @@ import { DebugArray } from '../../../../common/utilClasses';
 @Component({
 	selector: 'admin-reports-perf-graphs',
 	templateUrl: 'admin-reports-perf-graphs.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminReportsPerfGraphs implements OnDestroy {
 	private sub?: Subscription;

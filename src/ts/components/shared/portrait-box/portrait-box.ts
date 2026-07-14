@@ -30,6 +30,7 @@ const state = new PonyState();
 	templateUrl: 'portrait-box.pug',
 	styleUrls: ['portrait-box.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: false,
 })
 export class PortraitBox implements AfterViewInit, OnChanges {
 	@Input() noBorder = false;

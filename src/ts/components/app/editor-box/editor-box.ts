@@ -1,4 +1,4 @@
-import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, NgZone, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { debounce, noop, uniq } from 'lodash';
 import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync, faClipboard } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
@@ -10,7 +10,7 @@ import { Entity, Engine, EngineInfo, DebugFlags, tileTypeNames, EntityTypeName, 
 import { Point } from '../../../tools/types';
 import { placeEntitiesTool } from '../../../common/entities';
 import { cloneDeep, hasFlag, includes, pushUniq, removeItem, setFlag, toFixed, writeClipboard } from '../../../common/utils';
-import * as moment from 'moment';
+import moment from 'moment';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customPrompt } from '../../../client/popups/prompt';
 import { customConfirm } from '../../../client/popups/confirm';
@@ -22,6 +22,8 @@ import { roundPositionX, roundPositionY, toScreenX, toScreenY, toWorldX, toWorld
 	selector: 'editor-box',
 	styleUrls: ['editor-box.scss'],
 	templateUrl: 'editor-box.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class EditorBox implements OnInit {
 	@ViewChild('entitiesContainer', { static: false }) entitiesScrollerRef!: ElementRef<HTMLDivElement>;

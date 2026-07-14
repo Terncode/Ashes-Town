@@ -1,5 +1,5 @@
 import { Subscription } from 'rxjs';
-import { Component, ViewChild, ElementRef, OnInit, OnDestroy, Input } from '@angular/core';
+import { Component, ViewChild, ElementRef, OnInit, OnDestroy, Input, ChangeDetectionStrategy } from '@angular/core';
 import { PonyTownGame } from '../../../client/game';
 import { faSortUp } from '../../../client/icons';
 import { StorageService } from '../../services/storageService';
@@ -8,7 +8,8 @@ import { StorageService } from '../../services/storageService';
 	selector: 'all-bars',
 	templateUrl: 'all-bars.pug',
 	styleUrls: ['all-bars.scss'],
-
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AllBars implements OnInit, OnDestroy  {
 	@ViewChild('barsContainer', { static: true }) barsContainer!: ElementRef;

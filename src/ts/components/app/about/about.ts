@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { emojis } from '../../../common/emoji';
 import { getUrl } from '../../../client/rev';
 import { CREDITS, GAMESTAFF, OGCONTRIBUTORS, Credit, GameStaff, GAMEOPERATOR, GAMEMODERATOR, PASTSTAFFGROUP, QUALITYASSURANCE, MAPDEVELOPER } from '../../../client/credits';
@@ -11,7 +11,7 @@ import { attachDebugMethod } from '../../../common/utils';
 import * as lang2 from '../../../client/localization/langSupporter';
 import * as lang from '../../../client/localization/langApp';
 import { faList, faSpinner } from '../../../generated/fa-icons';
-import * as moment from 'moment';
+import moment from 'moment';
 
 function toCredit(credit: Credit) {
 	return {
@@ -33,6 +33,8 @@ function toGameStaff(gamestaff: GameStaff) {
 	selector: 'about',
 	templateUrl: 'about.pug',
 	styleUrls: ['about.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class About {
 	readonly lang = lang;

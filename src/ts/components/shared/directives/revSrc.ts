@@ -3,6 +3,7 @@ import { getUrl } from '../../../client/rev';
 
 @Directive({
 	selector: '[revSrc]',
+	standalone: false,
 })
 export class RevSrc {
 	@HostBinding() get src() {

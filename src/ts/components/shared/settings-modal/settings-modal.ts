@@ -1,4 +1,4 @@
-import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild } from '@angular/core';
+import { Component, Output, Input, EventEmitter, OnInit, OnDestroy, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AccountSettings, AudioOnFocusLoss, AudioStereoMode, BrowserSettings,
 	GraphicsQuality, LocaleIndex, WeatherDetails } from '../../../common/interfaces/interfaces';
@@ -88,6 +88,8 @@ function createAudioObservers(vm: VolumeManager, audioEngine: AudioEngine) {
 	selector: 'settings-modal',
 	templateUrl: 'settings-modal.pug',
 	styleUrls: ['settings-modal.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SettingsModal implements OnInit, OnDestroy {
 	@ViewChild('keybindingModal', { static: true }) keybindingModal!: TemplateRef<any>;
@@ -279,6 +281,7 @@ export class SettingsModal implements OnInit, OnDestroy {
 		this.done = true;
 		this.settingsService.saveAccountSettings(this.account);
 		this.settingsService.saveBrowserSettings(this.browser);
+		this.settingsService.sync();
 		this.close.emit();
 	}
 	switchTimestamp(state?: string) {

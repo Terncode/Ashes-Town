@@ -1,10 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { faCaretSquareUp } from '../../../generated/fa-icons';
 
 @Component({
 	selector: 'spoiler',
 	templateUrl: 'spoiler.pug',
 	styleUrls: ['spoiler.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class Spoiler {
 	spoilerIcon = faCaretSquareUp;

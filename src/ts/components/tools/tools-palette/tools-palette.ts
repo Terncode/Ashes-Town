@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import * as sprites from '../../../generated/sprites';
 import { parseColor, colorToCSS } from '../../../common/color';
 import { PaletteManager, releasePalette } from '../../../graphics/paletteManager';
@@ -18,6 +18,8 @@ const defaultPalette = paletteManager.add(DEFAULT_PALETTE);
 @Component({
 	selector: 'tools-palette',
 	templateUrl: 'tools-palette.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsPalette implements OnInit {
 	readonly homeIcon = faHome;

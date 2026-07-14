@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { OriginInfoBase } from '../../../../common/interfaces/dbInterfaces';
 import { Subscription } from '../../../../common/interfaces/interfaces';
 import { AdminModel } from '../../../services/adminModel';
@@ -6,6 +6,8 @@ import { AdminModel } from '../../../services/adminModel';
 @Component({
 	selector: 'origin-list-remote',
 	templateUrl: 'origin-list-remote.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class OriginListRemote implements OnDestroy {
 	@Input() limit = 2;

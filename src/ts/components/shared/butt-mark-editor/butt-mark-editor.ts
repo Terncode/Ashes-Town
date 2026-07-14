@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { fill } from 'lodash';
 import { PonyInfo } from '../../../common/interfaces/interfaces';
 import { CM_SIZE } from '../../../common/constants';
@@ -14,6 +14,8 @@ export interface ButtMarkEditorState {
 @Component({
 	selector: 'butt-mark-editor',
 	templateUrl: 'butt-mark-editor.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ButtMarkEditor {
 	readonly lang = lang;

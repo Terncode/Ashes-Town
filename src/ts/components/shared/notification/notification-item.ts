@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { PlayerAction, Notification, NotificationFlags, EntityPlayerState } from '../../../common/interfaces/interfaces';
 import { PonyTownGame } from '../../../client/game';
 import { hasFlag, setFlag } from '../../../common/utils';
@@ -10,6 +10,8 @@ import * as lang from '../../../client/localization/langCommon';
 	selector: 'notification-item',
 	templateUrl: 'notification-item.pug',
 	styleUrls: ['notification-item.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class NotificationItem implements OnDestroy {
 	readonly lang = lang;

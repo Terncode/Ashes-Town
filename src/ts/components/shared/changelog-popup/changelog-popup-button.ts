@@ -1,4 +1,4 @@
-import { Component, OnDestroy, ViewChild, TemplateRef, OnInit } from '@angular/core';
+import { Component, OnDestroy, ViewChild, TemplateRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { Subscription } from 'rxjs';
 import { SECOND } from '../../../common/constants';
@@ -10,6 +10,8 @@ import { definedLocalization } from '../../../client/gameUtils';
 @Component({
 	selector: 'changelog-popup-button',
 	templateUrl: 'changelog-popup-button.pug',
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ChangelogPopupButton implements OnDestroy, OnInit {
 	readonly lang = lang;

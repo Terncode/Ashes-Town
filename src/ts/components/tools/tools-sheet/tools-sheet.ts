@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { compact } from 'lodash';
 import { getCols, getRows, createPsd, savePsd, drawPsd } from '../sheetExport';
 import { faHome, faSync, faFileImage } from '../../../client/icons';
@@ -12,6 +12,8 @@ import { loadAndInitSpriteSheets } from '../../../client/loadSprites';
 	selector: 'tools-sheet',
 	templateUrl: 'tools-sheet.pug',
 	styleUrls: ['tools-sheet.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsSheet implements OnInit {
 	readonly homeIcon = faHome;

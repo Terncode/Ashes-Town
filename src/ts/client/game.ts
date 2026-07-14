@@ -128,18 +128,6 @@ interface SprintActivator {
 	sprintActivated: boolean;
 }
 
-interface PlayEffectOptions {
-	duration: number;
-	strongMagnitude: number;
-	weakMagnitude: number;
-}
-// @ts-ignore
-interface GamepadVibrate extends Gamepad {
-	vibrationActuator?: {
-		playEffect: (effect: 'dual-rumble', options: PlayEffectOptions) => Promise<void>;
-	};
-}
-
 const HEARTBEATS: {time: number, d: number}[] = [
 	{time: 0, d: 100},
 	{time: 0.2,  d: 0},
@@ -2042,7 +2030,7 @@ export class PonyTownGame implements Game {
 			}
 		}
 	}
-	private async playEffect(gamepad: GamepadVibrate, duration: number) {
+	private async playEffect(gamepad: Gamepad, duration: number) {
 		return new Promise<void>(resolve => {
 			if (!gamepad.vibrationActuator)
 				return;

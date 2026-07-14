@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Point } from '../../../../common/interfaces/interfaces';
 import { faChevronRight, faChevronLeft, faChevronDown, faChevronUp } from '../../../../client/icons';
 
@@ -6,6 +6,8 @@ import { faChevronRight, faChevronLeft, faChevronDown, faChevronUp } from '../..
 	selector: 'tools-offset',
 	templateUrl: 'tools-offset.pug',
 	styleUrls: ['tools-offset.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ToolsOffset {
 	readonly rightIcon = faChevronRight;

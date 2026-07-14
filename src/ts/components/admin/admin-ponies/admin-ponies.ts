@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel } from '../../services/adminModel';
 import { faSync, faFilter, faTrash, faComment, faSpinner, faMagnifyingGlass } from '../../../client/icons';
 import { cloneDeep, delay } from '../../../common/utils';
@@ -20,6 +20,8 @@ let loading = false;
 	selector: 'admin-ponies',
 	templateUrl: 'admin-ponies.pug',
 	styleUrls: ['admin-ponies.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class AdminPonies implements OnInit {
 	readonly syncIcon = faSync;

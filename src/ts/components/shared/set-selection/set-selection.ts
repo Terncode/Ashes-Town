@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges, Directive, Optional } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, Directive, Optional, ChangeDetectionStrategy } from '@angular/core';
 import { SpriteSet, ColorExtraSets, ColorExtraSet } from '../../../common/interfaces/interfaces';
 import { definedLocalization } from '../../../client/gameUtils';
 import * as lang from '../../../client/localization/langApp';
@@ -10,6 +10,7 @@ const OUTLINES = ['Chocolate', 'SteelBlue', 'ForestGreen', 'DarkOrchid', 'darkre
 
 @Directive({
 	selector: '[setOutlineHidden]',
+	standalone: false,
 })
 export class SetOutlineHidden {
 	@Input() setOutlineHidden = false;
@@ -19,6 +20,8 @@ export class SetOutlineHidden {
 	selector: 'set-selection',
 	templateUrl: 'set-selection.pug',
 	styleUrls: ['set-selection.scss'],
+	standalone: false,
+	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SetSelection implements OnChanges {
 	readonly lang = lang;
