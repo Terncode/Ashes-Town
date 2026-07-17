@@ -152,13 +152,12 @@ export function createIndex(assetsPath: string, adminAssetsPath: string) {
 		};
 		if (DEVELOPMENT) {
 			const address = config.local.split(':')[0];
-			const webpackPort = '8091';
+			const clientPort = '8091';
 			if (true) { // DEV LOADER
 				loader = loader.replace('bootloader.js', 'dev-bootloader.js');
 			}
-			//loader = `http://${address}:${webpackPort}${loader}`;
-			loaderData.scripts.push({src: `http://${address}:${webpackPort}/assets/scripts/vendor.js`, size: 0});
-			loaderData.scripts.push({src: `http://${address}:${webpackPort}${script.src.replace('/adm/', '/')}`, size: 0});
+			//loader = `http://${address}:${clientPort}${loader}`;
+			loaderData.scripts.push({src: `http://${address}:${clientPort}${script.src.replace('/adm/', '/')}`, size: 0});
 			loaderData.length += loaderData.scripts.length;
 		} else {
 			loaderData.scripts.push(script);

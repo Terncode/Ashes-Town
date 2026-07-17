@@ -1,4 +1,4 @@
 # Linux kde konsole tabs
 title: tsc;; command: npm run ts-watch
-title: webpack;; command: npm run wds
+title: client;; command: npm run wds
 title: server;; command: npm run dev

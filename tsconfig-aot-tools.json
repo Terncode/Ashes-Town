@@ -1,13 +1,13 @@
 {
 	"extends": "./tsconfig.json",
 	"compilerOptions": {
-		"target": "es5",
-		"module": "es2015",
-		"baseUrl": ".",
+		"target": "es2022",
+		"module": "es2022",
+		"moduleResolution": "bundler",
 		"preserveConstEnums": false,
-    	"paths": {
-			"lodash": ["src/ts/lodash.ts"]
-    	}
+		"paths": {
+			"lodash": ["./src/ts/lodash.ts"]
+		}
 	},
 	"files": [
 		"src/ts/bootstrap-tools.ts"

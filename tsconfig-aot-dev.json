@@ -1,0 +1,8 @@
+{
+	"extends": "./tsconfig-aot.json",
+	"files": [
+		"src/ts/bootstrap.ts",
+		"src/ts/bootstrap-admin.ts",
+		"src/ts/bootstrap-tools.ts"
+	]
+}

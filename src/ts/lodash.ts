@@ -112,7 +112,7 @@ export const last = require('lodash/last');
 export const toPairs: <T>(object?: Dictionary<T> | NumericDictionary<T>) => [string, T][] = require('lodash/toPairs');
 export const groupBy: <T>(collection: List<T> | null | undefined, iteratee?: ValueIteratee<T>) => Dictionary<T[]> =
 	require('lodash/groupBy');
-export const isUndefined: (value: any) => boolean = require('lodash.isundefined');
-export const chunk: <T>(array: List<T> | null | undefined, size?: number) => T[][] = require('lodash.chunk');
-export const throttle: <T extends (...args: any) => any>(func: T, wait?: number, options?: ThrottleSettings) => DebouncedFunc<T> = require('lodash.throttle');
-export const defaults: <TObject, TSource>(object: TObject, source: TSource) => TSource & TObject = require('lodash.defaults');
+export const isUndefined: (value: any) => boolean = require('lodash/isUndefined');
+export const chunk: <T>(array: List<T> | null | undefined, size?: number) => T[][] = require('lodash/chunk');
+export const throttle: <T extends (...args: any) => any>(func: T, wait?: number, options?: ThrottleSettings) => DebouncedFunc<T> = require('lodash/throttle');
+export const defaults: <TObject, TSource>(object: TObject, source: TSource) => TSource & TObject = require('lodash/defaults');

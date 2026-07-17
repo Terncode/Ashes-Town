@@ -57,7 +57,6 @@ export interface AppArgs {
 	superadmin?: string;
 	users?: boolean;
 	tools?: boolean;
-	webpack?: boolean;
 	local?: boolean;
 	nocleanup?: boolean;
 }
