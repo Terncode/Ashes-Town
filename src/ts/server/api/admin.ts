@@ -317,7 +317,7 @@ export async function clearSessions(accountId: string) {
 		}
 	});
 
-	await Session.deleteOne({ _id: { $in: clearIds } }).exec();
+	await Session.deleteMany({ _id: { $in: clearIds } }).exec();
 }
 
 export async function updateOrigin(update: UpdateOrigin) {

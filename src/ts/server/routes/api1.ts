@@ -1,4 +1,5 @@
 import { Router, Request } from 'express';
+import { logger } from '../logger';
 import { Account, findAllCharacters, findAllVisibleAuths } from '../db';
 import { offline, hash, handleJSON, limit, notFound } from '../requestUtils';
 import { createEntityMapper, createGetAccountData } from '../api/account';
@@ -53,7 +54,7 @@ export default function (server: ServerConfig, settings: Settings) {
 					(lastBrowserId && account.lastBrowserId !== lastBrowserId)) {
 					account.lastUserAgent = lastUserAgent;
 					account.lastBrowserId = lastBrowserId;
-					Account.updateOne({ _id: account._id }, { lastUserAgent, lastBrowserId });
+					Account.updateOne({ _id: account._id }, { lastUserAgent, lastBrowserId }).exec().catch(logger.error);
 				}
 
 				return await getAccountData(req, account);
