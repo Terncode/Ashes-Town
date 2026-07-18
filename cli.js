@@ -9,7 +9,7 @@ const db = require('./src/scripts/server/db');
 const { get } = require('lodash');
 const config = require('./src/scripts/server/config').config;
 
-const argv = require('yargs')
+const argv = require('yargs')(process.argv.slice(2))
 	.option('addrole', { type: 'array' })
 	.option('removerole', { type: 'array' })
 	.option('removeheld', { type: 'array'}).argv;
@@ -106,74 +106,68 @@ function generatePonyStats() {
 	}
 }
 
-function fixCharacterStates() {
+async function fixCharacterStates() {
 	const config = require('./config.json');
 
-	db.Character.countDocuments({ state: { $exists: true } }, (err, total) => {
-		let migrated = 0;
-		let updating = 0;
-		let done = false;
+	const total = await db.Character.countDocuments({ state: { $exists: true } }).exec();
+	let migrated = 0;
+	let updating = 0;
+	let done = false;
 
-		if (err) {
-			console.error(err);
-			process.exit();
-		}
+	console.log('started', total);
 
-		console.log('started', total);
+	iterate(db.Character.find({ state: { $exists: true } }, '_id name state'), doc => {
+		const before = doc.state;
+		const after = {};
 
-		iterate(db.Character.find({ state: { $exists: true } }, '_id name state'), doc => {
-			const before = doc.state;
-			const after = {};
+		for (const { id, name } of config.servers) {
+			const state = _.clone(before[name]);
 
-			for (const { id, name } of config.servers) {
-				const state = _.clone(before[name]);
-
-				if (state) {
-					if (!state.hold) {
-						delete state.hold;
-					}
-
-					if (!state.map) {
-						delete state.map;
-					}
-
-					const flags = (state.right ? 1 : 0) | (state.extra ? 2 : 0);
-					delete state.right;
-					delete state.extra;
-
-					if (flags) {
-						state.flags = flags;
-					}
-
-					after[id] = state;
+			if (state) {
+				if (!state.hold) {
+					delete state.hold;
 				}
 
-				if (before[id]) {
-					after[id] = _.clone(before[id]);
+				if (!state.map) {
+					delete state.map;
 				}
+
+				const flags = (state.right ? 1 : 0) | (state.extra ? 2 : 0);
+				delete state.right;
+				delete state.extra;
+
+				if (flags) {
+					state.flags = flags;
+				}
+
+				after[id] = state;
 			}
 
-			updating++;
-			db.Character.update({ _id: doc._id }, { state: after }, e => {
-				migrated++;
-				updating--;
+			if (before[id]) {
+				after[id] = _.clone(before[id]);
+			}
+		}
 
-				if (e) {
-					console.error(e);
-				}
+		updating++;
+		db.Character.updateOne({ _id: doc._id }, { state: after }).exec().then(() => undefined, e => e).then(e => {
+			migrated++;
+			updating--;
 
-				if ((migrated % 10000) === 0) {
-					console.log('migrated', migrated, 'of', total);
-				}
+			if (e) {
+				console.error(e);
+			}
 
-				if (done && updating === 0) {
-					console.log('ALL DONE');
-				}
-			});
-		}, () => {
-			done = true;
-			console.log('done iterating');
+			if ((migrated % 10000) === 0) {
+				console.log('migrated', migrated, 'of', total);
+			}
+
+			if (done && updating === 0) {
+				console.log('ALL DONE');
+			}
 		});
+	}, () => {
+		done = true;
+		console.log('done iterating');
 	});
 }
 
@@ -199,7 +193,7 @@ async function updateCharacterPositions() {
 			}
 
 			if (changed) {
-				db.Character.updateOne({ _id: doc._id }, { state }, () => {
+				db.Character.updateOne({ _id: doc._id }, { state }).exec().catch(e => console.error(e)).then(() => {
 					done++;
 
 					if ((done % 10000) === 0) {
@@ -268,6 +262,7 @@ function settingsStats() {
 
 async function clearOrphanedIgnores() {
 	const ids = new Set();
+	const updates = [];
 	let removed = 0;
 
 	iterate(db.Account.find({}, '_id').lean(), doc => ids.add(doc._id.toString()), () => {
@@ -284,9 +279,11 @@ async function clearOrphanedIgnores() {
 
 			if (remove.length) {
 				removed += remove.length;
-				db.Account.updateOne({ _id: doc._id }, { $pull: { ignores: remove } }, err => console.log(err || 'removed'));
+				updates.push(db.Account.updateOne({ _id: doc._id }, { $pull: { ignores: { $in: remove } } }).exec()
+					.then(() => console.log('removed'), err => console.error(err)));
 			}
-		}, () => {
+		}, async () => {
+			await Promise.all(updates);
 			console.log('done, removed: ', removed);
 			process.exit();
 		});
@@ -574,111 +571,105 @@ async function removeHeldItem(entityName, capsRefund) {
 		process.exit(1);
 	}
 
-	db.Character.countDocuments({ state: { $exists: true } }, (err, total) => {
-		let migrated = 0;
-		let updating = 0;
-		let done = false;
+	const total = await db.Character.countDocuments({ state: { $exists: true } }).exec();
+	let migrated = 0;
+	let updating = 0;
+	let done = false;
 
-		if (err) {
-			console.error(err);
-			process.exit();
+	console.log('started', total);
+	const capsToUpdate = {};
+
+	const refoundAccounts = async () => {
+		let totalAccountsUpdate = 0;
+		let totalCaps = 0;
+		const accountsIds = Object.keys(capsToUpdate);
+		console.log(`Refunding ${accountsIds.length} accounts`);
+		for (const id of accountsIds) {
+			try {
+				const dbAccount = await db.Account.findOne({ _id: id});
+				if (!dbAccount) {
+					throw new Error('Account does not exist!');
+				}
+
+				if (dbAccount && dbAccount.state && dbAccount.state.caps && typeof dbAccount.state.caps === 'number') {
+					totalCaps += capsToUpdate[id];
+					totalAccountsUpdate++;
+					dbAccount.state.caps += capsToUpdate[id];
+					await db.Account.updateOne({ _id: dbAccount._id }, {state: dbAccount.state}).exec();
+				}
+			} catch (error) {
+				console.error(error);
+			}
+		}
+		console.log(`Done refund ${totalCaps} caps to ${totalAccountsUpdate} accounts`);
+		process.exit(0);
+	};
+
+	iterate(db.Character.find({ state: { $exists: true } }, '_id account name state'), doc => {
+		const state = doc.state;
+		const keys = Object.keys(state);
+		const account = doc.account.toString();
+		let shouldUpdate = false;
+
+		for (const key of keys) {
+			if (state[key] && state[key].hold === entityName) {
+				delete state[key].hold;
+
+				if (refundMoney) {
+					if (!capsToUpdate[account]) {
+						capsToUpdate[account] = 0;
+					}
+					capsToUpdate[account] += refundMoney;
+				}
+				shouldUpdate = true;
+			}
+		}
+		updating++;
+		if (!shouldUpdate) {
+			migrated++;
+			updating--;
+			if ((migrated % 10000) === 0) {
+				console.log('progress', migrated, 'of', total);
+			}
+
+			if (done && updating === 0) {
+				if (!refundMoney)	{
+					console.log('All done');
+					process.exit(0);
+				} else {
+					refoundAccounts();
+				}
+			}
+			return;
 		}
 
-		console.log('started', total);
-		const capsToUpdate = {};
+		db.Character.updateOne({ _id: doc._id }, { state }).exec().then(() => undefined, e => e).then(e => {
+			migrated++;
+			updating--;
 
-		const refoundAccounts = async () => {
-			let totalAccountsUpdate = 0;
-			let totalCaps = 0;
-			const accountsIds = Object.keys(capsToUpdate);
-			console.log(`Refunding ${accountsIds.length} accounts`);
-			for (const id of accountsIds) {
-				try {
-					const dbAccount = await db.Account.findOne({ _id: id});
-					if (!dbAccount) {
-						throw new Error('Account does not exist!');
-					}
-
-					if (dbAccount && dbAccount.state && dbAccount.state.caps && typeof dbAccount.state.caps === 'number') {
-						totalCaps += capsToUpdate[id];
-						totalAccountsUpdate++;
-						dbAccount.state.caps += capsToUpdate[id];
-						await db.Account.updateOne({ _id: dbAccount._id }, {state: dbAccount.state}).exec();
-					}
-				} catch (error) {
-					console.error(error);
-				}
-			}
-			console.log(`Done refund ${totalCaps} caps to ${totalAccountsUpdate} accounts`);
-			process.exit(0);
-		};
-
-		iterate(db.Character.find({ state: { $exists: true } }, '_id account name state'), doc => {
-			const state = doc.state;
-			const keys = Object.keys(state);
-			const account = doc.account.toString();
-			let shouldUpdate = false;
-
-			for (const key of keys) {
-				if (state[key] && state[key].hold === entityName) {
-					delete state[key].hold;
-
-					if (refundMoney) {
-						if (!capsToUpdate[account]) {
-							capsToUpdate[account] = 0;
-						}
-						capsToUpdate[account] += refundMoney;
-					}
-					shouldUpdate = true;
-				}
-			}
-			updating++;
-			if (!shouldUpdate) {
-				migrated++;
-				updating--;
-				if ((migrated % 10000) === 0) {
-					console.log('progress', migrated, 'of', total);
-				}
-
-				if (done && updating === 0) {
-					if (!refundMoney)	{
-						console.log('All done');
-						process.exit(0);
-					} else {
-						refoundAccounts();
-					}
-				}
-				return;
+			if (e) {
+				console.error(e);
 			}
 
-			db.Character.updateOne({ _id: doc._id }, { state }, e => {
-				migrated++;
-				updating--;
+			if ((migrated % 10000) === 0) {
+				console.log('progress', migrated, 'of', total);
+			}
 
-				if (e) {
-					console.error(e);
+			if (done && updating === 0) {
+				if (!refundMoney)	{
+					console.log('All done');
+					process.exit(0);
+				} else {
+					refoundAccounts();
 				}
-
-				if ((migrated % 10000) === 0) {
-					console.log('progress', migrated, 'of', total);
-				}
-
-				if (done && updating === 0) {
-					if (!refundMoney)	{
-						console.log('All done');
-						process.exit(0);
-					} else {
-						refoundAccounts();
-					}
-				}
-			});
-		}, () => {
-			done = true;
-			console.log('done iterating');
-			if (updating === 0) {
-				refoundAccounts();
 			}
 		});
+	}, () => {
+		done = true;
+		console.log('done iterating');
+		if (updating === 0) {
+			refoundAccounts();
+		}
 	});
 }
 
