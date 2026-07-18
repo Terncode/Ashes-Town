@@ -1,4 +1,4 @@
-import 'source-map-support';
+import 'source-map-support/register.js';
 
 import fs from 'fs';
 import audioSprite from 'audiosprite';
@@ -8,12 +8,11 @@ import _ from 'lodash';
 import gulpif from 'gulp-if';
 import rev from 'gulp-rev';
 import gulpSass from 'gulp-sass';
-import dartSass from 'sass';
-import shell from 'gulp-shell';
-import cssnano from 'gulp-cssnano';
+import * as sassEmbedded from 'sass-embedded';
+import postcss from 'gulp-postcss';
+import cssnano from 'cssnano';
+import autoprefixer from 'autoprefixer';
 import imagemin from 'gulp-imagemin';
-import autoprefixer from 'gulp-autoprefixer';
-import liveServer from 'gulp-live-server';
 import sizereport from 'gulp-sizereport';
 import { deleteAsync, deleteSync } from 'del';
 import os from 'os';
@@ -26,12 +25,12 @@ const readJson = path => JSON.parse(fs.readFileSync(path, 'utf-8'));
 const config = readJson('./config.json');
 
 const spawn = childProcess.spawn;
-const argv = yargs(hideBin(process.argv)).argv;
+const argv = yargs(hideBin(process.argv)).parseSync();
 
 const stamp = Math.floor(Math.random() * 0xffffffff);
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
 const HASH = _.range(0, 10).map(() => chars[Math.floor(Math.random() * chars.length)]).join('');
-const sass = gulpSass(dartSass);
+const sass = gulpSass(sassEmbedded);
 
 let development = true;
 let event = false;
@@ -43,9 +42,9 @@ function splitName(string) {
 }
 
 const runAsync = (command, args) => new Promise((resolve, reject) => {
-	const proc = spawn(command, args, { shell: true	})
+	const proc = spawn(command, args)
 		.on('error', reject)
-		.on('exit', resolve);
+		.on('exit', code => code ? reject(new Error(`${command} ${args.join(' ')} exited with code ${code}`)) : resolve());
 
 	proc.stdout.pipe(process.stdout);
 	proc.stderr.pipe(process.stderr);
@@ -102,10 +101,10 @@ const clearnAdmin = () => deleteAsync([
 
 const buildSprites = () => Promise.resolve() // del(['tools/output/images/*'])
 	.then(() => runAsync('node', ['src/scripts/tools/create-sprites.js']))
-	.then(() => gulp.src('tools/output/images/*')
+	.then(() => gulp.src('tools/output/images/*', { encoding: false })
 		.pipe(gulpif(!argv.fast, imagemin()))
 		.pipe(gulp.dest('assets/images')))
-	.then(() => gulp.src('tools/output/maps/**/*')
+	.then(() => gulp.src('tools/output/maps/**/*', { encoding: false })
 		.pipe(gulp.dest('assets/maps')));
 
 
@@ -315,24 +314,30 @@ const assetsRev = cb => {
 	fs.writeFile('src/ts/generated/rev.ts', lintCode(code), 'utf8', cb);
 };
 
-const assetsCopy = () => gulp.src(['assets/**/*','!assets/maps/**/*'])
+const assetsCopy = () => gulp.src(['assets/**/*', '!assets/maps/**/*'], { encoding: false })
 	.pipe(gulpif(!argv.fast, imagemin()))
 	.pipe(rev())
 	.pipe(gulp.dest('build/assets'))
 	.pipe(rev.manifest())
 	.pipe(gulp.dest('build'));
 
-const copyMaps = () =>  gulp.src('assets/maps/**/*')
+const copyMaps = () =>  gulp.src('assets/maps/**/*', { encoding: false })
 	.pipe(gulp.dest('build/assets/maps'));
 
 
 function buildSass(name, src, dest) {
-	const result = () => gulp.src([src], { base: 'src' })
+	const result = () => gulp.src([src], { base: 'src', encoding: false })
 		.pipe(sass({
-			includePaths: ['src/styles/'],
+			loadPaths: ['src/styles/'],
+			quietDeps: true,
+			silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function', 'slash-div'],
 		}).on('error', sass.logError))
-		.pipe(autoprefixer('last 2 versions'))
-		.pipe(gulpif(!development, cssnano({ discardComments: { removeAll: true } })))
+		.pipe(postcss(() => ({
+			plugins: [
+				autoprefixer({ overrideBrowserslist: ['last 2 versions'] }),
+				...(development ? [] : [cssnano({ preset: ['default', { discardComments: { removeAll: true } }] })]),
+			],
+		})))
 		.pipe(gulpif(!development, rev()))
 		.pipe(gulp.dest(dest));
 	result.displayName = `sass (${name})`;
@@ -343,7 +348,7 @@ const sassMain = buildSass('main', 'src/styles/style.scss', 'build/assets');
 const sassInline = buildSass('inline', 'src/styles/style-inline.scss', 'build/assets');
 const sassTools = buildSass('tools', 'src/styles/style-tools.scss', 'build/assets');
 const sassAdmin = buildSass('admin', 'src/styles/style-admin.scss', 'build/assets-admin');
-const sassTasks = gulp.series(sassMain, sassInline, sassTools, sassAdmin);
+const sassTasks = gulp.parallel(sassMain, sassInline, sassTools, sassAdmin);
 
 const ts = npmScript('ts');
 
@@ -356,15 +361,16 @@ const size = () => gulp.src([
 ]).pipe(sizereport({ gzip: true, total: true }));
 
 
-const music = () => gulp.src(path.join(config.assetsPath, 'assets/music/*.wav'), { read: false })
-	.pipe(shell([
-		'ffmpeg -y -i "<%= file.path %>" -acodec libmp3lame "<%= out(file.path, ".mp3") %>"',
-		'ffmpeg -y -i "<%= file.path %>" -acodec libvorbis "<%= out(file.path, ".webm") %>"',
-	], {
-		templateData: {
-			out: (file, ext) => path.join('assets', 'music', path.basename(file, '.wav') + ext),
-		}
-	}));
+const music = async () => {
+	const dir = path.join(config.assetsPath, 'assets', 'music');
+	const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(file => file.endsWith('.wav')) : [];
+
+	for (const file of files) {
+		const out = ext => path.join('assets', 'music', path.basename(file, '.wav') + ext);
+		await runAsync('ffmpeg', ['-y', '-i', path.join(dir, file), '-acodec', 'libmp3lame', out('.mp3')]);
+		await runAsync('ffmpeg', ['-y', '-i', path.join(dir, file), '-acodec', 'libvorbis', out('.webm')]);
+	}
+};
 
 const sounds = cb => {
 	const audioPath = path.join('assets-source', 'audio');
@@ -495,20 +501,31 @@ function writeAudioFiles(soundsJson) {
 const serverDev = cb => {
 	if (!argv.noserver) {
 		const serverPath = path.join('src', 'scripts', 'server', 'server.js');
-		const options = { env: { NODE_OPTIONS: '--inspect' } };
-		const commonArgs = [serverPath, '--inspect', '--color', '--beta', '--admin', ...(event ? ['--event'] : [])];
-		const server = argv.adm ?
-			liveServer([...commonArgs, '--adm'], options) :
-			liveServer([...commonArgs, '--login', '--game', '--tools'], options);
-		server.start();
+		const commonArgs = [serverPath, '--color', '--beta', '--admin', ...(event ? ['--event'] : [])];
+		const args = argv.adm ? [...commonArgs, '--adm'] : [...commonArgs, '--login', '--game', '--tools'];
+		let server;
 
-		const restart = cb => {
-			server.start();
-			cb();
+		const start = () => {
+			server = spawn(process.execPath, ['--inspect', ...args], { stdio: 'inherit' });
 		};
 
-		gulp.watch(['build/**/*.css']).on('change', path => server.notify({ path }));
-		gulp.watch(['build/**/*.js']).on('change', path => server.notify({ path }));
+		const restart = cb => {
+			if (server.exitCode === null && server.signalCode === null) {
+				server.once('exit', () => {
+					start();
+					cb();
+				});
+				server.kill();
+			} else {
+				start();
+				cb();
+			}
+		};
+
+		start();
+		process.on('exit', () => server.kill());
+		['SIGINT', 'SIGTERM'].forEach(signal => process.on(signal, () => process.exit()));
+
 		gulp.watch([
 			'src/scripts/common/**/*.js',
 			'src/scripts/generated/**/*.js',
@@ -521,66 +538,9 @@ const serverDev = cb => {
 	cb();
 };
 
-let webpackScript = 'webpack-prod';
-const webpackArgs = ['--'];
-
-if (argv.debug) {
-	webpackScript = 'webpack-debug';
-}
-
-if (argv.main) {
-	webpackScript = 'webpack-main';
-}
-
-if (argv.tools) {
-	webpackArgs.push('--env tools');
-}
-
-if (argv.beta) {
-	webpackArgs.push('--env beta');
-}
-
-if (argv.timing) {
-	webpackArgs.push('--env timing');
-}
-
-if (argv.event) {
-	webpackArgs.push('--env event');
-}
-
-let rspackScript = 'rspack-prod';
-const rspackArgs = ['--'];
-
-if (argv.debug) {
-	rspackScript = 'webpack-debug';
-}
-
-if (argv.main) {
-	rspackScript = 'webpack-main';
-}
-
-if (argv.tools) {
-	rspackArgs.push('--tools');
-}
-
-if (argv.beta) {
-	rspackArgs.push('--env beta');
-}
-
-if (argv.beta) {
-	rspackArgs.push('--env beta');
-}
-
-if (argv.timing) {
-	webpackArgs.push('--env timing');
-	//webpackArgs.push('timing');
-}
-
-const webpackProd = npmScript(webpackScript, webpackArgs);
-const webpackAdmin = npmScript('webpack-admin');
-
-const rspackProd = npmScript(rspackScript, rspackArgs);
-const rspackAdmin = npmScript('rspack-admin');
+const clientArgs = ['debug', 'main', 'tools', 'beta', 'timing', 'event'].filter(arg => argv[arg]).map(arg => `--${arg}`);
+const clientProd = npmScript('client', ['--', ...clientArgs]);
+const clientAdmin = npmScript('client-admin');
 const sw = npmScript('sw');
 
 const assets = gulp.series(assetsCopy, assetsRev, copyMaps);
@@ -628,17 +588,16 @@ const patchWebWorkerTask = cb => {
 const empty = cb => cb();
 const tsTools = gulp.series(npmScript('ts-tools'));
 const spritesTask = argv.sprites ? buildSprites : empty;
-const buildSpritesTask = gulp.series(tsTools, buildSprites);
+const missingSounds = cb => fs.existsSync(path.join('src', 'ts', 'generated', 'audioFiles.ts')) ? cb() : sounds(cb);
+const buildSpritesTask = gulp.series(missingSounds, tsTools, buildSprites);
 
-const buildTask = gulp.series(clean, setProd, common, ts, webpackProd, sw, size);
-const buildTaskNew = gulp.series(clean, setProd, common, ts, rspackProd, sw, size);
-const adminTask = gulp.series(clearnAdmin, setProd, sassAdmin, ts, webpackAdmin);
+const buildTask = gulp.series(clean, setProd, common, gulp.parallel(ts, clientProd), sw, size);
+const adminTask = gulp.series(clearnAdmin, setProd, sassAdmin, ts, clientAdmin);
 const devTask = gulp.series(clean, spritesTask, common, gulp.parallel(serverDev, watch, watchTools));
 
 export const audio = gulp.series(music, sounds);
 export const admin = adminTask;
 export const build = buildTask;
-export const buildNew = buildTaskNew;
 export const dev = devTask;
 export const eventdev = () => {
 	event = true;
