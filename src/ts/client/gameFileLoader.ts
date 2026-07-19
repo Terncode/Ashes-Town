@@ -37,7 +37,9 @@ export function registerLoader<T>(
 	loaders.push(loader);
 }
 
-if (false && DEVELOPMENT) {
+const SIMULATE_LOADERS = false;
+
+if (DEVELOPMENT && SIMULATE_LOADERS) {
 	const createDevLoader = (name: string,key: string, canSkip: boolean) => {
 		registerLoader(name, key as any, canSkip, (async cb => {
 			for (let i = 0; i < 100; i++) {

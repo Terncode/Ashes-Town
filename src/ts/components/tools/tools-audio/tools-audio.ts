@@ -254,11 +254,11 @@ export class ToolsAudio implements OnInit {
 				if (!this.cachedSounds[i]) {
 					this.cachedSounds[i] = sounds[i];
 				} 
-				if (this.cachedSounds[i].name != sounds[i].name) {
-					this.cachedSounds[i].name == sounds[i].name
+				if (this.cachedSounds[i].name !== sounds[i].name) {
+					this.cachedSounds[i].name = sounds[i].name;
 				}
-				if (this.cachedSounds[i].sound != sounds[i].sound) {
-					this.cachedSounds[i].sound == sounds[i].sound;
+				if (this.cachedSounds[i].sound !== sounds[i].sound) {
+					this.cachedSounds[i].sound = sounds[i].sound;
 				}
 			}
 
