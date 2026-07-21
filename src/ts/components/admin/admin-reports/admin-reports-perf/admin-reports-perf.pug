@@ -8,16 +8,16 @@ div(style="position: relative;")
 				| Fit zoom
 			button.btn.btn-default((click)="fullFrameZoom()")
 				| Full frame
-		button.btn.btn-default.ml-1(*ngIf="loaded" (click)="load(server)")
+		button.btn.btn-default.ms-1(*ngIf="loaded" (click)="load(server)")
 			| Refresh
-		button.btn.btn-default.ml-1(*ngIf="loaded" (click)="disable()")
+		button.btn.btn-default.ms-1(*ngIf="loaded" (click)="disable()")
 			| Disable
-		button.btn.btn-default.ml-1(*ngIf="!loaded && server" (click)="enable()")
+		button.btn.btn-default.ms-1(*ngIf="!loaded && server" (click)="enable()")
 			| Enable
-		.btn-group.dropdown.ml-1(dropdown)
+		.btn-group.dropdown.ms-1(dropdown)
 			button.btn.btn-default.dropdown-toggle(dropdownToggle)
 				| Select
-			.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+			.dropdown-menu.dropdown-menu-end(*dropdownMenu)
 				button.dropdown-item(*ngFor="let s of servers" (click)="load(s)")
 					| {{s}}
 
@@ -26,99 +26,99 @@ div(style="position: relative;")
 		div(#tooltip style="display: none; position: absolute; left: 0; top: 0; padding: 2px 6px; background: #111; border-radius: 2px; font-size: 12px; white-space: pre; pointer-events: none;")
 			
 		p
-		.float-right.text-muted
+		.float-end.text-muted
 			div samples: {{timings.length}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div sampling: {{worldPerfStats.isSamplingEnabled}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div avg update: {{worldPerfStats.avgUpdateTime.toFixed(2)}}
 
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div last update: {{worldPerfStats.lastUpdateTime.toFixed(2)}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div max update: {{worldPerfStats.maxUpdateTime.toFixed(2)}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div min update: {{worldPerfStats.minUpdateTime.toFixed(2)}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div moving entities: {{worldPerfStats.movingEntities}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div controllers: {{worldPerfStats.controllersCount}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div regions: {{worldPerfStats.regionsCount}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div maps: {{worldPerfStats.mapsCount}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div clients: {{worldPerfStats.clients}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div clients with adds: {{worldPerfStats.clientsWithAdds}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div clients with updates: {{worldPerfStats.clientsWithUpdates}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div clients with says: {{worldPerfStats.clientsWithSays}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div total says: {{worldPerfStats.totalSays}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div client queue: {{worldPerfStats.clientQueue}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div client sent: {{(worldPerfStats.sent / 1024).toFixed(2) + 'kb'}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div client received: {{(worldPerfStats.received / 1024).toFixed(2) + 'kb'}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div client sent packets: {{worldPerfStats.sentPackets}}
 				
 		br
-		.float-right.text-muted
+		.float-end.text-muted
 			div client received packets: {{worldPerfStats.receivedPackets}}
 
 		table.table.table-sm(style="position: relative; bottom : 410px; font-size: small; width: 1000px;")
 			thead
 				tr
-					th.text-right Self Time
-					th.text-right Self %
-					th.text-right Total %
-					th.text-right Count
+					th.text-end Self Time
+					th.text-end Self %
+					th.text-end Total %
+					th.text-end Count
 					th Name
 			tbody.font-monospace
 				tr(*ngFor="let l of listing")
-					td.text-right {{l.selfTime.toFixed(2)}} ms
-					td.text-right.text-muted {{l.selfPercent.toFixed(2)}} %
-					td.text-right.text-muted {{l.totalPercent.toFixed(2)}} %
-					td.text-right.text-muted {{l.count}}
+					td.text-end {{l.selfTime.toFixed(2)}} ms
+					td.text-end.text-muted {{l.selfPercent.toFixed(2)}} %
+					td.text-end.text-muted {{l.totalPercent.toFixed(2)}} %
+					td.text-end.text-muted {{l.count}}
 					td {{l.name}}
 
 	admin-reports-perf-graphs

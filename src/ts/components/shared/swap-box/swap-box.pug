@@ -2,6 +2,6 @@
 	button.game-button.dropdown-toggle.no-arrow(dropdownToggle [title]="getLang(lang.lSwap)")
 		fa-icon([icon]="swapIcon" [fixedWidth]="true")
 		fa-icon.timer-icon([icon]="timerIcon" [style.display]="timeout ? 'block' : 'none'")
-	.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+	.dropdown-menu.dropdown-menu-end(*dropdownMenu)
 		portrait-box([hidden]="!previewInfo" [pony]="previewInfo" size="medium" style="position: absolute; top: 5px; left: -80px;")
 		character-list.custom-small-scroll((selectCharacter)="swapPony($event)" (close)="dropdown.close()" (previewCharacter)="preview($event)" [inGame]="true")

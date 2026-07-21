@@ -1,5 +1,5 @@
 ng-template(#searchTooltip)
-	.text-left.help-tooltip
+	.text-start.help-tooltip
 		div: em search by:
 		div exact:&lt;name&gt; #[em - exact pony name]
 		div orphan #[em - list orphaned ponies]
@@ -25,16 +25,16 @@ ng-template(#searchTooltip)
 		button.btn(btnRadio="-lastUsed" [btnHighlight]="orderBy === '-lastUsed'" [disabled]="loading")
 			| last used
 
-	.pl-1([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="width: 280px;")
+	.ps-1([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="width: 280px;")
 		small.text-muted
-			fa-icon.mr-1([icon]="filterIcon")
+			fa-icon.me-1([icon]="filterIcon")
 			| filters
 
 .d-block.d-sm-flex.justify-content-end
-	.table-loader.text-muted.flex-grow-1.text-left(*ngIf="loading")
-		fa-icon.mr-1([icon]="spinnerIcon" animation="spin")
+	.table-loader.text-muted.flex-grow-1.text-start(*ngIf="loading")
+		fa-icon.me-1([icon]="spinnerIcon" animation="spin")
 		| Loading...
-	strong.text-muted.mr-3(style="margin-top: 6px")
+	strong.text-muted.me-3(style="margin-top: 6px")
 		| {{totalItems > 900000000 ? '---' : totalItems}}
 	pagination(
 		[disabled]="loading"
@@ -64,7 +64,7 @@ table.table.table-fixed.table-striped.table-hover.table-sm
 			td(style="width: 80px;")
 				button.btn.btn-xs.btn-danger((click)="remove(i)" title="Remove pony")
 					fa-icon([icon]="trashIcon" [fixedWidth]="true")
-				button.btn.btn-xs.btn-default.ml-1(
+				button.btn.btn-xs.btn-default.ms-1(
 					(click)="$event.shiftKey ? chatLog.add(accountInfo.account) : chatLog.show(accountInfo.account)" title="Show chat")
 					fa-icon([icon]="commentIcon" [fixedWidth]="true")
 

@@ -3,7 +3,7 @@ ng-template(#eventClearModal)
 		event-clear-modal((close)="hideModal()" (keydown)="$event.stopPropagation()")
 
 ng-template(#searchTooltip)
-	.text-left.help-tooltip
+	.text-start.help-tooltip
 		div: em search by:
 		div reporter:&lt;account_id&gt; #[em - reporter account id]
 		div reported:&lt;account_id&gt; #[em - reported account id]
@@ -15,17 +15,17 @@ ng-template(#searchTooltip)
 			input.form-control(
 				type="search" placeholder="search" [(ngModel)]="search")
 			small.form-text.text-muted([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="position: absolute; width: 300px;")
-				fa-icon.mr-1([icon]="filterIcon")
+				fa-icon.me-1([icon]="filterIcon")
 				| filters
 	div.w-100
-		button.btn.btn-sm.ml-1((click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
+		button.btn.btn-sm.ms-1((click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
 			fa-icon([icon]="bellIcon" size="lg")
-		button.btn.btn-sm.btn-default.ml-1((click)="cleanupDeleted()" title="Cleanup deleted events")
-			fa-icon.mr-1([icon]="syncIcon" size="lg")
+		button.btn.btn-sm.btn-default.ms-1((click)="cleanupDeleted()" title="Cleanup deleted events")
+			fa-icon.me-1([icon]="syncIcon" size="lg")
 			| clear
 		ng-template([ngIf]="model.isSuperAdmin")
-			button.btn.btn-sm.btn-default.ml-1((click)="openModal()" title="Delete events")
-				fa-icon.mr-1([icon]="clockIcon" size="lg")
+			button.btn.btn-sm.btn-default.ms-1((click)="openModal()" title="Delete events")
+				fa-icon.me-1([icon]="clockIcon" size="lg")
 				| Delete events
 	pagination(
 		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"

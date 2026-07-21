@@ -19,37 +19,37 @@
 
 				.dropdown-menu(*dropdownMenu)
 					button.dropdown-item((click)="toggleIgnore()")
-						fa-icon.mr-2([icon]="ignoreIcon" [fixedWidth]="true")
+						fa-icon.me-2([icon]="ignoreIcon" [fixedWidth]="true")
 						| {{ignoredText}}
-						fa-icon.ml-1(*ngIf="isIgnored(pony)" [icon]="checkIcon")
+						fa-icon.ms-1(*ngIf="isIgnored(pony)" [icon]="checkIcon")
 					button.dropdown-item((click)="hidePlayer(1)")
-						fa-icon.mr-2([icon]="hideIcon" [fixedWidth]="true")
+						fa-icon.me-2([icon]="hideIcon" [fixedWidth]="true")
 						| {{getLang(lang.lHidePlayer)}} #[span.text-muted ({{getLang(lang.l24Hours)}})]
 					button.dropdown-item((click)="hidePlayer(0)")
-						fa-icon.mr-2([icon]="hideIcon" [fixedWidth]="true")
+						fa-icon.me-2([icon]="hideIcon" [fixedWidth]="true")
 						| {{getLang(lang.lHidePlayer)}} #[span.text-muted ({{getLang(lang.lPerma)}})]
 
 					.dropdown-divider
 					button.dropdown-item((click)="sendMessageTo()")
-						fa-icon.mr-2([icon]="messageIcon" [fixedWidth]="true")
+						fa-icon.me-2([icon]="messageIcon" [fixedWidth]="true")
 						| {{getLang(lang.lSendWhisper)}} 
 					button.dropdown-item(*ngIf="!isFriend(pony)" (click)="addFriend()")
-						fa-icon.mr-2([icon]="addFriendIcon" [fixedWidth]="true")
+						fa-icon.me-2([icon]="addFriendIcon" [fixedWidth]="true")
 						| {{getLang(lang.lSendFriendRequest)}}
 					div(*ngIf="isFriend(pony)" style="position: relative;")
 						button.dropdown-item((click)="removingFriend = true; $event.stopPropagation()")
-							fa-icon.mr-2.text-danger([icon]="removeFriendIcon" [fixedWidth]="true")
+							fa-icon.me-2.text-danger([icon]="removeFriendIcon" [fixedWidth]="true")
 							| {{getLang(lang.lRemoveFromFriends)}}
 						.remove-confirmation.px-2.d-flex.justify-content-center(*ngIf="removingFriend")
 							button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="removingFriend = false; $event.stopPropagation()")
 								| {{getLang(lang.lCancel)}}
-							button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-1((click)="removeFriend()")
+							button.btn.btn-sm.btn-outline-danger.flex-grow-1.ms-1((click)="removeFriend()")
 								| {{getLang(lang.lConfirmRemove)}}
 					button.btn.dropdown-item([disabled]="!missingFunction()" (click)="trade()")
-						fa-icon.mr-2([icon]="tradeIcon" [fixedWidth]="true")
+						fa-icon.me-2([icon]="tradeIcon" [fixedWidth]="true")
 						| {{tradeText}}
 					button.btn.dropdown-item([disabled]="!missingFunction()" (click)="$event.stopPropagation(); sendingMoney = true" [hidden]="!money")
-						fa-icon.mr-2(*ngIf="!sendingMoney" [icon]="capsIcon" [fixedWidth]="true")
+						fa-icon.me-2(*ngIf="!sendingMoney" [icon]="capsIcon" [fixedWidth]="true")
 						| {{transferMoneyText}}
 						.money(*ngIf="!sendingConfirmTransaction && sendingMoney")
 							.money-dis {{moneyCount}}
@@ -63,9 +63,9 @@
 					div(*ngIf="canInviteToSupporterServers")
 						h6.dropdown-header Supporter options
 						button.dropdown-item((click)="inviteToSupporterServers()")
-							fa-icon.mr-2.text-success([icon]="starIcon" [fixedWidth]="true")
+							fa-icon.me-2.text-success([icon]="starIcon" [fixedWidth]="true")
 							| Invite to supporter servers
-							fa-icon.ml-1(*ngIf="isInvitedToSupporterServers" [icon]="checkIcon")
+							fa-icon.ms-1(*ngIf="isInvitedToSupporterServers" [icon]="checkIcon")
 
 			.btn-group.btn-group-shadow(*ngIf="canInviteToParty || canRemoveFromParty || canPromoteToLeader")
 				button.btn.btn-xs.btn-default(*ngIf="canInviteToParty" (click)="inviteToParty()" [tooltip]="getLang(lang.lInviteToParty)")

@@ -17,9 +17,9 @@
 			div(*ngIf="entry.duplicates.length")
 				h1 by {{entry.type}}
 				div.border-border-primary.p-1(*ngFor="let duplicate of entry.duplicates")
-					div.badge.badge-primary.mr-2.cursor-pointer((click)="onEntryClick(duplicate)") {{ getProperty(duplicate)[1] }}
+					div.badge.badge-primary.me-2.cursor-pointer((click)="onEntryClick(duplicate)") {{ getProperty(duplicate)[1] }}
 					div
-						div.badge.badge-secondary.mr-2.cursor-pointer(*ngFor="let account of duplicate.accounts" (click)="onAccountClick(account)") {{ account }}
+						div.badge.badge-secondary.me-2.cursor-pointer(*ngFor="let account of duplicate.accounts" (click)="onAccountClick(account)") {{ account }}
 	ng-template([ngIf]="!entries")
 		| Nothings found
 

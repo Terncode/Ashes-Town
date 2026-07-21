@@ -16,7 +16,7 @@ ng-template(#keybindingModal)
 			div(*tabContent)
 				.form-group
 					label {{getLang(lang.lPreferredLanguage)}}
-					select.form-control(style="width: 100px" placeholder="action" [(ngModel)]="language" (change)="langChange()")
+					select.form-select(style="width: 100px" placeholder="action" [(ngModel)]="language" (change)="langChange()")
 						option(*ngFor="let a of languages" [ngValue]="a") {{a.fullName}}
 				.form-group
 					custom-checkbox(
@@ -44,7 +44,7 @@ ng-template(#keybindingModal)
 				.form-group(*ngIf="!hideGraphicSettings")
 					label#graphics-quality-label {{getLang(lang.lGraphicsQuality)}}
 					div
-						slider-bar.mr-2.mb-2(
+						slider-bar.me-2.mb-2(
 							[disabled]="safeMode"
 							[(value)]="browser.graphicsQuality" [min]="0" [max]="maxGraphicsQuality" [step]="1"
 							style="max-width: 300px" labelledBy="graphics-quality-label")
@@ -52,7 +52,7 @@ ng-template(#keybindingModal)
 				.form-group(*ngIf="!hideGraphicSettings")
 					label#graphics-quality-label {{getLang(lang.lWeatherDetails)}}
 					div
-						slider-bar.mr-2.mb-2(
+						slider-bar.me-2.mb-2(
 							[disabled]="safeMode"
 							[(value)]="browser.weatherDetails" [min]="0" [max]="maxWeatherDetails" [step]="1"
 							style="max-width: 300px" labelledBy="weather-details-label")
@@ -143,14 +143,14 @@ ng-template(#keybindingModal)
 				.form-group
 					label#chatlog-opacity-label {{getLang(lang.lChatlogBackgroundOpacity)}}
 					div
-						slider-bar.mr-2(
+						slider-bar.me-2(
 							[(value)]="account.chatlogOpacity" style="max-width: 300px" labelledBy="chatlog-opacity-label")
 						| {{(account.chatlogOpacity / 100) | percent}}
 					small.form-text.text-muted.mt-0 {{getLang(lang.lChatlogBackgroundOpacityHelp)}}
 				.form-group
 					label#chatlog-range-label {{getLang(lang.lChatLogRange)}}
 					div
-						slider-bar.mr-2(
+						slider-bar.me-2(
 							[(value)]="account.chatlogRange" [min]="minChatlogRange" [max]="maxChatlogRange" [step]="1"
 							(valueChange)="updateChatlogRange($event)" (changed)="finishChatlogRange()"
 							style="max-width: 300px" labelledBy="chatlog-range-label")
@@ -181,7 +181,7 @@ ng-template(#keybindingModal)
 				.form-group(*ngIf="showKeybinderButton")
 					label {{getLang(lang.lKeybinds)}}:
 					button.btn.btn-primary.m-2((click)="openKeybinds()")
-						fa-icon.mr-2([icon]="keybindsIcon" [fixedWidth]="true")
+						fa-icon.me-2([icon]="keybindsIcon" [fixedWidth]="true")
 						| {{getLang(lang.lSetupKeybinds)}}
 				.form-group
 					custom-checkbox(
@@ -205,5 +205,5 @@ ng-template(#keybindingModal)
 	.flex-grow-1
 	button.btn.btn-wide.btn-outline-secondary((click)="cancel()")
 		| {{getLang(lang.lCancel)}}
-	button.btn.btn-wide.btn-outline-secondary.ml-2((click)="ok()")
+	button.btn.btn-wide.btn-outline-secondary.ms-2((click)="ok()")
 		| {{getLang(lang.lOk)}}

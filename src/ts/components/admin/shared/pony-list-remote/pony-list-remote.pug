@@ -10,7 +10,7 @@ div([class.pony-list-expanded]="expanded" [class.pony-list-deletable]="deletable
 			pony-list-remote-item.pony-list-item(*virtualFor="let p of ponies" [ponyId]="p" [highlight]="highlight" [duplicates]="duplicates" [deletable]="deletable"  [adaptivePosition]="false")
 
 ng-template([ngIf]="!expanded")
-	a.text-muted.mr-1(*ngIf="!full && ponies.length > limit" (click)="toggleFull()")
+	a.text-muted.me-1(*ngIf="!full && ponies.length > limit" (click)="toggleFull()")
 		small ({{ponies.length - limit}} more)
 	a.text-muted(*ngIf="full && ponies.length > limit" (click)="toggleFull()")
 		small (less)

@@ -17,7 +17,7 @@ main {
 	padding-bottom: 100px;
 	flex-grow: 1;
 
-	@include media-breakpoint-down(sm) {
+	@include media-breakpoint-down(md) {
 		padding-top: 20px;
 		padding-bottom: 50px;
 	}
@@ -28,7 +28,7 @@ footer {
 	justify-content: space-between;
 	padding-bottom: 20px;
 
-	@include media-breakpoint-down(xs) {
+	@include media-breakpoint-down(sm) {
 		white-space: normal !important;
 		display: block;
 		font-size: 16px;
@@ -37,7 +37,7 @@ footer {
 			padding-bottom: 10px;
 		}
 
-		.text-right {
+		.text-end {
 			text-align: left !important;
 		}
 
@@ -132,6 +132,7 @@ $chat-pad: 5px;
 	position: fixed;
 	left: 5px;
 	top: 5px;
+	z-index: 3;
 }
 
 #settings-box {

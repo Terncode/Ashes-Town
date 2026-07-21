@@ -26,11 +26,11 @@
 		| Please install a different browser to be able to play the game.
 
 .form-group(*ngIf="model.missingBirthdate && !birthdateSet && requestBirthdate")
-	.alert.alert-warning.text-left(role="alert")
+	.alert.alert-warning.text-start(role="alert")
 		label(for="birthdate")
 			| {{getLang(lang.lSetYourDob1)}}
 		date-picker([(date)]="birthdate")
-		.mt-2.text-right
+		.mt-2.text-end
 			button.btn.btn-default.px-4((click)="saveBirthdate()") {{getLang(lang.lSave)}}
 		p.mb-0.mt-2
 			| {{getLang(lang.lSetYourDob2)}} #[b {{getLang(lang.lSetYourDob3)}}] {{getLang(lang.lErrorClientOutdated2)}}.
@@ -41,7 +41,7 @@
 			button.btn.btn-lg.btn-success.text-ellipsis.flex-grow-1(
 				#playButton (click)="joining ? cancel() : play()" [disabled]="!canPlay && !joining" [hidden]="!canShowPlayButton")
 				div(*ngIf="joining")
-					fa-icon.mr-1([icon]="spinnerIcon" animation="spin")
+					fa-icon.me-1([icon]="spinnerIcon" animation="spin")
 					| {{getLang(lang.lCancel)}}
 				div(*ngIf="!joining && server")
 					| #[strong {{label || getLang(lang.lPlay)}}] {{getLang(lang.lOn).toLowerCase()}} #[span {{server.name}}]
@@ -53,42 +53,42 @@
 		.dropdown-menu.w-100(*dropdownMenu style="overflow: hidden")
 			button.dropdown-item(*ngFor="let s of servers" (click)="server = s; playButton.focus()")
 				div
-					.float-right(style="position: relative;")
-						.text-unsafe(*ngIf="s.offline") #[span.sr-only server] offline
-						.text-muted(*ngIf="!s.offline") online #[span.sr-only players] ({{s.online}})
-					.flag.mr-2(*ngFor="let f of s.countryFlags" [ngClass]="'flag-' + f")
-					fa-icon.text-muted.mr-2(*ngIf="!hasFlag(s)" [icon]="getIcon(s)" size="lg")
+					.float-end(style="position: relative;")
+						.text-unsafe(*ngIf="s.offline") #[span.visually-hidden server] offline
+						.text-muted(*ngIf="!s.offline") online #[span.visually-hidden players] ({{s.online}})
+					.flag.me-2(*ngFor="let f of s.countryFlags" [ngClass]="'flag-' + f")
+					fa-icon.text-muted.me-2(*ngIf="!hasFlag(s)" [icon]="getIcon(s)" size="lg")
 					strong {{s.name}}
 				.text-muted.text-wrap {{s.desc}}
 
-.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'EN'")
-	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
+.form-group.text-start.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'EN'")
+	fa-icon.float-start.p-2([icon]="warningIcon" size="2x")
 	| By playing on this server you confirm that you take no issue with seeing adult topics, intense violence, or drugs.
 	| This game is recommended for those who are 17 years of age or older and those who are not easily triggered.
 
-.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'RU'")
-	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
+.form-group.text-start.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'RU'")
+	fa-icon.float-start.p-2([icon]="warningIcon" size="2x")
 	| Играя на этом сервере, вы подтверждаете, что у вас нет проблем с просмотром тем для взрослых, чрезмерного насилия или медицинских препаратов.
 	| Эта игра рекомендуется для тех, кому исполнилось 17 лет и более, а также тех, кого не задевают болезненные темы.
 
-.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 &&server?.alert === 'ES'")
-	fa-icon.float-left.p-2([icon]="warningIcon" size="2x")
+.form-group.text-start.text-info.server-alert(*ngIf="!model.isUnder13 &&server?.alert === 'ES'")
+	fa-icon.float-start.p-2([icon]="warningIcon" size="2x")
 	| Al jugar en este servidor, confirma que no tiene problemas para ver temas para adultos, sangre excesiva o drogas.
 	| Este juego se recomienda para jugadores mayores de 17 años o más y para aquellos que no se enojan fácilmente.
 
-.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'test'")
-	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")
+.form-group.text-start.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'test'")
+	fa-icon.float-start.p-2([icon]="infoIcon" size="2x")
 	| Supporter test server: Here you can try experimental and unfinished features that we're working on.
 	| Keep in mind everything is subject to change.
 
-.form-group.text-left.text-info.server-alert(*ngIf="model.isUnder13")
-	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")
+.form-group.text-start.text-info.server-alert(*ngIf="model.isUnder13")
+	fa-icon.float-start.p-2([icon]="infoIcon" size="2x")
 	| You are under the age of 13 and therefore we cannot give you access to the game until you are older.
 	| Please research COPPA laws and talk to your parents if you have questions. If this was done by
 	| mistake, please contact a staff member.
 
-.form-group.text-left.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'event'")
-	fa-icon.float-left.p-2([icon]="infoIcon" size="2x")
+.form-group.text-start.text-info.server-alert(*ngIf="!model.isUnder13 && server?.alert === 'event'")
+	fa-icon.float-start.p-2([icon]="infoIcon" size="2x")
 	| Event server: A place where organized events are held. These can be run either by official staff
 	| or via an event organizer. Please look at the Discord for information on the event taking place.
 	| You agree to all normal rules as well as rules made by the organizer.
@@ -112,7 +112,7 @@
 
 .form-group(*ngIf="isBrowserOutdated")
 	.alert.alert-warning(role="alert")
-		button.close.float-right((click)="dismissOutdatedBrowser()" aria-label="Close" style="font-size: 20px;") &times;
+		button.close.float-end((click)="dismissOutdatedBrowser()" aria-label="Close" style="font-size: 20px;") &times;
 		| {{getLang(lang.lErrorBrowserOutdated2)}}.
 		| {{getLang(lang.lErrorBrowserOutdated3)}}.
 
@@ -142,7 +142,7 @@
 	.alert.alert-danger(role="alert")
 		| {{error}}
 
-.form-group.text-left.text-large(*ngIf="server")
+.form-group.text-start.text-large(*ngIf="server")
 	h5 {{getLang(lang.lServerRules)}}
 	p.text-muted.list-rules
 		| {{server.desc}}

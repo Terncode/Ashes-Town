@@ -3,7 +3,7 @@ ng-template(#addAccount)
 		.modal-body
 			h4 Add account
 			.btn-group.flex-column.my-2()
-				input.acc-input.form-control.mr-2.d-sm-inline-block(
+				input.acc-input.form-control.me-2.d-sm-inline-block(
 					#accRef
 					minlength="24"
 					maxlength="24"
@@ -13,7 +13,7 @@ ng-template(#addAccount)
 				.mt-1.alert.alert-danger(*ngIf="addAccountError") {{ addAccountError }}
 				
 			div
-				a.badge.badge-none.mr-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
+				a.badge.badge-none.me-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
 					| [{{i + 1}}] {{a.name}}
 		.modal-footer
 			button.btn.btn-wide.btn-outline-secondary((click)="closeAddAccount()") Close
@@ -22,15 +22,15 @@ ng-template(#chatlogExport)
 		.modal-header
 			h4 Advance chatlog export
 		.modal-body
-			input.form-control.form-control-sm.ml-1(#searchInput type="search" placeholder="search" (change)="searchChat($event.target.value)")
+			input.form-control.form-control-sm.ms-1(#searchInput type="search" placeholder="search" (change)="searchChat($event.target.value)")
 			.mb-1(*ngIf="accounts.length")
-			a.badge.badge-success.mr-1(*ngIf="!fetchingLog" (click)="openAddAccount()") Add
-			a.badge.badge-none.mr-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
+			a.badge.badge-success.me-1(*ngIf="!fetchingLog" (click)="openAddAccount()") Add
+			a.badge.badge-none.me-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
 				| [{{i + 1}}] {{a.name}}
 			h5.my-2 From
-			input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePickerFrom" [disabled]="fetchingLog")
+			input.form-control.form-control-sm.ms-1(type="date" [(ngModel)]="datePickerFrom" [disabled]="fetchingLog")
 			h5.my-2 To
-			input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePicker" [disabled]="fetchingLog")
+			input.form-control.form-control-sm.ms-1(type="date" [(ngModel)]="datePicker" [disabled]="fetchingLog")
 			.mt-1.alert.alert-danger(*ngIf="exportError") {{ exportError }}
 
 			.progress-bar-container(*ngIf="exportTotal")
@@ -39,9 +39,9 @@ ng-template(#chatlogExport)
 			div
 				button.btn.btn-wide.btn-outline-secondary.my-2((click)="exportMultiple()" [disabled]="fetchingLog") Export
 			div.d-flex(*ngIf="exportedData")
-				button.btn.btn-wide.btn-outline-secondary.my-2.mr-2((click)="exportData('console')") Log in console
-				button.btn.btn-wide.btn-outline-secondary.my-2.mr-2((click)="exportData('tab')") Open in new tab
-				button.btn.btn-wide.btn-outline-secondary.my-2.mr-2((click)="exportData('download')") Download
+				button.btn.btn-wide.btn-outline-secondary.my-2.me-2((click)="exportData('console')") Log in console
+				button.btn.btn-wide.btn-outline-secondary.my-2.me-2((click)="exportData('tab')") Open in new tab
+				button.btn.btn-wide.btn-outline-secondary.my-2.me-2((click)="exportData('download')") Download
 		
 		.modal-footer
 			button.btn.btn-wide.btn-outline-secondary((click)="closeAdvancedChatLogExport()" [disabled]="fetchingLog") Close
@@ -53,18 +53,18 @@ div(*ngIf="open || !canClose")
 	.d-flex.justify-content-between.align-items-center
 		h3
 			| {{title}}
-			span.text-muted.ml-1
+			span.text-muted.ms-1
 				| ({{date ? date.label : 'none'}})
-			span.text-muted.ml-1(*ngIf="loading")
+			span.text-muted.ms-1(*ngIf="loading")
 				fa-icon([icon]="spinnerIcon" animation="spin")
 		.form-inline
 			ng-content
 			form.d-inline-block((submit)="searchChat(searchInput.value)")
-				input.form-control.form-control-sm.ml-1(#searchInput type="search" placeholder="search")
-				button.btn.btn-sm.btn-default.ml-1(type="submit" title="Search whole chat for phrase")
+				input.form-control.form-control-sm.ms-1(#searchInput type="search" placeholder="search")
+				button.btn.btn-sm.btn-default.ms-1(type="submit" title="Search whole chat for phrase")
 					fa-icon([icon]="searchIcon" [fixedWidth]="true" size="lg")
 			
-			span.ml-1.dropdown(dropdown autoClose="outsideClick")
+			span.ms-1.dropdown(dropdown autoClose="outsideClick")
 				button.btn.btn-sm.dropdown-toggle( 	
 					[class.btn-default]="!selectedServers.length"
 					[class.btn-warning]="selectedServers.length" 
@@ -73,7 +73,7 @@ div(*ngIf="open || !canClose")
 					span.dropdown-item.cursor-pointer([class.active]="isServerSelected(server)" *ngFor="let server of serverIds" (click)="toggleServer(server)")
 						| {{ server }}
 
-			span.ml-1.dropdown(dropdown autoClose="outsideClick")
+			span.ms-1.dropdown(dropdown autoClose="outsideClick")
 				button.btn.btn-sm.btn-default.dropdown-toggle(
 					[class.btn-default]="!selectedMaps.length"
 					[class.btn-warning]="selectedMaps.length" 
@@ -84,28 +84,28 @@ div(*ngIf="open || !canClose")
 					span.dropdown-item.cursor-pointer([class.active]="isMapSelected(map)" *ngFor="let map of maps" (click)="toggleMap(map)")
 						| {{ map }}
 						
-			button.btn.btn-sm.btn-default.ml-1((click)="openLog()" title="Open log in plain text format")
+			button.btn.btn-sm.btn-default.ms-1((click)="openLog()" title="Open log in plain text format")
 				fa-icon([icon]="fileIcon" [fixedWidth]="true" size="lg")
-			button.btn.btn-sm.btn-default.ml-1((click)="openLogs()" title="Open logs in plain text format")
+			button.btn.btn-sm.btn-default.ms-1((click)="openLogs()" title="Open logs in plain text format")
 				fa-icon([icon]="fileIcon" [fixedWidth]="true" inverse="true" size="lg")
-			button.btn.btn-sm.ml-1(
+			button.btn.btn-sm.ms-1(
 				[(ngModel)]="autoRefresh" btnCheckbox [btnHighlight]="autoRefresh" title="Auto-refresh every 10 seconds")
-				fa-icon.mr-1([icon]="syncIcon" [fixedWidth]="true" size="lg")
+				fa-icon.me-1([icon]="syncIcon" [fixedWidth]="true" size="lg")
 				| auto
-			.btn-group.btn-group-sm.ml-1
+			.btn-group.btn-group-sm.ms-1
 				button.btn.btn-sm.btn-default((click)="prev()" title="Load previous day")
 					fa-icon([icon]="chevronLeftIcon" [fixedWidth]="true" size="lg")
 				button.btn.btn-sm.btn-default((click)="next()" title="Load next day")
 					fa-icon([icon]="chevronRightIcon" [fixedWidth]="true" size="lg")
-			.btn-group.btn-group-sm.dropup.ml-1(dropdown)
+			.btn-group.btn-group-sm.dropup.ms-1(dropdown)
 				button.btn.btn-sm.btn-default((click)="showDate(today)")
 					| Load todays chat
-				input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePicker" (change)="onDateChange()")
-			button.btn.btn-sm.btn-default.ml-1((click)="openAddAccount()")
+				input.form-control.form-control-sm.ms-1(type="date" [(ngModel)]="datePicker" (change)="onDateChange()")
+			button.btn.btn-sm.btn-default.ms-1((click)="openAddAccount()")
 				fa-icon([icon]="plusIcon" [fixedWidth]="true")
-			button.btn.btn-sm.btn-default.ml-1(*ngIf="canClose" (click)="close()")
+			button.btn.btn-sm.btn-default.ms-1(*ngIf="canClose" (click)="close()")
 				fa-icon([icon]="closeIcon" [fixedWidth]="true")
 	.mb-1(*ngIf="accounts.length")
-		a.badge.badge-none.mr-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
+		a.badge.badge-none.me-1(*ngFor="let a of accounts; let i = index" (click)="removeAccount(i)" title="Remove")
 			| [{{i + 1}}] {{a.name}}
 	.well.pre.chatlog

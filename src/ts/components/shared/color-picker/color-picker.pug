@@ -18,7 +18,7 @@
 		//-[style.border-left-color]="indicatorColor"
 	a.color-picker-chevron((mousedown)="toggleOpen()" [hidden]="isDisabled" aria-label="Pick color")
 		fa-icon([icon]="chevronIcon" [fixedWidth]="true")
-	.dropdown-menu.dropdown-menu-right.color-picker-menu.show(
+	.dropdown-menu.dropdown-menu-end.color-picker-menu.show(
 		(mousedown)="stopEvent($event)" *ngIf="isOpen" aria-hidden="true")
 		.color-picker-sv(
 			[style.background-color]="hue" (agDrag)="dragSV($event)" agDragRelative="self" [agDragPrevent]="true")
@@ -26,6 +26,6 @@
 			.color-wheel-circle-sv([style.left.%]="svLeft" [style.top.%]="svTop")
 		.color-picker-hue((agDrag)="dragHue($event)" agDragRelative="self" [agDragPrevent]="true")
 			.color-wheel-circle-hue([style.top.%]="hueTop")
-		.color-picker-transparent.ml-2(*ngIf="allowTransparent" (agDrag)="dragTran($event)" agDragRelative="self" [agDragPrevent]="true")
+		.color-picker-transparent.ms-2(*ngIf="allowTransparent" (agDrag)="dragTran($event)" agDragRelative="self" [agDragPrevent]="true")
 			.color-wheel-circle-hue([style.top.%]="transparent")
 			.color-picker-tran-grad([style.background-image]="transparentGradient")

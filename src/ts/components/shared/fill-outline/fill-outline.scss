@@ -1,5 +1,5 @@
 @import '../../../../styles/partials/variables';
-@import '../../../../styles/partials/mixins';
+@import '../../../../styles/partials/variables';
 
 .col-lock-box {
 	display: flex;
@@ -12,7 +12,7 @@
 }
 
 .col-outline {
-	@include media-breakpoint-down(xs) {
+	@include media-breakpoint-down(sm) {
 		padding-top: 0.5rem;
 	}
 }

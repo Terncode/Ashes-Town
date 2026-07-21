@@ -132,7 +132,7 @@ character-preview {
 	height: 400px;
 	border-radius: $border-radius-lg;
 
-	@include media-breakpoint-down(sm) {
+	@include media-breakpoint-down(md) {
 		width: 280px;
 		height: 280px;
 	}
@@ -157,7 +157,7 @@ character-preview {
 }
 
 .accessories-tabset .nav-link {
-	@include media-breakpoint-down(lg) {
+	@include media-breakpoint-down(xl) {
 		padding-left: 10px;
 		padding-right: 10px;
 	}

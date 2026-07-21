@@ -2,19 +2,19 @@
 	button.game-button.px-2((click)="toggleEditor()")
 		fa-icon([icon]="editIcon")
 
-	.d-flex.align-items-start.pl-2.pt-1(*ngIf="hasEditor")
+	.d-flex.align-items-start.ps-2.pt-1(*ngIf="hasEditor")
 		.dropdown-menu.p-0.editor-row(*ngIf="hasSelectedEntities")
 			.px-2
 				//- name
 				div
 					.row.form-group.mb-2
 						label.col-12.col-form-label
-							.float-right
-								button.btn.btn-xs.btn-dark.ml-1((click)="showEntitiesInfo()" title="Show info")
+							.float-end
+								button.btn.btn-xs.btn-dark.ms-1((click)="showEntitiesInfo()" title="Show info")
 									| info
-								button.btn.btn-xs.btn-danger.ml-1((click)="deleteEntities()" title="Delete entities")
+								button.btn.btn-xs.btn-danger.ms-1((click)="deleteEntities()" title="Delete entities")
 									fa-icon([icon]="deleteIcon")
-								button.btn.btn-xs.btn-warning.ml-1((click)="clearEntities()" title="Clear entities")
+								button.btn.btn-xs.btn-warning.ms-1((click)="clearEntities()" title="Clear entities")
 									fa-icon([icon]="clearIcon")
 							| {{entityName}}
 
@@ -39,14 +39,14 @@
 							input.form-control([(ngModel)]="entityZ" type="number" [disabled]="overrideZ")
 					.row.form-group.mb-2
 						.col-6(*ngIf="dev")
-							button.btn.btn-primary.btn-xs.mr-2((click)="copyCords(false)")
+							button.btn.btn-primary.btn-xs.me-2((click)="copyCords(false)")
 								fa-icon([icon]="clipboardIcon")
 							| world-position ({{toFixed(entityX, 3)}}, {{toFixed(entityY, 3)}})
 					//- flags
 					.row.form-group.mb-2
 						.col-3 
-							button.btn.btn-xs.ml-2([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
-							button.btn.btn-xs.ml-2([class.btn-secondary]="overrideZ" [class.btn-primary]="!overrideZ" (click)="overrideZ = overrideZ") overrideZ
+							button.btn.btn-xs.ms-2([class.btn-secondary]="flipped" [class.btn-primary]="!flipped" (click)="flipped = !flipped") Flip
+							button.btn.btn-xs.ms-2([class.btn-secondary]="overrideZ" [class.btn-primary]="!overrideZ" (click)="overrideZ = overrideZ") overrideZ
 				edit-special([entity]="entity")
 				
 				//- pony-pickable
@@ -119,11 +119,11 @@
 							| waypoints
 				.editor-wps(*ngFor="let points of selectedWayPoints")
 					div Total points: {{points.length}} 
-					button.btn.btn-xs.btn-dark.ml-1((click)="generatePaths(points)" title="Generate path in console")
+					button.btn.btn-xs.btn-dark.ms-1((click)="generatePaths(points)" title="Generate path in console")
 						| Generate path
 					div(*ngFor="let point of points")
 						div(*ngIf="isWayPointSelected(point)") 
-							.row.ml-2
+							.row.ms-2
 								label.col-form-label.p-0.m-0
 									| x
 								.col-5
@@ -133,7 +133,7 @@
 								.col-5
 									input.form-control.input([(ngModel)]="point.y" type="number")
 						div(*ngIf="!isWayPointSelected(point)") 
-							div.ml-2.text-danger X: {{point.x}}  Y: {{point.y}} 
+							div.ms-2.text-danger X: {{point.x}}  Y: {{point.y}} 
 
 	
 		.input-group.input-group-sm
@@ -158,7 +158,7 @@
 						div
 							div([ngStyle]="getVirtualScrollStyle(false)")
 
-		.dropdown.ml-1(dropdown)
+		.dropdown.ms-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)
 				fa-icon([icon]="cogIcon")
 			.dropdown-menu(*dropdownMenu)
@@ -173,11 +173,11 @@
 				div(*ngIf="dev")
 					h6.dropdown-header Show (debugger)
 					a.dropdown-item(*ngFor="let field of showFields" (click)="toggleShow(field); $event.stopPropagation()")
-						fa-icon.mr-1([icon]="isShow(field) ? checkIcon : emptyIcon" [fixedWidth]="true")
+						fa-icon.me-1([icon]="isShow(field) ? checkIcon : emptyIcon" [fixedWidth]="true")
 						| {{field}}
 
 
-		.btn-group.ml-1
+		.btn-group.ms-1
 			button.btn.btn-sm(
 				[btnHighlight]="selectingEntities" (click)="toggleSelecting()" title="Select entities")
 				fa-icon([icon]="selectIcon")
@@ -191,7 +191,7 @@
 					fa-icon.position-relative([icon]="lightIcon")
 
 
-		.btn-group.ml-1
+		.btn-group.ms-1
 			button.btn.btn-sm(
 				[btnHighlight]="editingWayPoints" (click)="toggleWapPoints()" title="Edit waypoints")
 				fa-icon([icon]="wayPointsIcon")
@@ -199,14 +199,14 @@
 				[btnHighlight]="liveWayPointsTimeout" (click)="liveWapPoints()" title="Live update")
 				fa-icon([icon]="wayPointLiveRefresh")
 
-		.dropdown.ml-1(dropdown)
+		.dropdown.ms-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)
 				| tile: {{tiles[editorTile + 1]}}
 			.dropdown-menu.editor-tile-drop(*dropdownMenu)
 				a.dropdown-item(*ngFor="let t of tiles; let i = index" (click)="t !== 'null' && editorTile = i - 1")
 					| {{t}}
 
-		.dropdown.ml-1(dropdown)
+		.dropdown.ms-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)
 				| brush: {{editor.brushSize}}
 			.dropdown-menu(*dropdownMenu)
@@ -227,7 +227,7 @@
 				a.dropdown-item((click)="editor.brushSize = 100") 100
 				a.dropdown-item((click)="editor.brushSize = 250") 250
 
-		.dropdown.ml-1(dropdown [autoClose]="false")
+		.dropdown.ms-1(dropdown [autoClose]="false")
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)
 				| global
 			.dropdown-menu(*dropdownMenu style="width: 400px")
@@ -244,49 +244,49 @@
 						.col-7.py-2
 							slider-bar([(value)]="shadowOpacity" [min]="0" [max]="255")
 
-		.dropdown.ml-1(dropdown)
+		.dropdown.ms-1(dropdown)
 			button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle)
 				| engine
 			.dropdown-menu(*dropdownMenu)
 				a.dropdown-item(*ngFor="let e of engines" (click)="setEngine(e)" [class.active]="isActiveEngine(e)")
 					| {{e.name}}
 		ng-template([ngIf]="canLoadMaps")
-			.dropdown.ml-1(dropdown autoClose="outsideClick")
+			.dropdown.ms-1(dropdown autoClose="outsideClick")
 					button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle (click)="refreshMaps(false)")
 						| Map
 					.dropdown-menu(*dropdownMenu)
 						.dropdown-item((click)="refreshMaps(true)")
 							button.primary()
 								| Refresh
-								fa-icon.ml-2([icon]="syncIcon" [fixedWidth]="true")
+								fa-icon.ms-2([icon]="syncIcon" [fixedWidth]="true")
 						a.dropdown-item((click)="saveMap()")
 							| Save map
 						a.dropdown-item((click)="clearMap()")
 							| Clear map
 						a.dropdown-item(*ngFor="let map of worldMaps" (click)="loadMap(map)")
 							| {{ map.fileName }} - {{ map.mapName }}
-							span.text-muted.ml-2 {{map.accountName}} {{getDate(map.date)}}
+							span.text-muted.ms-2 {{map.accountName}} {{getDate(map.date)}}
 			
 
-			.dropdown.ml-1(dropdown autoClose="outsideClick")
+			.dropdown.ms-1(dropdown autoClose="outsideClick")
 					button.btn.btn-sm.btn-default.dropdown-toggle(dropdownToggle (click)="refreshEditorCache(false)")
 						| Editor cache
 					.dropdown-menu(*dropdownMenu)
 						.dropdown-item((click)="refreshEditorCache(true)")
 							button.primary()
 								| Refresh
-								fa-icon.ml-2([icon]="syncIcon" [fixedWidth]="true")
+								fa-icon.ms-2([icon]="syncIcon" [fixedWidth]="true")
 						a.dropdown-item((click)="saveEditorCache()")
 							| Save editor cache
 						a.dropdown-item((click)="clearEditorCache()")
 							| Clear editor cache
 						a.dropdown-item(*ngFor="let map of editorCache" (click)="loadEditorCache(map)")
 							| {{ map.fileName }} - {{ map.mapName }}
-							span.text-muted.ml-2 {{map.accountName}} {{getDate(map.date)}}
+							span.text-muted.ms-2 {{map.accountName}} {{getDate(map.date)}}
 
 
 
-		.btn.btn-sm.btn-default.disabled.ml-1(*ngIf="hasElevation")
+		.btn.btn-sm.btn-default.disabled.ms-1(*ngIf="hasElevation")
 			| elevation: {{editorElevation}}
-		.btn.btn-sm.btn-default.disabled.ml-1(*ngIf="hasElevation")
+		.btn.btn-sm.btn-default.disabled.ms-1(*ngIf="hasElevation")
 			| special: {{editorSpecial}}

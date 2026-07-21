@@ -7,7 +7,7 @@
 
 	.form-group
 		label {{getLang(preferredLanguage)}}
-		select.form-control(style="width: 100px" placeholder="action" [(ngModel)]="language" (change)="langChange()")
+		select.form-select(style="width: 100px" placeholder="action" [(ngModel)]="language" (change)="langChange()")
 			option(*ngFor="let a of languages" [ngValue]="a") {{a.fullName}}
 
 	div(style="height: 500px")

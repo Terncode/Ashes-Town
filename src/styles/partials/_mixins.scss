@@ -1,4 +1,3 @@
-@import './variables';
 
 @mixin nipple($right) {
 	&:before {
@@ -90,4 +89,20 @@
 		top: $top;
 		left: -6px;
 	}
+}
+
+@function contrast-text($background) {
+	$brightness: red($background) * 0.299 + green($background) * 0.587 + blue($background) * 0.114;
+	@return if($brightness >= 150, #212529, #fff);
+}
+
+@mixin alert-variant($background, $border, $color) {
+	--bs-alert-bg: #{$background};
+	--bs-alert-border-color: #{$border};
+	--bs-alert-color: #{$color};
+}
+
+@mixin badge-variant($bg) {
+	color: contrast-text($bg);
+	background-color: $bg;
 }

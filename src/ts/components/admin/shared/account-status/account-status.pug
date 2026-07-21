@@ -4,7 +4,7 @@
 	| offline
 .text-safe(*ngFor="let s of status")
 	| [{{s.server}}] [{{s.map}}] {{s.character}}{{hold(s)}} ({{s.x}}, {{s.y}}) ({{s.duration}}) {{getLang(s.language)}}
-	ua-info.ml-1([userAgent]="s.userAgent")
-	fa-icon.ml-1(*ngIf="s.incognito" [icon]="incognitoIcon" tooltip="Incognito mode")
+	ua-info.ms-1([userAgent]="s.userAgent")
+	fa-icon.ms-1(*ngIf="s.incognito" [icon]="incognitoIcon" tooltip="Incognito mode")
 	.text-muted(*ngIf="verbose")
 		small {{s.userAgent}}

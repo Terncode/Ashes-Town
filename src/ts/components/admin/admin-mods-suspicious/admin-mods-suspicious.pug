@@ -1,5 +1,5 @@
 ng-template(#searchTooltip)
-	.text-left.help-tooltip
+	.text-start.help-tooltip
 		div: em search by:
 		div(*ngIf="!account") account:&lt;account_id&gt; #[em - account id]
 		div pony:&lt;pony_id&gt; #[em - pony id]
@@ -19,17 +19,17 @@ ng-template(#searchTooltip)
 						type="button" (click)="refresh(true)" [disabled]="loading")
 					| Search 
 					fa-icon([icon]="searchIcon" size="lg")
-	.btn-group.btn-group-sm.ml-1
-		button.btn.btn-sm.ml-1(*ngIf="!account" (click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
+	.btn-group.btn-group-sm.ms-1
+		button.btn.btn-sm.ms-1(*ngIf="!account" (click)="toggleNotifications()" [btnHighlight]="notifications" title="Toggle notifications")
 			fa-icon([icon]="bellIcon" size="lg")
 .d-block.d-sm-flex.justify-content-between.align-items-start
-	.pl-1([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="width: 280px;")
+	.ps-1([tooltip]="searchTooltip" placement="bottom" containerClass="tooltip-pre" style="width: 280px;")
 		small.text-muted
-			fa-icon.mr-1([icon]="filterIcon")
+			fa-icon.me-1([icon]="filterIcon")
 			| filters
 	.d-block.d-sm-flex.mt-2
-		fa-icon.text-muted.mr-3(*ngIf="loading" [icon]="spinnerIcon" animation="spin" size="2x" style="margin-top: 3px")
-		strong.text-muted.mr-3(style="margin-top: 6px")
+		fa-icon.text-muted.me-3(*ngIf="loading" [icon]="spinnerIcon" animation="spin" size="2x" style="margin-top: 3px")
+		strong.text-muted.me-3(style="margin-top: 6px")
 			| {{totalItems === 99999999 ? '' : totalItems}}
 	pagination(
 		[disabled]="loading"
@@ -67,15 +67,15 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 			td.col-origin
 				origin-info-remote([originIP]="e.origin?.ip")
 			td.col-actions.text-nowrap(*ngIf="accountInfo")
-				button.btn.btn-xs.btn-danger.mr-1(*ngIf="e._id" (click)="remove(e)" title="Remove event")
+				button.btn.btn-xs.btn-danger.me-1(*ngIf="e._id" (click)="remove(e)" title="Remove event")
 					fa-icon([icon]="trashIcon")
 				.btn-group.dropdown(dropdown *ngIf="showChatActions")
 					button.btn.btn-xs.btn-default(
 						(click)="onShowChat($event, e, accountInfo.account)" [disabled]="!e.account" title="Show chat log")
 						fa-icon([icon]="commentIcon")
 					button.btn.btn-xs.btn-default.dropdown-toggle(dropdownToggle)
-					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+					.dropdown-menu.dropdown-menu-end(*dropdownMenu)
 						a.dropdown-item((click)="onAddChat(e, accountInfo?.account)")
-							fa-icon.mr-1([icon]="commentIcon" [fixedWidth]="true")
+							fa-icon.me-1([icon]="commentIcon" [fixedWidth]="true")
 							| Add to chat log
 

@@ -1,23 +1,23 @@
 ng-template(#searchTooltip)
-	.text-left.help-tooltip
+	.text-start.help-tooltip
 		div: em search by: {{action}}_id
 
 .d-block.d-sm-flex.justify-content-between.align-items-center
 	.form-inline
 		.from-block
-			select.form-control.mr-2(placeholder="action" [(ngModel)]="action" (change)="inputChange()")
+			select.form-select.me-2(placeholder="action" [(ngModel)]="action" (change)="inputChange()")
 				option(*ngFor="let a of auditLogActions" [ngValue]="a") {{a}}
 
 		.from-block()
-			input.form-control.mr-2(
+			input.form-control.me-2(
 				type="search" placeholder="Executer id" [(ngModel)]="executerAccount")
 		.from-block(*ngIf="showInput")
 			input.form-control.form-control-sm.d-none.d-sm-inline-block(
 				type="search" placeholder="Account id" [(ngModel)]="searchAccount")
 
-		input.form-control.form-control-sm.ml-1(type="date" [(ngModel)]="datePicker" (change)="onDateChange()")
-		button.btn.btn-sm.btn-default.ml-1((click)="update()")
-			fa-icon.mr-1([icon]="syncIcon" size="lg" [tooltip]="lastLoaded || 'Not loaded'" )
+		input.form-control.form-control-sm.ms-1(type="date" [(ngModel)]="datePicker" (change)="onDateChange()")
+		button.btn.btn-sm.btn-default.ms-1((click)="update()")
+			fa-icon.me-1([icon]="syncIcon" size="lg" [tooltip]="lastLoaded || 'Not loaded'" )
 			| refresh
 	pagination(
 		[totalItems]="filtered.length" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"

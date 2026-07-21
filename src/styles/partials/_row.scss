@@ -1,0 +1,8 @@
+.row > :where(:not([class*="col-"]):not(.col)) {
+	flex-shrink: 1;
+	width: auto;
+	max-width: none;
+	margin-top: 0;
+	padding-right: 0;
+	padding-left: 0;
+}

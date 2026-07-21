@@ -1,13 +1,13 @@
 h5 trigger
 label.col-2.col-form-label
 	| type
-select.form-control.form-control-sm.m-2([(ngModel)]="type")
+select.form-select.form-select-sm.m-2([(ngModel)]="type")
 	option(*ngFor="let triggerMode of triggerModes" [value]="triggerMode") {{ triggerMode }}
 div(*ngIf="type === 'goto'")
 	.form-group
 		label.col-2.col-form-label
 			| map
-		select.form-control.form-control-sm.m-2([(ngModel)]="map")
+		select.form-select.form-select-sm.m-2([(ngModel)]="map")
 			option(*ngFor="let map of maps" [value]="map") {{ map }}
 
 div(*ngIf="type === 'tp' || type === 'goto'")

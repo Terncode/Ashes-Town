@@ -8,12 +8,12 @@ nav.navbar.navbar-expand.justify-content-end(role="navigation")
 			img.pixelart.logo-large(revSrc="images/logo-large.png" alt="Ashes Town" width="319" height="65")
 			img.pixelart.logo-small(revSrc="images/logo-small.png" alt="Ashes Town" width="37" height="43")
 
-	.navbar-collapse.text-right
-		.navbar-nav.ml-auto
+	.navbar-collapse.text-end
+		.navbar-nav.ms-auto
 			ng-content
 			.dropdown(*ngIf="account" #dropdown="ag-dropdown" dropdown autoClose="outsideClick")
 				button.btn.cursor-pointer.dropdown-toggle(dropdownToggle [attr.aria-label]="'Signed-in as ' + account.name")
-					fa-icon.mr-1(
+					fa-icon.me-1(
 						*ngIf="hasSupporterIcon" [icon]="starIcon" [ngClass]="supporterClass"
 						[title]="supporterTitle" [attr.aria-label]="supporterTitle" aria-hidden="true")
 					.d-none.d-sm-inline(aria-hidden="true") {{account.name}}
@@ -22,24 +22,24 @@ nav.navbar.navbar-expand.justify-content-end(role="navigation")
 					fa-icon.text-danger.account-alert-icon(
 						*ngIf="showAccountAlert" [icon]="alertIcon" [fixedWidth]="true" size="sm" aria-hidden="true")
 
-				.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+				.dropdown-menu.dropdown-menu-end(*dropdownMenu)
 					.dropdown-item.d-flex.align-items-center
-						.flex-grow-1.mr-3 {{getLang(lang.lStatus)}}
+						.flex-grow-1.me-3 {{getLang(lang.lStatus)}}
 						.dropdown(dropdown style="width: 65px;")
 							button.online-offline.no-highlight.p-0.dropdown-toggle.no-arrow(dropdownToggle)
 								span.text-success(*ngIf="!hidden") {{getLang(lang.lOnline).toLowerCase()}}
 								span.text-muted(*ngIf="hidden") {{getLang(lang.lOffline).toLowerCase()}}
-								fa-icon.ml-2([icon]="cogIcon")
-							.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+								fa-icon.ms-2([icon]="cogIcon")
+							.dropdown-menu.dropdown-menu-end(*dropdownMenu)
 								button.dropdown-item((click)="setStatus('online')")
-									fa-icon.mr-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
+									fa-icon.me-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
 									| {{getLang(lang.lOnline)}}
 								button.dropdown-item((click)="setStatus('invisible')")
-									fa-icon.mr-2.text-muted([icon]="statusIcon" size="xs" [fixedWidth]="true")
+									fa-icon.me-2.text-muted([icon]="statusIcon" size="xs" [fixedWidth]="true")
 									| {{getLang(lang.lShowAsOffline)}}
 					a.dropdown-item(routerLink="/account" (click)="dropdown.close()" tabindex)
 						| {{getLang(lang.lAccountSettings)}}
-						fa-icon.text-danger.ml-1(*ngIf="showAccountAlert" [icon]="alertIcon" aria-hidden="true")
+						fa-icon.text-danger.ms-1(*ngIf="showAccountAlert" [icon]="alertIcon" aria-hidden="true")
 					a.dropdown-item((click)="openGameSettings(); dropdown.close()" )
 						| {{getLang(lang.lGameSettings)}}
 					.dropdown-divider
@@ -49,20 +49,20 @@ nav.navbar.navbar-expand.justify-content-end(role="navigation")
 		.text-muted(*ngIf="loading" style="font-size: 20px; padding: 10px 20px;")
 			fa-icon([icon]="spinnerIcon" [fixedWidth]="true" animation="spin")
 
-		form.navbar-form.ml-2(*ngIf="!loading && !account")
+		form.navbar-form.ms-2(*ngIf="!loading && !account")
 			.button-group.dropdown(dropdown)
 				button.btn.btn-default.dropdown-toggle(dropdownToggle [disabled]="!!loadingError")
 					| {{getLang(lang.lSignIn)}}
-				.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+				.dropdown-menu.dropdown-menu-end(*dropdownMenu)
 					.dropdown-header(*ngIf="signUpProviders.length")
 						| {{getLang(lang.lSignInOrSignUp)}}
 					button.dropdown-item(
 						*ngFor="let p of signUpProviders" (click)="signInTo(p)" title="Sign in using {{p.name}}")
-						fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")
+						fa-icon.me-1([icon]="icon(p.id)" [fixedWidth]="true")
 						| {{p.name}}
 					.dropdown-header(*ngIf="signInProviders.length")
 						| {{getLang(lang.lSignInOnly)}}
 					button.dropdown-item.sign-in-only(
 						*ngFor="let p of signInProviders" (click)="signInTo(p)" title="Sign in using {{p.name}}")
-						fa-icon.mr-1([icon]="icon(p.id)" [fixedWidth]="true")
+						fa-icon.me-1([icon]="icon(p.id)" [fixedWidth]="true")
 						| {{p.name}}

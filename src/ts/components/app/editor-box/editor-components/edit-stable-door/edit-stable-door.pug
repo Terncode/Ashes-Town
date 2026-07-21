@@ -1,7 +1,7 @@
 h5 Stable door
 label.col-2.col-form-label
 	| type
-select.form-control.form-control-sm.m-2([(ngModel)]="type")
+select.form-select.form-select-sm.m-2([(ngModel)]="type")
 	option(*ngFor="let type of doorTypes" [value]="type") {{ type }}
 
 button.btn.btn-primary((click)="updateData()") update

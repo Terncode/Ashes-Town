@@ -1,6 +1,6 @@
 .modal-body
 	div.m-2.row
-			h5.modal-title.mr-auto(labelledBy=".modal")
+			h5.modal-title.me-auto(labelledBy=".modal")
 				| {{tradeText}}
 			h3.modal-title()
 				tm-ng-odometer([number]="money")
@@ -8,7 +8,7 @@
 	div.list-group
 		div.user-box([ngClass]="getConfirmationClass(tradeData.receiver.confirmed)")
 			.row.m-2
-				h3.mr-auto {{getLang(lang.lYouReceive)}}: 
+				h3.me-auto {{getLang(lang.lYouReceive)}}: 
 				.confirmation-msg {{ confirmationText }}
 			.trade-inv-box
 				.inv-slot(*ngFor="let item of tradeData.receiver.items; index as i;" [ngClass]="invChangeClass(i)")
@@ -21,7 +21,7 @@
 					emote-box.m-1([emote]="moneyEmoji")
 		div.user-box([ngClass]="getConfirmationClass(tradeData.sender.confirmed)")
 			.row.m-2
-				h3.mr-auto {{ getLang(lang.lYouOffer) }}: 
+				h3.me-auto {{ getLang(lang.lYouOffer) }}: 
 				.confirmation-msg {{ selfMessageText }}
 			.trade-inv-box
 					.inv-slot(*ngFor="let item of tradeData.sender.items; index as i; ")
@@ -60,10 +60,10 @@
 .modal-footer.d-flex
 
 	.flex-grow-1
-		button.btn.btn-outline-secondary.mr-4([ngClass]="confirmClass" (click)="confirm()" [disabled]="!canConfirm") 
+		button.btn.btn-outline-secondary.me-4([ngClass]="confirmClass" (click)="confirm()" [disabled]="!canConfirm") 
 			fa-icon([icon]="confirmIcon" [fixedWidth]="true")
 			| {{ getLang(lang.lConfirm) }} {{coolDownTime}}
-		button.btn.btn-outline-secondary.mr-4.text-danger((click)="reject()") 
+		button.btn.btn-outline-secondary.me-4.text-danger((click)="reject()") 
 			fa-icon([icon]="rejectIcon" [fixedWidth]="true")
 			| {{ getLang(lang.lReject) }}
 	button.btn.btn-outline-secondary((click)="closeFn()")

@@ -1,6 +1,6 @@
 .modal-body
 	div.m-2.row
-			h5.modal-title.mr-auto(labelledBy=".modal")
+			h5.modal-title.me-auto(labelledBy=".modal")
 				| {{tradeMessage}}
 			h3.modal-title()
 				tm-ng-odometer([number]="money")
@@ -9,11 +9,11 @@
 		div.list-group-item.d-flex( *ngFor="let trade of tradeData.trades" (click)="selectItem(trade)" [ngClass]="tradeClass(trade)")
 			div.d-flex.justify-content-between.w-100
 				div.d-flex.align-items-center
-					action-button.mr-2(*ngIf="isInventoryTrade(trade)" [action]="getInvButton(trade)")
-					action-button.mr-2(*ngIf="isToyTrade(trade)" [action]="getToyButton(trade)")
-					action-button.mr-2(*ngIf="!isInventoryTrade(trade) && !isToyTrade(trade) && trade.entity" [action]="getEntityButton(trade)")
+					action-button.me-2(*ngIf="isInventoryTrade(trade)" [action]="getInvButton(trade)")
+					action-button.me-2(*ngIf="isToyTrade(trade)" [action]="getToyButton(trade)")
+					action-button.me-2(*ngIf="!isInventoryTrade(trade) && !isToyTrade(trade) && trade.entity" [action]="getEntityButton(trade)")
 					b {{getName(trade)}} 
-					span.text-muted-t.ml-1(*ngIf="trade.buyPrice") ({{ trade.buyPrice }}#[emote-box([emote]="moneyEmoji")])
+					span.text-muted-t.ms-1(*ngIf="trade.buyPrice") ({{ trade.buyPrice }}#[emote-box([emote]="moneyEmoji")])
 				span(*ngIf="have(trade)") ({{getLang(lang.lHave)}}: {{ have(trade) }})
 				
 
@@ -25,7 +25,7 @@
 
 .modal-footer.d-flex
 	.flex-grow-1
-		button.btn.btn-outline-secondary.mr-4(*ngIf="selected && !isBuyPriceZero" [ngClass]="buyClass" (click)="buy()" [disabled]="!(selected && canBuy)" translate="no") 
+		button.btn.btn-outline-secondary.me-4(*ngIf="selected && !isBuyPriceZero" [ngClass]="buyClass" (click)="buy()" [disabled]="!(selected && canBuy)" translate="no") 
 			| {{getLang(lang.lBuy)}} (-{{ selectedBuyPrice }} #[emote-box([emote]="moneyEmoji")])
 		button.btn.btn-outline-secondary(*ngIf="selected && !isSellPriceZero" [ngClass]="sellClass" (click)="sell()" [disabled]="!(selected && canSell)" translate="no") 
 			| {{getLang(lang.lSell)}} (+{{ selectedSellPrice }} #[emote-box([emote]="moneyEmoji")])

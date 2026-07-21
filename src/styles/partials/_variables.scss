@@ -79,16 +79,30 @@ $chat-colors: (
 	out-of-character: lighten($out-of-character, 30%)
 );
 
-$enable-print-styles: false;
-
 $spacer: 16px;
+
+$enable-rfs: false;
+$grid-gutter-width: 30px;
+$small-font-size: 87.5%;
+$code-font-size: 87.5%;
+$hr-opacity: 1;
+$modal-inner-padding: 1rem;
+$alert-padding-y: .75rem;
+$alert-padding-x: 1.25rem;
+$list-group-item-padding-y: .75rem;
+$list-group-item-padding-x: 1.25rem;
+$list-group-action-color: #495057;
+$list-group-action-hover-color: #495057;
+$popover-header-padding-x: .75rem;
+$popover-body-padding-y: .5rem;
+$popover-body-padding-x: .75rem;
 
 // body
 body {
 	background: -webkit-gradient(radial, center center, 240, center center, 1800, from(rgba(0,0,0,0)), to(rgba(0,0,0,1))) fixed, url('/images/bg.png') repeat, #000;
 	background-size: auto, 256px;
 }
-$body-bg: #000300;
+$body-bg: #001403;
 $body-color: lighten($primary, 10%);
 $inverse-bg: #eee;
 $inverse-color: #444;
@@ -98,15 +112,20 @@ $dark-bg: #212420;
 // links
 $link-color: #54bb2d;
 $link-hover-color: lighten($link-color, 30%);
+$link-decoration: none;
+$link-hover-decoration: underline;
 
 // fonts
 // $font-family-sans-serif: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 $font-size: 14px;
 
 $headings-font-weight: 600;
 
 $text-muted: darken($primary, 3%);
 $text-smuted: darken($primary, 10%);
+$body-secondary-color: $text-muted;
+$form-text-font-size: null;
 
 $hr-border-color: $border-color;
 
@@ -130,6 +149,7 @@ $nav-tabs-link-active-color: #58be33;
 $nav-link-hover-bg: rgba(84, 187, 45, 0.5);
 
 // components
+$border-radius: 4px;
 $border-radius-base: 3px;
 $border-radius-lg: 4px;
 $border-radius-sm: 2px;
@@ -138,8 +158,10 @@ $border-radius-xs: 2px;
 // buttons
 $input-btn-focus-color: rgba($focus-color, .3);
 $input-focus-border-color: lighten($focus-color, 10);
-$input-btn-padding-y-sm: .375rem;
-$input-btn-padding-x-sm: .65rem;
+$btn-padding-y-sm: .375rem;
+$btn-padding-x-sm: .65rem;
+$input-padding-y-sm: .375rem;
+$input-padding-x-sm: .65rem;
 $btn-padding-x-xs: 5px;
 $btn-padding-y-xs: 1px;
 $font-size-xs: 0.858rem;
@@ -147,29 +169,43 @@ $line-height-xs: 17px;
 $btn-default-color: lighten($primary, 10%);
 
 // dropdown
+$dropdown-color: $inverse-color;
+$dropdown-link-hover-color: darken($inverse-color, 5%);
 $dropdown-link-disabled-color: #a6acb1;
 $dropdown-link-color: lighten($primary, 10%);
 $dropdown-link-hover-bg: lighten($default, 5%);
 $dropdown-bg: $default;
+$dropdown-item-padding-x: 1.5rem;
+$dropdown-divider-bg: #e9ecef;
+
+$popover-bg: #fff;
+$popover-header-bg: #f7f7f7;
+$popover-header-color: $body-color;
+$popover-border-color: rgba(0, 0, 0, .2);
+
+$tooltip-bg: #000;
+$tooltip-color: #fff;
+
+$body-emphasis-color: $body-color;
 
 // forms
 $input-bg: #222;
+$input-placeholder-color: #6c757d;
 $input-color: #00ff00;
 $input-disabled-bg: lighten($input-bg, 5%);
 $input-disabled-color: darken($input-color, 35%);
 $input-border-color: $border-color;
 
 // custom controls
-$custom-control-indicator-focus-box-shadow: 0 0 0 3px rgba($focus-color, .5);
-$custom-control-indicator-size: 1.2rem;
-// $custom-control-gutter: 1.7rem;
-$custom-control-indicator-checked-bg: $secondary;
-$custom-control-indicator-checked-disabled-bg: rgba($secondary, .5);
-$custom-control-label-disabled-color: $text-muted;
-$custom-control-indicator-active-bg: rgba($secondary, .6);
-$custom-control-indicator-checked-color: $primary;
-$custom-control-indicator-bg-size: 65% 65%;
-$custom-control-indicator-border-color: $border-color;
+$form-check-input-width: 1.2em;
+$form-check-input-border: 1px solid $border-color;
+$form-check-input-checked-color: $primary;
+$form-check-input-checked-bg-color: $secondary;
+$form-check-input-checked-border-color: $secondary;
+$form-check-input-focus-box-shadow: 0 0 0 3px rgba($focus-color, .5);
+$form-switch-focus-color: #83bfff;
+$form-check-input-disabled-opacity: .5;
+$form-check-label-disabled-opacity: .5;
 
 // modals
 $modal-content-bg: $dark-bg;
@@ -178,7 +214,9 @@ $modal-header-border-color: #444;
 $modal-footer-border-color: $modal-header-border-color;
 
 // tables
-$table-sm-cell-padding: 0.4rem;
+$table-cell-padding-y-sm: 0.3rem;
+$table-cell-padding-x-sm: 0.3rem;
+$table-bg: transparent;
 $table-border-color: #6c757d;
 $table-hover-bg: #3a3a3a;
 
@@ -212,6 +250,7 @@ $flag-black: #3e4347;
 $flag-yellow: #ffe62e;
 $flag-green: #00aa00;
 
-@import "node_modules/bootstrap/scss/functions";
-@import "node_modules/bootstrap/scss/variables";
-@import "node_modules/bootstrap/scss/mixins";
+@import "../../../node_modules/bootstrap/scss/functions";
+@import "../../../node_modules/bootstrap/scss/variables";
+@import "../../../node_modules/bootstrap/scss/mixins";
+@import "mixins";

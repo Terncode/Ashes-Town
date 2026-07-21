@@ -12,20 +12,20 @@
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
 			)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of actions; let i = index")
-					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
+					action-button.mb-0.me-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
 					b.description {{ getLang(a.title) }}
 					div(*ngIf="a.key")
-						kbd-key-mapped([inputEvent]="a.key" single="0").ml-2.mb-1
+						kbd-key-mapped([inputEvent]="a.key" single="0").ms-2.mb-1
 		tab([title]="getLang(lang.lBuilding)" [icon]="houseIcon")
 			.action-columns(*tabContent
 				cdkDropList id="DDactionList" [cdkDropListConnectedTo]="['DDactionBarList']" [cdkDropListData]="actions"
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
 			)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of house; let i = index")
-					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
+					action-button.mb-0.me-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
 					b.description {{ getLang(a.title) }}
 					div(*ngIf="a.key")
-						kbd-key-mapped([inputEvent]="a.key" single="0").ml-2.mb-1
+						kbd-key-mapped([inputEvent]="a.key" single="0").ms-2.mb-1
 
 		tab([title]="getLang(lang.lExpressions)" [icon]="expressionsIcon")
 			div(*tabContent
@@ -33,7 +33,7 @@
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
 			)
 				.d-flex.mb-3
-					action-button.mb-0.mr-sm-4(cdkDrag [cdkDragData]="emoteAction" [action]="emoteAction" [shadow]="false")
+					action-button.mb-0.me-sm-4(cdkDrag [cdkDragData]="emoteAction" [action]="emoteAction" [shadow]="false")
 					.sub-tabset.nav.nav-pills.mb-0
 						button.btn-unstyled.nav-link([class.active]="activeTab === 'right-eye'" (click)="activeTab = 'right-eye'") {{getLang(lang.lRightEye)}}
 						button.btn-unstyled.nav-link([class.active]="activeTab === 'left-eye'" (click)="activeTab = 'left-eye'") {{getLang(lang.lLeftEye)}}
@@ -75,13 +75,13 @@
 							[invisible]="tabIndex !== 2 || activeTab !== 'extra'"
 							[circle]="coatFill" [reverseExtra]="true" (selectedChange)="changed(lockEyes)")
 						.d-flex.flex-wrap.mt-3
-							label.text-muted.mr-3 {{getLang(lang.lOtherOptions)}}
+							label.text-muted.me-3 {{getLang(lang.lOtherOptions)}}
 							custom-checkbox([(checked)]="blush" (checkedChange)="changed(lockEyes)") {{getLang(lang.lBlush)}}
-							custom-checkbox.ml-4([(checked)]="sleeping" (checkedChange)="changed(lockEyes)") {{getLang(lang.lSleeping)}}
-							custom-checkbox.ml-4([(checked)]="tears" (checkedChange)="changed(lockEyes)") {{getLang(lang.lTears)}}
-							custom-checkbox.ml-4([(checked)]="crying" (checkedChange)="changed(lockEyes)") {{getLang(lang.lCrying)}}
-							custom-checkbox.ml-4([(checked)]="hearts" (checkedChange)="changed(lockEyes)") {{getLang(lang.lHearts)}}
-							custom-checkbox.ml-4([(checked)]="drunk" (checkedChange)="changed(lockEyes)") {{getLang(lang.lDrunk)}}
+							custom-checkbox.ms-4([(checked)]="sleeping" (checkedChange)="changed(lockEyes)") {{getLang(lang.lSleeping)}}
+							custom-checkbox.ms-4([(checked)]="tears" (checkedChange)="changed(lockEyes)") {{getLang(lang.lTears)}}
+							custom-checkbox.ms-4([(checked)]="crying" (checkedChange)="changed(lockEyes)") {{getLang(lang.lCrying)}}
+							custom-checkbox.ms-4([(checked)]="hearts" (checkedChange)="changed(lockEyes)") {{getLang(lang.lHearts)}}
+							custom-checkbox.ms-4([(checked)]="drunk" (checkedChange)="changed(lockEyes)") {{getLang(lang.lDrunk)}}
 
 		tab([title]="getLang(lang.lChat)" [icon]="chatIcon")
 			.action-columns(*tabContent
@@ -89,22 +89,22 @@
 				cdkDropListSortingDisabled [cdkDropListEnterPredicate]="returnPredicate" (cdkDropListDropped)="dropListDropped($event)"
 			)
 				.d-flex.align-items-center.mb-2(*ngFor="let a of commands")
-					action-button.mb-0.mr-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
+					action-button.mb-0.me-2(cdkDrag [cdkDragData]="a" [action]="a" [shadow]="false")
 					b.description {{ getLang(a.title) }}
 
 		tab([title]="getLang(lang.lOptions)" [icon]="optionsIcon")
 			div(*tabContent)
 				.form-group
 					custom-checkbox([(checked)]="canSetExpressionOnEffect" help="{{getLang(lang.lLockExpressionOnEffectTip)}}") {{getLang(lang.lLockExpressionOnEffect)}}
-				button.btn.btn-outline-secondary.mr-2.mb-2((click)="resetToDefault()")
+				button.btn.btn-outline-secondary.me-2.mb-2((click)="resetToDefault()")
 					| {{getLang(lang.lResetDef)}}
-				button.btn.btn-outline-secondary.mr-2.mb-2((click)="clearActionBar()")
+				button.btn.btn-outline-secondary.me-2.mb-2((click)="clearActionBar()")
 					| {{getLang(lang.lClearActionBar)}}
-				button.btn.btn-outline-secondary.mr-2.mb-2((click)="undo()")
+				button.btn.btn-outline-secondary.me-2.mb-2((click)="undo()")
 					| {{getLang(lang.lUndo)}}
-				button.btn.btn-outline-secondary.mr-2.mb-2((click)="export()")
+				button.btn.btn-outline-secondary.me-2.mb-2((click)="export()")
 					| {{getLang(lang.lExportActions)}}
-				button.btn.btn-outline-secondary.mr-2.mb-2((click)="importFile.click()")
+				button.btn.btn-outline-secondary.me-2.mb-2((click)="importFile.click()")
 					| {{getLang(lang.lImportActions)}}
 				input.d-none(#importFile type="file" (change)="import(importFile.files[0])")
 

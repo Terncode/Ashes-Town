@@ -266,7 +266,7 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 								.emotes(*ngIf="initialized")
 									ul
 										li(*ngFor="let e of emotes")
-											span.emote-sample.mr-2
+											span.emote-sample.me-2
 												emote-box([emote]="e")
 											| :{{e}}:
 
@@ -280,19 +280,19 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 						ul.spaced-list
 							li
 								b combat 
-								.pl-2.mb-1.
+								.ps-2.mb-1.
 									#[b melee attack] - 
 									#[kbd-key-mapped([inputEvent]="eventInteract")]
 									you must have to #[b hold a melee weapon] in order to do that
 							li
 								b inventory 
-								.pl-2.mb-1.
+								.ps-2.mb-1.
 									#[b switch between inventory and actions] - 
 									#[kbd-key-mapped([inputEvent]="eventSwitchBars")]
 									or press on an arrow icon in the bottom left
 							li
 								b movement
-								.pl-2.mb-1.
+								.ps-2.mb-1.
 									Use
 									#[kbd-key-mapped-multiple([inputEvents]="eventSwitchMove")],
 
@@ -304,7 +304,7 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 									Hold #[kbd-key-mapped([inputEvent]="eventSprint")] or double-press one of the movement keys to sprint (Quick sprint must be enabled in the settings)
 							li
 								b stable elevators
-								.pl-2.mb-1.
+								.ps-2.mb-1.
 									Use
 									#[kbd-key-mapped-multiple([inputEvents]="eventElevator")] 
 									to switch between selected floor
@@ -314,7 +314,7 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 									to go to selected floor
 							li
 								b chat
-								.pl-2.mb-1.
+								.ps-2.mb-1.
 									Use #[kbd-key(title="enter key") enter]
 									or #[kbd-key.gamepad.gamepad-blue(title="Gamepad X button") X]
 									to open chat box and send a message
@@ -324,7 +324,7 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 									to cancel the message
 							li
 								b expression
-								.pl-2.mb-1
+								.ps-2.mb-1
 									ng-container(*ngIf="isDefaultEyeDirections; else elseBlock")
 										| Use keys from #[kbd-key(title="Num 1") Num 1] to #[kbd-key(title="Num 9") Num 9] to change eye direction
 									ng-template(#elseBlock)
@@ -376,8 +376,8 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 								#[b toggle floor (shovel) tool] - #[kbd-key-mapped([inputEvent]="eventPlaceEntities")]
 							li.
 								#[b toggle place (hammer) tool] - #[kbd-key-mapped([inputEvent]="eventToolTile")]
-								#[.pl-2.mb-1 Hold #[kbd-key(title="Shift") shift] to clone objects]
-								#[.pl-2.mb-1 Hold #[kbd-key(title="Crtl") ctrl] to move objects]
+								#[.ps-2.mb-1 Hold #[kbd-key(title="Shift") shift] to clone objects]
+								#[.ps-2.mb-1 Hold #[kbd-key(title="Crtl") ctrl] to move objects]
 							li.
 								#[b toggle remove (broom) tool] - #[kbd-key-mapped([inputEvent]="eventToolRemove")]
 							li.

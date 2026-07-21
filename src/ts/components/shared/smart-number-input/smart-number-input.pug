@@ -10,8 +10,8 @@
         [ngStyle]="getStyle()"
         )
     .btn-group-vertical(*ngIf="renderButtons")
-        button.btn.btn-xs.btn-default.ml-1((click)="trigger(); incrementDecrement(true)")
+        button.btn.btn-xs.btn-default.ms-1((click)="trigger(); incrementDecrement(true)")
             fa-icon([icon]="upIcon" [fixedWidth]="true")
-        button.btn.btn-xs.btn-default.ml-1((click)="trigger(); incrementDecrement(false)")
+        button.btn.btn-xs.btn-default.ms-1((click)="trigger(); incrementDecrement(false)")
             fa-icon([icon]="downIcon" [fixedWidth]="true")
         

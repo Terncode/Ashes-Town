@@ -23,23 +23,23 @@
 					menu-item.mt-1(route="/mods/origins" [name]="getName('Origins', origins)" [count]="getCounter(origins)" [icon]="originsIcon")
 					menu-item.mt-1(route="/mods/audit-log" name="Audit-log" [icon]="auditLogIcon")
 		.d-flex
-			.navbar-nav.ml-auto
+			.navbar-nav.ms-auto
 				ng-content
 				.dropdown(*ngIf="model.account" #dropdown="ag-dropdown" dropdown autoClose="outsideClick")
 					button.btn.cursor-pointer.dropdown-toggle(dropdownToggle [attr.aria-label]="'Signed-in as ' + model.account.name")
 						.d-none.d-sm-inline(aria-hidden="true") {{model.account.name}}
 
-					.dropdown-menu.dropdown-menu-right.position-absolute(*dropdownMenu)
+					.dropdown-menu.dropdown-menu-end.position-absolute(*dropdownMenu)
 						button.dropdown-item((click)="goToSettings(); dropdown.close()")
 							| Settings
 						button.dropdown-item((click)="signOut(); dropdown.close()")
 							| Sign out
 	.admin-first-row.d-flex.w-100
 		div(*ngIf="loading")
-			fa-icon.mr-1([icon]="spinnerIcon" animation="spin")
+			fa-icon.me-1([icon]="spinnerIcon" animation="spin")
 			| {{loading}}...
 		.empty-flex
-		.admin-view.float-right.m-2
+		.admin-view.float-end.m-2
 			.mb-2(*ngIf="serverTime")
 				| {{serverTime}}
 	div.m-1.d-flex.justify-content-end(*ngIf="tabComActive") 
@@ -52,5 +52,5 @@
 
 .admin-error(*ngIf="model.error")
 	.alert.alert-danger
-		button.close.ml-2((click)="model.error = null") &times;
+		button.close.ms-2((click)="model.error = null") &times;
 		| {{model.error}}

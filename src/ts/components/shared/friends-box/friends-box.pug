@@ -3,7 +3,7 @@
 	[preventAutoCloseOnOutlet]="true")
 	button.game-button.dropdown-toggle.no-arrow(dropdownToggle (click)="false" [title]="getLang(lang.lFriends)")
 		fa-icon([icon]="friendsIcon" [fixedWidth]="true")
-	.friends-dropdown-menu.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+	.friends-dropdown-menu.dropdown-menu.dropdown-menu-end(*dropdownMenu)
 		.friends-list-header.list-unstyled
 			.dropdown-header.d-flex
 				.flex-grow-1 {{getLang(lang.lFriends)}}
@@ -11,13 +11,13 @@
 					button.dropdown-toggle.no-arrow(dropdownToggle)
 						span.text-success(*ngIf="!hidden") {{getLang(lang.lOnline).toLowerCase()}}
 						span.text-muted(*ngIf="hidden") {{getLang(lang.lOffline).toLowerCase()}}
-						fa-icon.ml-2([icon]="cogIcon")
-					.dropdown-menu.dropdown-menu-right(*dropdownMenu)
+						fa-icon.ms-2([icon]="cogIcon")
+					.dropdown-menu.dropdown-menu-end(*dropdownMenu)
 						button.dropdown-item((click)="setStatus('online')")
-							fa-icon.mr-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
+							fa-icon.me-2.text-success([icon]="statusIcon" size="xs" [fixedWidth]="true")
 							| {{getLang(lang.lOnline)}}
 						button.dropdown-item((click)="setStatus('invisible')")
-							fa-icon.mr-2.text-muted([icon]="statusIcon" size="xs" [fixedWidth]="true")
+							fa-icon.me-2.text-muted([icon]="statusIcon" size="xs" [fixedWidth]="true")
 							| {{getLang(lang.lShowAsOffline)}}
 		.friends-list(*ngIf="friends && friends.length; else noFriends")
 			//- [itemSize]="42")
@@ -31,17 +31,17 @@
 					[focusOnOpen]="false"
 					[focusOnClose]="false")
 					button.d-flex(dropdownToggle)
-						portrait-box.mr-2([pony]="getPonyInfo(f)" size="small" [noBorder]="true")
+						portrait-box.me-2([pony]="getPonyInfo(f)" size="small" [noBorder]="true")
 						.flex-grow-1.friends-item-details
 							.friends-item-name {{f.actualName}}&#160;
 							.friends-item-more
-								.text-success.float-right.ml-2(*ngIf="f.online") {{getLang(lang.lOnline)}}
-								.text-muted.float-right.ml-2(*ngIf="!f.online") {{getLang(lang.lOffline)}}
+								.text-success.float-end.ms-2(*ngIf="f.online") {{getLang(lang.lOnline)}}
+								.text-muted.float-end.ms-2(*ngIf="!f.online") {{getLang(lang.lOffline)}}
 								.text-muted.friends-item-account {{f.accountName}}
 					.friends-item-delete.d-flex.px-2.py-1(*ngIf="removing === f")
 						button.btn.btn-sm.btn-outline-success.flex-grow-1((click)="cancelRemove(); $event.stopPropagation()")
 							| {{getLang(lang.lCancel)}}
-						button.btn.btn-sm.btn-outline-danger.flex-grow-1.ml-2((click)="confirmRemove(); $event.stopPropagation()")
+						button.btn.btn-sm.btn-outline-danger.flex-grow-1.ms-2((click)="confirmRemove(); $event.stopPropagation()")
 							| {{getLang(lang.lConfirmRemove)}}
 					//- span.badge.badge-none.friends-item-server PG
 					.options-dropdown-menu.dropdown-menu(*dropdownMenu)
