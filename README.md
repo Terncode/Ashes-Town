@@ -6,8 +6,9 @@ A [Pony Town](https://pony.town) custom server
 
 ## Prerequisites
 
-* [Node.js](https://nodejs.org/download/release/v24.19.0) (version 24)
-* gulp `npm install -g gulp`
+* [Node.js](https://nodejs.org/en/download) (version 26 or newer)
+* gulp `npm install -g gulp-cli`
+* [FFmpeg](https://ffmpeg.org/download.html) (required for building audio)
 * MongoDB (4.4): [download link](https://www.mongodb.com/download-center/community) and [installation instructions](https://docs.mongodb.com/manual/administration/install-community/)
 * [ImageMagick](https://imagemagick.org/script/download.php#windows) (optional, required for generating preview gifs in animation tool)
 
@@ -275,8 +276,12 @@ You do not need to shut down the server to build.
 
 ```bash
 npm run ts-watch    # terminal 1
-npm run wds         # terminal 2
+npm run wds         # terminal 2 (esbuild dev server, rebuilds client and reloads the page on changes)
 gulp dev            # terminal 3
+```
+
+```bash
+npm run wds -- --event  # client for event server (use with `npm run event`)
 ```
 
 ```bash
