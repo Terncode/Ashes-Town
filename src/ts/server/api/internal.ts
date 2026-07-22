@@ -234,6 +234,7 @@ export const createJoin =
 	) =>
 		async (accountId: string, characterId: string) => {
 			const offline = getSettings().isServerOffline;
+			const loadedAt = Date.now();
 			const account = await findAccount(accountId);
 			if (offline || live.shutdown) {
 				if (isServerActuallyOffline(!offline, account.roles)) {
@@ -265,7 +266,7 @@ export const createJoin =
 			world.kickByAccount(accountId);
 			clearTokensForAccount(accountId);
 
-			return createToken({ accountId, account, character });
+			return createToken({ accountId, account, character, loadedAt });
 		};
 
 function getClientCountOnMainMap(world: World) {

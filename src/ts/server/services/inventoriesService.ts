@@ -1,40 +1,32 @@
-import { SECOND } from '../../common/constants';
+import { HOUR, SECOND } from '../../common/constants';
 import { InventoryObject } from '../../common/interfaces/interfaces';
-import { /* cloneDeep, */ isErrorAlike } from '../../common/utils';
+import { isErrorAlike } from '../../common/utils';
 import { updateAccount } from '../db';
 import { createReporter } from '../reporter';
-import { IClient, IClientService } from '../serverInterfaces';
+import { IClient, IClientService, TokenData } from '../serverInterfaces';
 import { World } from '../world';
 import { emptyInventory, getInventorySlotsCount } from '../../common/inventory';
 import { debounce } from 'lodash';
 
-/*
-	It is not possible to modify database every second as the Mongo
-	will throw error that it cannot save document parallel. This object is safely storing items with delay
-*/
-interface Cancelable {
-	cancel(): void;
-	flush(): void;
-}
-// Typescript doesn't want to include lodash type for this function
-type DebounceFunction = (() => Promise<void>) & Cancelable;
-
-interface InventoryUpdate {
+interface InventoryEntry {
 	inventory: InventoryObject;
-	forceSave: boolean;
-	autoSave: boolean;
-	using: boolean;
-	debounceSave: DebounceFunction;
+	clients: Set<IClient>;
+	changed: boolean;
+	saving?: Promise<void>;
+	debounceSave: ReturnType<typeof debounce>;
 }
 
-interface InventoryMap {
-	[key: string]: InventoryUpdate;
+interface SavedInventory {
+	inventory: InventoryObject;
+	savedAt: number;
 }
 
 export class InventoriesService implements IClientService {
 	private readonly saveTime = SECOND * 5;
+	private readonly rememberTime = HOUR;
 	private updateAccount = updateAccount;
-	private inventoryMap: InventoryMap = {};
+	private entries = new Map<string, InventoryEntry>();
+	private savedInventories = new Map<string, SavedInventory>();
 
 	constructor(private world: () => World) {
 
@@ -43,117 +35,99 @@ export class InventoriesService implements IClientService {
 		return emptyInventory(getInventorySlotsCount(client ? client.supporter : undefined));
 	}
 	clientConnected(client: IClient) {
-		if (this.inventoryMap[client.accountId])
-			return;
-		const inventory = client.account.inventory ? client.account.inventory : InventoriesService.emptyInventoryObject(client);
-
-		this.inventoryMap[client.accountId] = {
-			inventory,
-			forceSave: false,
-			using: false,
-			autoSave: false,
-			debounceSave: debounce(() => this.storeInventoryDebounce(client.accountId), this.saveTime) as DebounceFunction
-		};
-		this.getClientInventory(client);
+		const { accountId } = client;
+		const entry = this.entries.get(accountId) || this.createEntry(accountId, this.getInitialInventory(client));
+		entry.clients.add(client);
 	}
 	async clientDisconnected(client: IClient) {
-		if (this.inventoryMap[client.accountId]) {
-			client.account.inventory = this.inventoryMap[client.accountId].inventory;
+		const entry = this.entries.get(client.accountId);
+		if (!entry) {
+			return;
 		}
-		await this.forceSaveInventoryByAccountId(client.accountId);
+		client.account.inventory = entry.inventory;
+		if (client.offline) {
+			entry.clients.delete(client);
+		}
+		entry.changed = true;
+		await this.save(client.accountId, entry);
 	}
 	storeInventoryClient(client: IClient, inventory: InventoryObject) {
+		if (!this.entries.has(client.accountId)) {
+			client.reporter.error(new Error('Unable to store inventory of disconnected client'));
+			return false;
+		}
 		return this.storeInventory(client.accountId, inventory);
 	}
 	storeInventory(accountId: string, inventory: InventoryObject): boolean {
-		const existingInventory = this.inventoryMap[accountId];
-		if (existingInventory) {
-			if (existingInventory.forceSave)
-				return false;
-
-			existingInventory.inventory = inventory;
-			existingInventory.using = true;
-			existingInventory.debounceSave();
-		} else {
-			this.inventoryMap[accountId] = {
-				inventory,
-				forceSave: false,
-				using: false,
-				autoSave: false,
-				debounceSave: debounce(() => this.storeInventoryDebounce(accountId), this.saveTime) as DebounceFunction,
-			};
-			createReporter(this.world().server, accountId).error(new Error('Client ref does not exist'));
-		}
+		const entry = this.entries.get(accountId) || this.createEntry(accountId, inventory);
+		entry.inventory = inventory;
+		entry.changed = true;
+		entry.debounceSave();
 		return true;
 	}
-	private async forceSaveInventoryByAccountId(accountId: string): Promise<boolean> {
-		const obj = this.inventoryMap[accountId];
-		if (obj) {
-			if (obj.forceSave) {
-				return false;
-			}
-			obj.forceSave = true;
-			obj.using = false;
-			obj.debounceSave.cancel();
-			if (obj.autoSave) {
-				return false;
-			}
-
-			try {
-				await this.updateAccount(accountId, { inventory: obj.inventory});
-			} catch (error) {
-				if (isErrorAlike(error)) {
-					createReporter(this.world().server, accountId).error(error as Error, 'Unable to save inventory');
-				} else {
-					createReporter(this.world().server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
-				}
-				setTimeout(() => {
-					this.forceSaveInventoryByAccountId(accountId);
-				}, SECOND * 10);
-			}
-			obj.forceSave = false;
-			if (!obj.using) {
-				delete this.inventoryMap[accountId];
-			}
-			return true;
-		}
-		return false;
-	}
 	getClientInventory(client: IClient) {
-		return this.getAccountInventory(client.accountId);
+		const entry = this.entries.get(client.accountId);
+		return entry ? entry.inventory : client.account.inventory || InventoriesService.emptyInventoryObject(client);
 	}
 	getAccountInventory(accountId: string): InventoryObject {
-		const existingInventory = this.inventoryMap[accountId];
-		if (existingInventory) {
-			existingInventory.using = true;
-
-			//return cloneDeep(existingInventory.inventory); // slower and safer but create not very good for gc
-			return existingInventory.inventory; // faster but can be risky if database cannot catch up
+		const entry = this.entries.get(accountId);
+		if (entry) {
+			return entry.inventory;
 		}
-		createReporter(this.world().server, accountId).error(new Error('Unable to obtain client inventory'));
-		return InventoriesService.emptyInventoryObject({ supporter: undefined} as IClient);
+		throw new Error('Unable to obtain client inventory');
 	}
-	async storeInventoryDebounce(accountId: string) {
-		if (!this.inventoryMap[accountId])
-			return;
-
-		const obj = this.inventoryMap[accountId]!;
-
-		try {
-			obj.autoSave = true;
-			await this.updateAccount(accountId, { inventory: obj.inventory});
-			obj.autoSave = false;
-			if (obj.forceSave && !obj.using) {
-				delete this.inventoryMap[accountId];
-				return;
-			}
-		} catch (error) {
-			if (isErrorAlike(error)) {
-				createReporter(this.world().server, accountId).error(error as Error, 'Unable to save inventory');
-			} else {
-				createReporter(this.world().server, accountId).error(new Error(JSON.stringify(error)), 'Unable to save inventory');
-			}
-			obj.debounceSave();
+	private createEntry(accountId: string, inventory: InventoryObject) {
+		const entry: InventoryEntry = {
+			inventory,
+			clients: new Set(),
+			changed: false,
+			debounceSave: debounce(() => this.save(accountId, entry), this.saveTime),
+		};
+		this.entries.set(accountId, entry);
+		return entry;
+	}
+	private getInitialInventory(client: IClient) {
+		const { loadedAt = 0 } = (client.tokenData || {}) as Partial<TokenData>;
+		const saved = this.savedInventories.get(client.accountId);
+		this.savedInventories.delete(client.accountId);
+		if (saved && saved.savedAt >= loadedAt) {
+			return saved.inventory;
 		}
+		return client.account.inventory || InventoriesService.emptyInventoryObject(client);
+	}
+	private save(accountId: string, entry: InventoryEntry) {
+		entry.debounceSave.cancel();
+		if (!entry.saving) {
+			entry.saving = Promise.resolve().then(() => this.saveChanges(accountId, entry));
+		}
+		return entry.saving;
+	}
+	private async saveChanges(accountId: string, entry: InventoryEntry) {
+		while (entry.changed) {
+			entry.changed = false;
+			try {
+				await this.updateAccount(accountId, { inventory: entry.inventory });
+			} catch (e) {
+				const error = isErrorAlike(e) ? e as Error : new Error(JSON.stringify(e));
+				createReporter(this.world().server, accountId).error(error, 'Unable to save inventory');
+				entry.changed = true;
+				entry.debounceSave();
+				break;
+			}
+		}
+		entry.saving = undefined;
+		if (!entry.changed && !entry.clients.size) {
+			this.entries.delete(accountId);
+			this.rememberSaved(accountId, entry.inventory);
+		}
+	}
+	private rememberSaved(accountId: string, inventory: InventoryObject) {
+		const now = Date.now();
+		for (const [id, { savedAt }] of this.savedInventories) {
+			if (now - savedAt > this.rememberTime) {
+				this.savedInventories.delete(id);
+			}
+		}
+		this.savedInventories.set(accountId, { inventory, savedAt: now });
 	}
 }

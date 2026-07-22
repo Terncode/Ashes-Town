@@ -100,6 +100,7 @@ export interface TokenData {
 	accountId: string;
 	account: IAccount;
 	character: ICharacter;
+	loadedAt?: number;
 }
 
 export interface TokenService {
