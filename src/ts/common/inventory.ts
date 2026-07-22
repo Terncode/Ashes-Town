@@ -226,7 +226,7 @@ export function getInventoryIcon(item: InventoryItem): DrawableInstructions {
 }
 
 export function hasItemInInventory(item: InventoryItem, inventory: InventoryObject) {
-	return !!inventory.items.find(i => i && i.id === item.id && i.damage === i.damage);
+	return !!inventory.items.find(i => i && i.id === item.id && i.damage === item.damage);
 }
 export function countItemInInventory(id: InventoryItem['id'], inventory: InventoryObject) {
 	let count = 0;
@@ -286,7 +286,7 @@ export function stringifyItems(items: (InventoryItem | null)[]) {
 	const itemStrings: string[] = [];
 	for (let i = 0; i < items.length; i++) {
 		if (items[i]) {
-			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `${items[i]!.damage}` : ''})]`);
+			itemStrings.push(`[${items[i]!.id}(${items[i]!.quantity}${items[i]!.damage ? `:${items[i]!.damage}` : ''})]`);
 		} else {
 			itemStrings.push(`[]`);
 		}
@@ -308,7 +308,7 @@ export function addOneItemToInventory(inventoryItem: InventoryItem, inventory: I
 	const maxQuantity = createInventoryItem.maxQuantity!;
 
 	if (inventoryItem.damage) {
-		for (let i = 0; (inventorySize - 1) < inventory.items.length; i++) {
+		for (let i = 0; i < inventorySize; i++) {
 			if (!inventory.items[i]) {
 				inventory.items[i] = createInventoryItem(1, inventoryItem.damage);
 				if (inventoryItem.data) {
@@ -354,7 +354,11 @@ export function cloneInventory(inventory: InventoryObject) {
 		if (item) {
 			const createItem = getInventoryItemById(item.id)!;
 			if (createItem) {
-				inv.items[i] = createItem!(item.quantity, item.damage);
+				const clone = createItem(item.quantity, item.damage);
+				if (item.data) {
+					clone.data = { ...item.data };
+				}
+				inv.items[i] = clone;
 			}
 		} else {
 			inv.items [i] = null;

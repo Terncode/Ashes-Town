@@ -307,9 +307,10 @@ export class Inventory implements OnInit, OnDestroy {
 				if (releaseMove.from.item && isOverStack(releaseMove.from.item, releaseMove.from.count)) return;
 				if (releaseMove.to.item && isOverStack(releaseMove.to.item, releaseMove.to.count)) return;
 				const firstItem = this.inventory.items[releaseMove.from.index]?.quantity || 0;
-				const createInventoryItem = getInventoryItemById(this.inventory.items[releaseMove.from.index]!.id)!;
-				this.inventory.items[releaseMove.from.index]!.quantity = releaseMove.from.count;
-				this.inventory.items[releaseMove.to.index] = createInventoryItem(releaseMove.to.count);
+				const movedItem = this.inventory.items[releaseMove.from.index]!;
+				const createInventoryItem = getInventoryItemById(movedItem.id)!;
+				movedItem.quantity = releaseMove.from.count;
+				this.inventory.items[releaseMove.to.index] = createInventoryItem(releaseMove.to.count, movedItem.damage);
 
 				this.correctAfterMove(releaseMove);
 

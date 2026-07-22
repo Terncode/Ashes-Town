@@ -1,6 +1,6 @@
 import { IClient, MapUsage, ServerEntity, ServerMap } from './serverInterfaces';
 import { InventoryItem, InvAction, InventoryObject, InventoryItemFlags, ItemsOptions, Flying, TileType,
-	WeaponData, InventoryAdditionalData, AdditionalHoldData } from '../common/interfaces/interfaces';
+	WeaponData, InventoryAdditionalData, AdditionalHoldData, CreateInventoryItem } from '../common/interfaces/interfaces';
 import { addOneItemToInventory, getInventoryItemById, getInventorySlotsCount, getItemFromHoldable, appendEmptyWeaponData } from '../common/inventory';
 import { logger } from './logger';
 import { INV_DESPAWN_TIME, SWAP_TIMEOUT } from '../common/constants';
@@ -101,6 +101,20 @@ export function correctedClientInventory(client: IClient) {
 }
 
 
+export function createHeldInventoryItem(client: IClient, createItem: CreateInventoryItem): InventoryItem {
+	const holdData = client.pony.holdData;
+	const damage = createItem.maxDurability && holdData ? Math.max(1, createItem.maxDurability - holdData.damage) : undefined;
+	const item = createItem(1, damage);
+	if (holdData) {
+		appendWeaponAdditionData(item, holdData);
+	}
+	return item;
+}
+
+function isValidSlot(client: IClient, index: number) {
+	return Number.isInteger(index) && index >= 0 && index < client.inventory.size();
+}
+
 export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 	if (client.isSwitchingMap) {
 		return;
@@ -127,15 +141,9 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 				if (!createItem) {
 					return saySystem(client, client.localization.get(lYourMouthNotEmpty));
 				}
-				if (holdable && holdable[0] && holdable[0] === client.pony.options.hold) {
-					if (item.id === createItem.id && item.quantity < createItem.maxQuantity!) {
+				if (item.id === createItem.id && createItem.maxQuantity! > 1) {
+					if (item.quantity < createItem.maxQuantity!) {
 						unholdItem(client.pony);
-						if (isWeaponDataItem(item)) {
-							appendWeaponAdditionData(item, client.pony.holdData as WeaponData);
-							if (item.damage) {
-								item.damage = item.damage - (client.pony.holdData as WeaponData).damage;
-							}
-						}
 						item.quantity++;
 						client.inventory.save(inventory);
 						client.inventory.sync();
@@ -143,7 +151,7 @@ export function inventoryItemUse(client: IClient, inventoryItemPos: number) {
 					return;
 				}
 
-				const added = addOneItemToInventory(createItem(1, item.damage), inventory, client.inventory.size());
+				const added = addOneItemToInventory(createHeldInventoryItem(client, createItem), inventory, client.inventory.size());
 				if (!added) {
 					return saySystem(client, client.localization.get(lYourMouthNotEmpty));
 				}
@@ -192,21 +200,15 @@ export function inventoryStoreHoldableItem(client: IClient, index?: number) {
 
 	if (client.pony.options && client.pony.options.hold !== undefined) {
 		const hold = client.pony.options.hold;
-		const holdData = client.pony.holdData;
 		const createItem = getItemFromHoldable(hold);
 		if (createItem === undefined) {
 			return saySystem(client, 'You cannot store this item');
 		}
-		const damage = createItem.maxDurability && holdData ? createItem.maxDurability - holdData.damage : undefined;
-
-		const item = createItem(1, damage);
-		if (holdData) {
-			appendWeaponAdditionData(item, holdData);
-		}
+		const item = createHeldInventoryItem(client, createItem);
 
 		const inv = client.inventory.get();
 		if (index !== undefined) {
-			if (inv.items[index]) {
+			if (inv.items[index] || !isValidSlot(client, index)) {
 				client.inventory.sync();
 				return;
 			}
@@ -242,15 +244,17 @@ export function inventoryStoreGunItem(client: IClient, index?: number) {
 		if (createItem === undefined) {
 			return saySystem(client, 'You cannot store this gun');
 		}
-		const item = createItem(1, gun);
+		const item = createItem(1);
+		if (gunData) {
+			appendWeaponAdditionData(item, gunData);
+		}
 		const inv = client.inventory.get();
 		if (index !== undefined) {
-			if (inv.items[index]) {
+			if (inv.items[index] || !isValidSlot(client, index)) {
 				client.inventory.sync();
 				return;
 			}
 			unholdGun(client.pony);
-			appendWeaponAdditionData(item, gunData as any);
 			inv.items[index] = item;
 			client.inventory.save(inv);
 			client.inventory.sync();
@@ -539,6 +543,10 @@ export function moveItemInInventoryClient(client: IClient, firstInvIndex: number
 
 	const endQuantity = secondItemQuantity + amount;
 
+	if (!secondItem && !isValidSlot(client, secondInvIndex)) {
+		return revertInventoryAndLog(client, `MoveItemValidator: Tried to move item to invalid slot ${secondInvIndex}`);
+	}
+
 	if (endQuantity > createInvItem.maxQuantity!) {
 		return revertInventoryAndLog(client, 'MoveItemValidator: Exceeded stack limit');
 	}
@@ -547,9 +555,14 @@ export function moveItemInInventoryClient(client: IClient, firstInvIndex: number
 	if (secondItem) {
 		secondItem.quantity += amount;
 	} else {
-		inventoryObject.items[secondInvIndex] = createInvItem(amount);
+		const movedItem = createInvItem(amount, firstItem.damage);
+		if (firstItem.data) {
+			movedItem.data = firstItem.data;
+		}
+		inventoryObject.items[secondInvIndex] = movedItem;
 	}
 	removeNegativeItem(inventoryObject, firstItem);
+	client.inventory.save(inventoryObject);
 	client.inventory.sync();
 }
 
