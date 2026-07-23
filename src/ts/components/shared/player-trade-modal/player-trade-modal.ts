@@ -139,7 +139,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 					if (items[selfIndex]) {
 					items[selfIndex]!.quantity += count;
 					} else {
-						items[selfIndex] = getInventoryItemById(this.phantomInventory.items[index]!.id)!(count);
+						items[selfIndex] = getInventoryItemById(this.phantomInventory.items[index]!.id)!(count, this.phantomInventory.items[index]!.damage);
 					}
 					this.phantomInventory.items[index]!.quantity -= count;
 					if (this.phantomInventory.items[index]!.quantity <= 0) {
@@ -182,7 +182,7 @@ export class PlayerTradeModal implements OnInit, OnDestroy {
 				if (items[selfIndex]) {
 					items[selfIndex]!.quantity += count;
 				} else {
-					items[selfIndex] = getInventoryItemById(inv.items[index]!.id)!(count);
+					items[selfIndex] = getInventoryItemById(inv.items[index]!.id)!(count, inv.items[index]!.damage);
 				}
 
 				this.phantomInventory.items[index]!.quantity -= count;

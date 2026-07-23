@@ -10,7 +10,7 @@ import { lPlayerIsOffline, lReachedRejectionLimit, lTargetPlayerIsTooFarAway } f
 import { lCannotTrade, lTradePlayerCanceledTrade, lTradePlayerCanceledTradeBad, lYouOfferlTradePlayersBalanceTooLow,
 	lYouOfferlTradePlayersBalanceTooLowBad, lSentTradeRequest, lSentTradeRequestBadName, lTradeFailed, lTradeNotification,
 	lTradeSuccess, lTradeYouCanceledTrade,
-	lTradeYouDoNotEnoughSpaceInInventory,
+	lTradeYouDoNotEnoughSpaceInInventory, lTradeNotEnoughSpaceInInventory, lTradeNotEnoughSpaceInInventoryBad,
 	lTradeYourBalanceIsLow, lSentTradeRejectBadName, lSentTradeReject,
 	emptyTradeEasterEggs, lTradeEmpty } from '../localization/langTrade';
 import { addOneItemToInventory, cloneInventory, getInventoryItemById, stringifyItems } from '../../common/inventory';
@@ -39,6 +39,7 @@ interface PlayerTracker {
 	price: number;
 	hash: number;
 	confirmed: boolean;
+	confirmedDeal?: string;
 	inventoryClone: InventoryObject;
 }
 
@@ -51,7 +52,6 @@ interface TradeTracker {
 
 export class PlayerTradeService implements IClientService {
 	private readonly declines = new ActionLimiter(DECLINE_WINDOW, DECLINE_LIMIT);
-	private readonly expirations = new Map<number, NodeJS.Timeout>();
 	private tradeTracker = new Map<number, TradeTracker>();
 	private tradeTrackerAccountRef = new Map<string, number>();
 	private lastId = 1;
@@ -79,7 +79,7 @@ export class PlayerTradeService implements IClientService {
 			return saySystem(client, refusal);
 		}
 
-		const requestId = this.notifications.addNotification(target, {
+		const requestId: number = this.notifications.addNotification(target, {
 			id: 0,
 			sender: client,
 			sound: AudioSprite.EventNotificationPingAdminnotification,
@@ -88,14 +88,23 @@ export class PlayerTradeService implements IClientService {
 			message: target.localization.get(lTradeNotification),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
-			accept: () => this.acceptInvitation(requestId, client, target),
-			reject: () => this.rejectInvitation(requestId, client, target),
+			accept: () => {
+				clearTimeout(expiration);
+				this.acceptInvitation(client, target);
+			},
+			reject: () => {
+				clearTimeout(expiration);
+				this.rejectInvitation(client, target);
+			},
 		});
 
-		this.expirations.set(requestId, setTimeout(() => {
+		if (!requestId) {
+			return saySystem(client, client.localization.get(lCannotTrade));
+		}
+
+		const expiration = setTimeout(() => {
 			this.notifications.removeNotification(target, requestId);
-			this.expirations.delete(requestId);
-		}, REQUEST_LIFETIME));
+		}, REQUEST_LIFETIME);
 
 		const message = target.pony.nameBad ?
 			client.localization.get(lSentTradeRequestBadName) :
@@ -145,19 +154,21 @@ export class PlayerTradeService implements IClientService {
 	private pointersToInvItems(inventory: InventoryObject, pointers: ItemPointerSlot[], modify: boolean) {
 		const inv = inventory;
 		const items: (InventoryItem | null)[] = times(TRADE_SLOTS, () => null);
-		const idValidator = new Map<number, string>(); // Redundant check. This one is already presented in pointer validator!
 		for (const pointer of pointers) {
 			if (inv.items[pointer.index]) {
-				const id = inv.items[pointer.index]!.id;
-				if (idValidator.get(pointer.index) === id) {
-					throw new Error('Player trade: Invalid pointer. Same self index');
-				}
-				idValidator.set(pointer.selfIndex, id);
-
-				if (items[pointer.selfIndex]) {
-					items[pointer.selfIndex]!.quantity += pointer.count;
+				const source = inv.items[pointer.index]!;
+				const target = items[pointer.selfIndex];
+				if (target) {
+					if (target.id !== source.id) {
+						throw new Error('Player trade: Invalid pointer. Different items in same slot');
+					}
+					target.quantity += pointer.count;
 				} else {
-					items[pointer.selfIndex] = getInventoryItemById(inv.items[pointer.index]!.id)!(pointer.count);
+					const item = getInventoryItemById(source.id)!(pointer.count, source.damage);
+					if (source.data) {
+						item.data = { ...source.data };
+					}
+					items[pointer.selfIndex] = item;
 				}
 				const currentItem = items[pointer.selfIndex];
 				if (currentItem) {
@@ -167,7 +178,7 @@ export class PlayerTradeService implements IClientService {
 						throw new Error('Player trade: Invalid pointer item flag forbid selling');
 					}
 
-					if ((invItem && (invItem.maxQuantity || INV_DEFAULT_STACK) < currentItem.quantity) || (invItem && invItem.maxDurability && invItem.maxDurability >= (currentItem.damage || 0))) {
+					if (invItem && (invItem.maxQuantity || INV_DEFAULT_STACK) < currentItem.quantity) {
 						throw new Error('Player trade: Invalid pointer over stack');
 					}
 				}
@@ -188,8 +199,21 @@ export class PlayerTradeService implements IClientService {
 		return items;
 	}
 
-	private acceptInvitation(notificationId: number, sender: IClient, receiver: IClient) {
-		this.clearExpiration(notificationId);
+	private acceptInvitation(sender: IClient, receiver: IClient) {
+		if (sender.offline || receiver.offline) {
+			if (!receiver.offline) {
+				saySystem(receiver, receiver.localization.get(lPlayerIsOffline));
+			}
+			return;
+		}
+		if (sender.map !== receiver.map) {
+			return saySystem(receiver, receiver.localization.get(lTargetPlayerIsTooFarAway));
+		}
+		for (const client of [sender, receiver]) {
+			if (this.getClientTrade(client)) {
+				this.cancelTrade(client);
+			}
+		}
 		let tradeId = this.lastId++;
 
 		const tradeTracker: TradeTracker = {
@@ -322,7 +346,7 @@ export class PlayerTradeService implements IClientService {
 			this.destroyTrade(id);
 			const l = client.pony.nameBad ? lTradePlayerCanceledTradeBad : lTradePlayerCanceledTrade;
 			saySystem(other.client, other.client.localization.get(l).replace('$NAME', self.client.pony.name || ''));
-			saySystem(self.client, other.client.localization.get(lTradeYouCanceledTrade));
+			saySystem(self.client, self.client.localization.get(lTradeYouCanceledTrade));
 		} else {
 			client.interactableInterface(INTERACTION_CLOSE);
 		}
@@ -352,6 +376,9 @@ export class PlayerTradeService implements IClientService {
 			if (price < 0) {
 				client.reporter.mod.other('Player trade: Attempted to set negative trade price!');
 				return;
+			}
+			if (price > MAX_MONEY_TRANSFER) {
+				price = MAX_MONEY_TRANSFER;
 			}
 			const have = client.money.get();
 			if (price > have) {
@@ -408,6 +435,7 @@ export class PlayerTradeService implements IClientService {
 				// check player calculate hash with server calculated hash to ensure player is trading data is sync with server
 				if (serverHash === hash) {
 					playerTrade.confirmed = value;
+					playerTrade.confirmedDeal = JSON.stringify(playerData.map(({ items, price }) => ({ items, price })));
 					client.reporter.systemLog(`Player trade: Confirmed`);
 				} else {
 					client.reporter.systemLog('Player trade: Error (mismatch hash)');
@@ -417,8 +445,16 @@ export class PlayerTradeService implements IClientService {
 				client.reporter.systemLog('Player trade: Rejected');
 			}
 
+			const bothConfirmed = trade.player0.confirmed && trade.player1.confirmed;
+			const sameDeal = trade.player0.confirmedDeal === trade.player1.confirmedDeal;
+			if (bothConfirmed && !sameDeal) {
+				trade.player0.confirmed = false;
+				trade.player1.confirmed = false;
+				client.reporter.systemLog('Player trade: Error (deal changed after confirmation)');
+			}
+
 			this.updateInterface(id);
-			if (trade.player0.confirmed && trade.player1.confirmed) {
+			if (bothConfirmed && sameDeal) {
 				this.executeTrade(trade);
 			}
 		} else {
@@ -441,6 +477,10 @@ export class PlayerTradeService implements IClientService {
 		saySystem(player0C, player0Msg ? useLocale(player0Msg, player0C.localization) : useLocale(lTradeFailed, player0C.localization));
 		saySystem(player1C, player2Msg ? useLocale(player2Msg, player1C.localization) : useLocale(lTradeFailed, player1C.localization));
 		this.destroyTrade(tradeTracker.id);
+	}
+	private notEnoughSpaceMessage(client: IClient, fullClient: IClient) {
+		const message = fullClient.pony.nameBad ? lTradeNotEnoughSpaceInInventoryBad : lTradeNotEnoughSpaceInInventory;
+		return useLocale(message, client.localization).replace('$NAME', fullClient.pony.name || '');
 	}
 	executeTrade(tradeTracker: TradeTracker) {
 		const player0C = tradeTracker.player0.client;
@@ -503,10 +543,8 @@ export class PlayerTradeService implements IClientService {
 		for (let i = 0; i < items0.length; i++) {
 			if (items0[i]) {
 				while (items0[i]!.quantity){
-					if (!addOneItemToInventory(items0[i]!, player1Inv, player1Inv.items.length)) {
-						const loc = tradeTracker.player0.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLow : lYouOfferlTradePlayersBalanceTooLowBad;
-						const p1msg = useLocale(loc, tradeTracker.player1.client.localization).replace('$NAME', tradeTracker.player0.client.pony.name || '');
-						this.failTrade(tradeTracker, 'Unable to add item in to player\'s inventory', lTradeYouDoNotEnoughSpaceInInventory, p1msg);
+					if (!addOneItemToInventory(items0[i]!, player1Inv, player1C.inventory.size())) {
+						this.failTrade(tradeTracker, 'Unable to add item in to player\'s inventory', this.notEnoughSpaceMessage(player0C, player1C), lTradeYouDoNotEnoughSpaceInInventory);
 						return;
 					}
 				}
@@ -516,10 +554,8 @@ export class PlayerTradeService implements IClientService {
 		for (let i = 0; i < items1.length; i++) {
 			if (items1[i]) {
 				while (items1[i]!.quantity) {
-					if (!addOneItemToInventory(items1[i]!, player0Inv, player0Inv.items.length)) {
-						const loc = tradeTracker.player1.client.pony.nameBad ? lYouOfferlTradePlayersBalanceTooLow : lYouOfferlTradePlayersBalanceTooLowBad;
-						const p1msg = useLocale(loc, tradeTracker.player0.client.localization).replace('$NAME', tradeTracker.player1.client.pony.name || '');
-						this.failTrade(tradeTracker, 'Unable to add item in to player\'s inventory', p1msg, lTradeYouDoNotEnoughSpaceInInventory);
+					if (!addOneItemToInventory(items1[i]!, player0Inv, player0C.inventory.size())) {
+						this.failTrade(tradeTracker, 'Unable to add item in to player\'s inventory', lTradeYouDoNotEnoughSpaceInInventory, this.notEnoughSpaceMessage(player1C, player0C));
 						return;
 					}
 				}
@@ -552,7 +588,7 @@ export class PlayerTradeService implements IClientService {
 				client.reporter.mod.other(`Player trade: Sent invalid item pointer ${pointer}[${i}]`);
 				return false;
 			}
-			if (pointer.selfIndex < 0 || pointer.selfIndex > TRADE_SLOTS) {
+			if (pointer.selfIndex < 0 || pointer.selfIndex >= TRADE_SLOTS) {
 				return false;
 			}
 			const item = inventory.items[pointer.index];
@@ -580,8 +616,7 @@ export class PlayerTradeService implements IClientService {
 		return true;
 	}
 
-	private rejectInvitation(id: number, sender: IClient, receiver: IClient) {
-		this.clearExpiration(id);
+	private rejectInvitation(sender: IClient, receiver: IClient) {
 		sender.reporter.systemLog(`Player trade: Sent trade request rejected`);
 		const message = receiver.pony.nameBad ?
 		sender.localization.get(lSentTradeRejectBadName) :
@@ -592,17 +627,5 @@ export class PlayerTradeService implements IClientService {
 		if (this.declines.count(sender) >= DECLINE_LIMIT) {
 			this.onDeclineLimit(sender);
 		}
-	}
-
-	private clearExpiration(requestId: number) {
-		const timer = this.expirations.get(requestId);
-
-		if (timer === undefined) {
-			DEVELOPMENT && console.error(`Player trade: Request ${requestId} has no expiration`);
-			return;
-		}
-
-		this.expirations.delete(requestId);
-		clearTimeout(timer);
 	}
 }
