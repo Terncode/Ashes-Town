@@ -22,7 +22,6 @@ const REQUEST_LIFETIME = MINUTE;
 
 export class MoneyTransferService {
 	private readonly declines = new ActionLimiter(DECLINE_WINDOW, DECLINE_LIMIT);
-	private readonly expirations = new Map<number, NodeJS.Timeout>();
 	private currencyName = 'caps';
 
 	constructor(
@@ -42,7 +41,7 @@ export class MoneyTransferService {
 			return saySystem(client, refusal);
 		}
 
-		const requestId = this.notifications.addNotification(target, {
+		const requestId: number = this.notifications.addNotification(target, {
 			id: 0,
 			sender: client,
 			sound: AudioSprite.EventNotificationPingAdminnotification,
@@ -51,14 +50,23 @@ export class MoneyTransferService {
 			message: target.localization.get(lTransferMoneyNotification).replace(/\$AMOUNT/g, amount.toString()),
 			flags: NotificationFlags.Accept | NotificationFlags.Reject | NotificationFlags.Ignore |
 				(client.pony.nameBad ? NotificationFlags.NameBad : 0),
-			accept: () => this.acceptTransfer(requestId, client, target, amount),
-			reject: () => this.rejectTransfer(requestId, client, target),
+			accept: () => {
+				clearTimeout(expiration);
+				this.acceptTransfer(client, target, amount);
+			},
+			reject: () => {
+				clearTimeout(expiration);
+				this.rejectTransfer(client, target);
+			},
 		});
 
-		this.expirations.set(requestId, setTimeout(() => {
+		if (!requestId) {
+			return saySystem(client, client.localization.get(lCannotTransfer));
+		}
+
+		const expiration = setTimeout(() => {
 			this.notifications.removeNotification(target, requestId);
-			this.expirations.delete(requestId);
-		}, REQUEST_LIFETIME));
+		}, REQUEST_LIFETIME);
 
 		const message = target.pony.nameBad ?
 			client.localization.get(lSendTransferRequestBadName) :
@@ -98,9 +106,7 @@ export class MoneyTransferService {
 		return client.offline ? client.localization.get(lPlayerIsOffline) : undefined;
 	}
 
-	private acceptTransfer(id: number, sender: IClient, receiver: IClient, amount: number) {
-		this.clearExpiration(id);
-
+	private acceptTransfer(sender: IClient, receiver: IClient, amount: number) {
 		if (sender.offline && !receiver.offline) {
 			saySystem(receiver, receiver.localization.get(lTransferFailedPlayerOffline));
 		}
@@ -133,12 +139,11 @@ export class MoneyTransferService {
 		}
 	}
 
-	private rejectTransfer(id: number, sender: IClient, receiver: IClient) {
-		this.clearExpiration(id);
-		sender.reporter.systemLog(`Transfer request ${this.currencyName} transfer`);
+	private rejectTransfer(sender: IClient, receiver: IClient) {
+		sender.reporter.systemLog(`Transfer ${this.currencyName} request rejected`);
 		const message = receiver.pony.nameBad ?
-			receiver.localization.get(lTransferRejectedBadName) :
-			receiver.localization.get(lTransferRejected).replace(/\$NAME/g, receiver.pony.name || '');
+			sender.localization.get(lTransferRejectedBadName) :
+			sender.localization.get(lTransferRejected).replace(/\$NAME/g, receiver.pony.name || '');
 
 		saySystem(sender, message);
 
@@ -147,24 +152,12 @@ export class MoneyTransferService {
 		}
 	}
 
-	private clearExpiration(requestId: number) {
-		const timer = this.expirations.get(requestId);
-
-		if (timer === undefined) {
-			DEVELOPMENT && console.error(`Request ${requestId} has no expiration`);
-			return;
-		}
-
-		this.expirations.delete(requestId);
-		clearTimeout(timer);
-	}
-
 	private hasEnoughCaps(client: IClient, amount: number): boolean {
 		if (amount > MAX_MONEY_TRANSFER) {
 			client.reporter.danger(`Tried to transfer more ${this.currencyName} that is allowed!`);
 			return false;
 		}
-		if (amount <= 0) {
+		if (amount <= 0 || !Number.isInteger(amount)) {
 			client.reporter.danger(`Tried to transfer less ${this.currencyName} that is allowed!`);
 			return false;
 		}
