@@ -8,7 +8,7 @@ import { addItemToInventoryClient, removeOneFromInventoryByBehind } from './inve
 import { getInventoryItemByHash } from '../common/inventory';
 import { DEFINED_RANDOM_SEED5 } from '../generated/seededRandom';
 import { SeededMath } from './seededMath';
-import { lItemCannotBeBought, lItemCannotBeSold, lTraderNoLongerExist, lToFarAwayFromTheTrader, lTradeDoesNotExist } from './localization/langTrade';
+import { lItemCannotBeBought, lItemCannotBeSold, lTraderNoLongerExist, lToFarAwayFromTheTrader, lTradeDoesNotExist, lTradeYouDoNotEnoughSpaceInInventory } from './localization/langTrade';
 import { lYouDonNotHaveEnoughMoney } from './localization/langMisc';
 import { encodeIntractableInterface, INTERACTION_CLOSE } from '../common/encoders/interactableEncoder';
 import { useLocale } from '../common/localization';
@@ -116,7 +116,7 @@ export async function trade(client: IClient, tradeID: number, id: number, price:
 	}
 
 	const maxDistance = 7;
-	const tooFar = distance(client.pony, trader) > maxDistance;
+	const tooFar = client.map !== trader.map || distance(client.pony, trader) > maxDistance;
 	if (tooFar) {
 		client.interactableInterface(INTERACTION_CLOSE);
 		return saySystem(client, client.localization.get(lToFarAwayFromTheTrader));
@@ -182,7 +182,9 @@ export async function trade(client: IClient, tradeID: number, id: number, price:
 				}
 				const item = createItem(1);
 				const added = addItemToInventoryClient(client, item);
-				if (added) {
+				if (!added) {
+					saySystem(client, client.localization.get(lTradeYouDoNotEnoughSpaceInInventory));
+				} else {
 					client.inventory.sync();
 					const newCapsValue = client.money.get() - trade.buyPrice;
 					client.money.set(newCapsValue);

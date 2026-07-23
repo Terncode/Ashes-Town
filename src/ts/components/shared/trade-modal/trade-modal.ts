@@ -105,6 +105,7 @@ export class TradeModal implements OnInit, OnDestroy {
 				const item = getInventoryItemByHash(trade.id)!;
 				const value = canAddItemToInventory(item(1)!, this.game.__inventory, getInventorySlotsCount(this.game.__model.supporter));
 				this.canAdd.set(trade.id, value);
+				return value;
 			}
 			return exist;
 		}

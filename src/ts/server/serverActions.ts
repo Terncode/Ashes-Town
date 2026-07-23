@@ -599,7 +599,7 @@ export class ServerActions implements IServerActions, SocketServer {
 			setEntityExpression(this.pony, undefined, 0);
 		}
 	}
-	@Method({ promise: true, binary: [Bin.I8, Bin.I8, Bin.I32, Bin.U8Array] })
+	@Method({ promise: true, binary: [Bin.I8, Bin.I32, Bin.I32, Bin.U8Array] })
 	async interactInterface(type: IntractableInterfaceType, intractableId: number, id: number, dataBuffer: Uint8Array): Promise<void> {
 		validateNumber(type, 'type');
 		validateNumber(intractableId, 'intractableId');

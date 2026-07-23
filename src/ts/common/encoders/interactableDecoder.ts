@@ -32,7 +32,7 @@ export function decodeIntractableInterface(buffer: Uint8Array): IntractableInter
 }
 
 export function decodePickable(reader: BinaryReader): PickableIntractableInterface {
-	const id = readUint8(reader);
+	const id = readUint32(reader);
 	const itemsLen = readUint8(reader);
 	const items: number[] = [];
 	for (let i = 0; i < itemsLen; i++) {
@@ -46,7 +46,7 @@ export function decodePickable(reader: BinaryReader): PickableIntractableInterfa
 }
 
 function decodeTrade(reader: BinaryReader): TradeIntractableInterface {
-	const id = readUint8(reader);
+	const id = readUint32(reader);
 	const len = readUint8(reader);
 	const trades: DetailedTrade[] = [];
 	for (let i = 0; i < len; i++) {

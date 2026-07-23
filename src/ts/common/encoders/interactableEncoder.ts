@@ -46,7 +46,7 @@ export function encodePickable(pickable: PickableIntractableInterface) {
 	const bufferSize = BYTE_LEN_UINT8 /* type */ + BYTE_LEN_UINT32 /* id */ + BYTE_LEN_UINT8 /* len */ + (data.items.length * BYTE_LEN_UINT32) + (getBufferLengthWithLength(stringBuffer));
 	const writer = createBinaryWriter(bufferSize);
 	writeUint8(writer, IntractableInterfaceType.Pickable);
-	writeUint8(writer, data.id);
+	writeUint32(writer, data.id);
 	writeUint8(writer, data.items.length);
 	for (let i = 0; i < data.items.length; i++) {
 		writeUint32(writer, data.items[i]);
@@ -66,10 +66,10 @@ export function encodeTrade(trade: TradeIntractableInterface) {
 		stringBuffers += getBufferLengthWithLength(names[i]);
 	}
 
-	const bufferSize = BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + BYTE_LEN_UINT8 + (detailedTradeOffset * data.trades.length) + stringBuffers;
+	const bufferSize = BYTE_LEN_UINT8 + BYTE_LEN_UINT32 + BYTE_LEN_UINT8 + (detailedTradeOffset * data.trades.length) + stringBuffers;
 	const writer = createBinaryWriter(bufferSize);
 	writeUint8(writer, IntractableInterfaceType.Trade);
-	writeUint8(writer, data.id);
+	writeUint32(writer, data.id);
 	writeUint8(writer, data.trades.length);
 	for (let i = 0; i < data.trades.length; i++) {
 		encodeDetailedTrade(writer, data.trades[i], names[i]);
