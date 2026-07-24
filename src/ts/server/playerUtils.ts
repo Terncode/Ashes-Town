@@ -51,7 +51,7 @@ import { Language, DefinedLocalization } from '../common/localization';
 import { InventoriesService } from './services/inventoriesService';
 import { getTradeEntity } from './tradeItems';
 import { getInventorySlotsCount, holdableMap } from '../common/inventory';
-import { handleItemDrop, isEqualWeaponData } from './inventoryServerUtils';
+import { canDropItem, createHeldInventoryItem, handleItemDrop, isEqualWeaponData } from './inventoryServerUtils';
 import { lPickupCoolDownMessage, lYouHaveToDropItemBefAction, lYouHaveToDropItemBefPick } from './langServer';
 import { validateItem } from './controllerUtils';
 import { lDeathAlcoholOverdose, lDeathMintAlsOverdose, lDeathOutOfHealth, lKilledByPlayer, lNotFeelingGood } from './localization/langMisc';
@@ -1794,8 +1794,8 @@ export function execAction(client: IClient, action: Action, settings: GameServer
 				if (inv) {
 					if (client.accountSettings.disableInvItemPickups || client.accountSettings.disableInvItemRendering) {
 						saySystem(client, 'You need to enabled item drops to execute this action');
-					} else {
-						const result = handleItemDrop(client, inv(1), world);
+					} else if (canDropItem(client, inv)) {
+						const result = handleItemDrop(client, createHeldInventoryItem(client, inv), world);
 						if (result) {
 							client.reporter.systemLog(`Dropped item from mouth ${inv.id} ${client.pony.x} ${client.pony.y}`);
 							unholdItem(client.pony);

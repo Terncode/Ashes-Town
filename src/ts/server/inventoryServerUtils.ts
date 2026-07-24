@@ -308,13 +308,24 @@ export function inventoryItemRemove(client: IClient, inventoryItemPos: number, a
 	return true;
 }
 
-export function dropItemFromInventory(client: IClient, inventoryItemPos: number, world: World, amount = 1): boolean {
-	if (client.isSwitchingMap) {
+export function canDropItem(client: IClient, createItem: CreateInventoryItem) {
+	if (client.shadowed) {
+		saySystem(client, 'You cannot drop this item right now');
 		return false;
 	}
+	if (hasFlag(createItem.flags, InventoryItemFlags.CannotDropOnPublicMap) && client.map.usage === MapUsage.Public) {
+		if (hasFlag(createItem.flags, InventoryItemFlags.CannotDropOnPrivateMap)) {
+			saySystem(client, 'You cannot drop this item');
+		} else {
+			saySystem(client, 'You can only drop this item in party house');
+		}
+		return false;
+	}
+	return true;
+}
 
-	if (client.shadowed) {
-		saySystem(client, 'You can might not drop this item right now');
+export function dropItemFromInventory(client: IClient, inventoryItemPos: number, world: World, amount = 1): boolean {
+	if (client.isSwitchingMap) {
 		return false;
 	}
 
@@ -334,12 +345,7 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 		client.inventory.sync();
 		return false;
 	}
-	if (hasFlag(createItemMethod.flags, InventoryItemFlags.CannotDropOnPublicMap) && client.map.usage === MapUsage.Public) {
-		if (hasFlag(createItemMethod.flags, InventoryItemFlags.CannotDropOnPrivateMap)) {
-			saySystem(client, 'You cannot drop this item');
-		} else {
-			saySystem(client, 'You can only drop this item in party house');
-		}
+	if (!canDropItem(client, createItemMethod)) {
 		return false;
 	}
 
@@ -360,6 +366,10 @@ export function dropItemFromInventory(client: IClient, inventoryItemPos: number,
 	return false;
 }
 
+function isWaterTile(tile: TileType) {
+	return tile === TileType.SewerWater || tile === TileType.SwampWater || tile === TileType.Water || tile === TileType.StableWater;
+}
+
 export function handleItemDrop(client: IClient, invItem: InventoryItem, world: World, amount = 1, additionalData?: AdditionalHoldData) {
 	const { x, y } = client.pony;
 	const offset = 1;
@@ -367,9 +377,7 @@ export function handleItemDrop(client: IClient, invItem: InventoryItem, world: W
 	let xx = facingRight ? x + offset : x - offset;
 	const maxIteration = 5;
 	for (let i = 0; i < maxIteration; i++) {
-		const tile = getTile(client.map, x, y);
-		const isDisallowedTile = tile === TileType.SewerWater || tile === TileType.SwampWater || tile === TileType.Water || tile === TileType.StableWater;
-		const colliding = isDisallowedTile || isEntityColliding(xx, y, client.map, false);
+		const colliding = isEntityColliding(xx, y, client.map, false) || isWaterTile(getTile(client.map, xx, y));
 		if (colliding) {
 			if (facingRight) {
 				xx -= 0.1;
@@ -475,9 +483,9 @@ export function dropInventoryItem(invItem: InventoryItem, x: number, y: number, 
 				}
 			}
 			clientInteract.reporter.systemLog(`Picked up ${JSON.stringify(itemsAdded)} ${serverEntity.x} ${serverEntity.y}`);
-			if (entity.despawnTimeout) {
-				clearTimeout(entity.despawnTimeout);
-				entity.despawnTimeout = undefined;
+			if (serverEntity.despawnTimeout) {
+				clearTimeout(serverEntity.despawnTimeout);
+				serverEntity.despawnTimeout = undefined;
 			}
 			// invalidating inventory item
 			serverEntity.trigger = (_, client) => {
