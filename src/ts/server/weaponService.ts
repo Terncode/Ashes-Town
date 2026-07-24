@@ -2,8 +2,9 @@ import { random, sample } from '../lodash';
 import { isEntityColliding } from '../common/collision';
 import { hasHeadTurned, isFacingRight, isFlying, isLyingState, isMoving, isPonyLying, isPonySitting, isSittingState } from '../common/entities/entityUtils';
 import { gunHoldWeapons, battleSaddleWeapons } from '../common/weapons/weaponCommon';
-import { Action, AUTOMATIC_MODES, FiringMode, MapFirearmUsage, FirearmWeaponDescription, EntityState } from '../common/interfaces/interfaces';
+import { Action, AUTOMATIC_MODES, FiringMode, MapFirearmUsage, FirearmWeaponDescription, EntityState, WeaponData, CreateInventoryItem } from '../common/interfaces/interfaces';
 import { getItemFromHoldable } from '../common/inventory';
+import { getBattleSaddleInvItem } from '../common/battleSaddleMap';
 import { DefinedLocalization } from '../common/localization';
 import { attachDebugMethod, delay, distanceXY, hasFlag, point, setFlag } from '../common/utils';
 import { saySystem } from './chat';
@@ -151,19 +152,25 @@ export class WeaponService {
 			return true;
 		}
 
+		if (!data.magazine) {
+			client.firearmState.sync();
+			return false;
+		}
+
 		//TODO: Make torch reducing the value
-		if (firingMode !== FiringMode.Automatic && firingMode !== FiringMode.Torch) {
-			this.wearOff(weaponDef, mouth, client, firingMode);
+		if (firingMode !== FiringMode.Torch) {
+			broke = this.wearOff(weaponDef, mouth, client, firingMode) === TickProgress.Break;
 		}
 		// handles gun bullet roller
-		if (firingMode && hasFlag(this.rollerModes, firingMode)) {
+		if (!broke && firingMode && hasFlag(this.rollerModes, firingMode)) {
 			let timeOutValue = this.shooting.get(client);
 			if (!timeOutValue) {
 				client.firearmState.state.rapidShooting = true;
 				client.firearmState.sync();
 				const shooterRoller = { fireRate: weaponDef.specifications.fireRate } as Partial<ShootingRoller>;
 				timeOutValue = this.createTimeoutFn(shooterRoller as ShootingRoller, client, weaponDef.specifications.fireRate, true, () => {
-					const result = this.wearOff(weaponDef, mouth, client, firingMode);
+					const heldData = mouth ? client.pony.holdData : client.pony.gunData;
+					const result = heldData === data ? this.wearOff(weaponDef, mouth, client, firingMode) : TickProgress.EmptyMag;
 					if (result === TickProgress.None) {
 						this.fire(mouth, firingMode, isLaser, map, client, weaponDef);
 						client.actionParam(-1, updateType, data);
@@ -177,7 +184,7 @@ export class WeaponService {
 				})!;
 				const r = this.mapping[firingMode];
 				if (r) {
-					timeOutValue.repeat = r;
+					timeOutValue.repeat = r - 1;
 				} else if (firingMode === FiringMode.Torch) {
 					timeOutValue.laserKey = this.world.bulletController.addLasterBullet(client, weaponDef);
 					timeOutValue.hold = hold;
@@ -190,7 +197,9 @@ export class WeaponService {
 		let laserType = isLaser ? firingMode : 0;
 
 		this.fire(mouth, firingMode!, isLaser, map, client, weaponDef);
-		client.actionParam(-1, updateType, data);
+		if (!broke) {
+			client.actionParam(-1, updateType, data);
+		}
 
 		this.updateObservableClients(pony, hold, mouth, broke, laserType);
 
@@ -222,17 +231,19 @@ export class WeaponService {
 			}
 		}
 		if (weaponDef.weaponDamage) {
-			const inv = getItemFromHoldable(hold);
+			const inv = mouth ? getItemFromHoldable(hold) : getBattleSaddleInvItem(hold);
 			if (inv && inv.maxDurability) {
-				holdData.damage += this.calculateRandomDamage(gunHoldWeapons.get(hold)!);
+				holdData.damage += this.calculateRandomDamage(weaponDef);
 				if (holdData.damage > inv.maxDurability) {
 					const unhold = mouth ? unholdItem : unholdGun;
-					const item = weaponDef.magazine(1, weaponDef.magazine.maxDurability! - holdData.magazine);
-					const added = addItemToInventoryClient(client, item);
-					if (!added) {
-						dropInventoryItem(item, client.pony.x, client.pony.y, this.world, client.map);
-					} else {
-						client.inventory.sync();
+					if (holdData.magazine) {
+						const item = weaponDef.magazine(1, holdData.magazine);
+						const added = addItemToInventoryClient(client, item);
+						if (!added) {
+							dropInventoryItem(item, client.pony.x, client.pony.y, this.world, client.map);
+						} else {
+							client.inventory.sync();
+						}
 					}
 					unhold(pony);
 					this.clearTimeout(client);
@@ -296,9 +307,6 @@ export class WeaponService {
 		if (!pony.options)
 			return false;
 
-		client.firearmState.state.reloading = true;
-		client.firearmState.sync();
-
 		const hold = mouth ? pony.options.hold : pony.options.gun;
 		const rawData = mouth ? pony.holdData : pony.gunData;
 		const updateType = mouth ? Action.HoldUpdate : Action.GunHoldUpdate;
@@ -310,7 +318,6 @@ export class WeaponService {
 		}
 		if (weaponDef?.firingModes === FiringMode.Melee)
 			return false;
-		const data = { ...rawData };
 		const mag = weaponDef.magazine;
 		if (!mag.maxDurability) {
 			if (DEVELOPMENT) {
@@ -318,13 +325,31 @@ export class WeaponService {
 			}
 			return false;
 		}
+		client.firearmState.state.reloading = true;
+		client.firearmState.sync();
+		setTimeout(() => {
+			client.firearmState.state.reloading = false;
+			if (client.offline) {
+				return;
+			}
+			const data = mouth ? client.pony.holdData : client.pony.gunData;
+			if (data === rawData) {
+				this.fillMagazine(client, rawData, mag);
+				client.actionParam(-1, updateType, rawData);
+			}
+			client.firearmState.sync();
+		}, weaponDef.specifications.reloadTime);
+		return true;
+	}
+
+	private fillMagazine(client: IClient, data: WeaponData, mag: CreateInventoryItem) {
 		const inventory = client.inventory.get();
 		for (let i = 0; i < inventory.items.length; i++) {
 			if (!inventory.items[i]) continue;
 
 			if (inventory.items[i]!.id === mag.id) {
 				while (inventory.items[i] && inventory.items[i]!.damage! > 0) {
-					if ((data.magazine || 0) < mag.maxDurability) {
+					if ((data.magazine || 0) < mag.maxDurability!) {
 						inventory.items[i]!.damage!--;
 						data.magazine = (data.magazine || 0) + 1;
 						if (inventory.items[i]!.damage! <= 0) {
@@ -338,19 +363,6 @@ export class WeaponService {
 		}
 		client.inventory.save(inventory);
 		client.inventory.sync();
-		setTimeout(() => {
-			client.firearmState.state.reloading = false;
-			if (mouth) {
-				client.pony.holdData = data;
-			} else {
-				client.pony.gunData = data;
-			}
-			if (!client.offline) {
-				client.firearmState.sync();
-				client.actionParam(-1, updateType, data);
-			}
-		}, weaponDef.specifications.reloadTime);
-		return true;
 	}
 
 	private clearTimeout(client: IClient) {
@@ -493,8 +505,8 @@ export class WeaponService {
 
 		for (let i = 0; i < checkers.length; i++) {
 			const clientLen = checkers[i].clientPonies.length;
+			const offset = random(0, clientLen);
 			for (let j = 0; j < clientLen; j++) {
-				let offset = random(0, clientLen);
 				const jj = (offset + j) % clientLen;
 				if (checkers[i].clientPonies[jj] === client)
 					continue;
