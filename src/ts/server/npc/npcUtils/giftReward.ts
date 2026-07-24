@@ -67,7 +67,7 @@ function giveWeaponGift(client: IClient, damage: number, world: World, map: Serv
 function giveRandomItemGift(client: IClient, damage: number, world: World, map: ServerMap) {
 	const inv = client.inventory.get();
 	if (addOneItemToInventory(invGiftRandomItem(1), inv, client.inventory.size())) {
-		const giftMessage = client.localization.get(lGiftWeaponGiven).replace('$DAMAGE', damage.toString());
+		const giftMessage = client.localization.get(lGiftRandomItemGiven).replace('$DAMAGE', damage.toString());
 		saySystem(client, giftMessage);
 		client.inventory.save(inv);
 		client.inventory.sync();
@@ -75,7 +75,7 @@ function giveRandomItemGift(client: IClient, damage: number, world: World, map: 
 		const fallback = client.localization.get(lGiftDroppedOnGround);
 		const weaponMessage = client.localization.get(lGiftRandomItemGiven).replace('$DAMAGE', damage.toString());
 		saySystem(client, `${weaponMessage}\n${fallback}`);
-		dropInventoryItem(invGiftWeapons(1), client.pony.x, client.pony.y, world, map);
+		dropInventoryItem(invGiftRandomItem(1), client.pony.x, client.pony.y, world, map);
 	}
 }
 
@@ -90,7 +90,7 @@ function giveLegacyItemGift(client: IClient, damage: number, world: World, map: 
 		const fallback = client.localization.get(lGiftDroppedOnGround);
 		const weaponMessage = client.localization.get(lGiftLegacyGiven).replace('$DAMAGE', damage.toString());
 		saySystem(client, `${weaponMessage}\n${fallback}`);
-		dropInventoryItem(invGiftWeapons(1), client.pony.x, client.pony.y, world, map);
+		dropInventoryItem(invGiftLegacy(1), client.pony.x, client.pony.y, world, map);
 	}
 }
 
@@ -103,20 +103,18 @@ export function createRewardWithGifts(onDamageDealt: number, world: World, map: 
 				break;
 			}
 		}
-		if (canHaveToys) {
-			const toyGift = randomBoolean();
-			const randomItem = randomBoolean();
-			const legacyItem = randomBoolean();
+		const toyGift = canHaveToys && randomBoolean();
+		const randomItem = randomBoolean();
+		const legacyItem = randomBoolean();
 
-			if (toyGift) {
-				giveToyGift(client, onDamageDealt, world, map);
-			} else if (randomItem) {
-				giveRandomItemGift(client, onDamageDealt, world, map);
-			} else if (legacyItem) {
-				giveLegacyItemGift(client, onDamageDealt, world, map);
-			} else {
-				giveWeaponGift(client, onDamageDealt, world, map);
-			}
+		if (toyGift) {
+			giveToyGift(client, onDamageDealt, world, map);
+		} else if (randomItem) {
+			giveRandomItemGift(client, onDamageDealt, world, map);
+		} else if (legacyItem) {
+			giveLegacyItemGift(client, onDamageDealt, world, map);
+		} else {
+			giveWeaponGift(client, onDamageDealt, world, map);
 		}
 	};
 
