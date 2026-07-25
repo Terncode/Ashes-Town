@@ -5,7 +5,7 @@ import {
 	Account, Auth, Character, Event, SupporterInvite, findAccountSafe, ID, FriendRequest,
 	findFriendIds, findHidesForMerge, HideRequest
 } from '../db';
-import { accountChanged, accountMerged, RemovedDocument } from '../internal';
+import { accountChanged, accountMerged, getAccountInventory, RemovedDocument, setAccountInventory } from '../internal';
 import { logSystem } from '../logger';
 import { makeQueued } from '../utils/taskQueue';
 import { MergeData, MergeAccountData, AccountState, AccountFlags, MergeHideData
@@ -70,9 +70,9 @@ function dumpData(account: IAccount, friends: string[], hides: MergeHideData[]):
 }
 
 function mergeToys(a: number[] | number | undefined, b: number[] | number | undefined) {
-	a = convertToysToNewFormat(a);
+	a = [...convertToysToNewFormat(a)];
 	b = convertToysToNewFormat(b);
-	const len =  a > b ? a.length : b.length;
+	const len = Math.max(a.length, b.length);
 	for (let i = 0; i < len; i++) {
 		let value = a[i] || 0;
 		let value2 = b[i] || 0;
@@ -126,6 +126,11 @@ async function merge(
 		findFriendIds(withId),
 		findHidesForMerge(id),
 		findHidesForMerge(withId),
+	]);
+
+	[account.inventory, merge.inventory] = await Promise.all([
+		getAccountInventory(id),
+		getAccountInventory(withId),
 	]);
 
 	const data: MergeData = {
@@ -191,6 +196,7 @@ async function merge(
 		]).then(() => HideRequest.deleteMany({ target: account._id, source: account._id }).exec()),
 	]);
 
+	await setAccountInventory(id, inventory);
 	await removeDuplicateFriendRequests(id);
 	await merge.deleteOne();
 	await kickFromAllServers(withId);
@@ -242,14 +248,14 @@ export async function split(
 	});
 
 	const accountUpdate: UpdateQuery<IAccount> = {
-		note: `${account.note}\nsplit: [${unmerge._id}]`.trim(),
+		note: `${account.note || ''}\nsplit: [${unmerge._id}]`.trim(),
 		state: keep.state,
 	};
 
-	const removeIgnores = difference(split.ignores, account.ignores || []);
+	const removeIgnores = difference(split.ignores, keep.ignores || []);
 
 	if (removeIgnores.length) {
-		accountUpdate.$pull = { ignores: removeIgnores };
+		accountUpdate.$pull = { ignores: { $in: removeIgnores } };
 	}
 
 	const newCounters = split.counters || {};
@@ -257,7 +263,7 @@ export async function split(
 	if (Object.keys(newCounters).length > 0) {
 		const oldCounters = account.counters || {} as any;
 		const counters = mapValues(newCounters, (value, key) => Math.max(0, toInt(oldCounters[key]) - toInt(value)));
-		accountUpdate.counters = counters;
+		accountUpdate.counters = { ...oldCounters, ...counters };
 	}
 
 	const authIds = split.auths.map(x => x.id);
