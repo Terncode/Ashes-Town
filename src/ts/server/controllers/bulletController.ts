@@ -118,7 +118,10 @@ export class BulletController extends Controller {
 		for (let i = 0; i < checkRegions.length; i++) {
 			if (checkRegions[i]) {
 				for (let j = 0; j < checkRegions[i]!.clientPonies.length; j++) {
-					if (checkRegions[i]!.clientPonies[j].offline)
+					const target = checkRegions[i]!.clientPonies[j];
+					if (target === client || target.offline || target.dead)
+						continue;
+					if (map.firearmUsage === MapFirearmUsage.PartyOnly && (!client.party || target.party !== client.party))
 						continue;
 					const actualRage = right ? range : -range;
 					const dist = distanceXY(pony.x + actualRage, pony.y,
@@ -187,7 +190,7 @@ export class BulletController extends Controller {
 				const dis = distance(checkers[i]!.clientPonies[jj].pony, bullet);
 				if (dis < killDist) {
 					const bulletDistance = distance(bullet.initialPos, bullet);
-					const distanceDamage = 1 - (bulletDistance / 20);
+					const distanceDamage = Math.max(0, 1 - (bulletDistance / 20));
 					const bulletDamage = Math.floor(bullet.weaponDef.specifications.damage * distanceDamage);
 					if (bulletDamage) {
 						const randomDamage = this.getRandomDamage(bulletDamage);

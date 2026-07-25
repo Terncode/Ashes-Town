@@ -1921,7 +1921,7 @@ export function meleeAttack(client: IClient, weapon: WeaponDescriptionMelee, wor
 					const bounds = getHitboxBoundsWorldCords(pony.x, pony.y, pony.state, weapon.entityType);
 					if (bounds) {
 						const hit = pointInXYWH(entity.x, entity.y, bounds.hitbox.x, bounds.hitbox.y, bounds.hitbox.w, bounds.hitbox.h);
-						if (hit && entity.region && includes(entity.region.killables, entity)) {
+						if (hit && entity.region && client.map.__regions.includes(entity.region) && includes(entity.region.killables, entity)) {
 							const dist = distance(entity, bounds.anchor);
 							const maxDist = Math.max(bounds.hitbox.w, bounds.hitbox.h);
 							const totalDamage = 1 - dist / maxDist; //clamp(dist / maxDist, 0.25, 1);
