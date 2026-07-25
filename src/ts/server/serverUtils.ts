@@ -378,25 +378,23 @@ export class ClientsMapper {
 			const set = this.duplicated.get(client.accountId);
 			if (set) {
 				set.delete(client);
-
-				this.mappedByTokenId.delete(client.tokenId!);
-				this.mappedByCharacterId.delete(client.characterId!);
-				if (client.pony.id) {
-					this.mappedByPonyId.delete(client.pony.id);
-				}
-				if (set.size > 0) {
-					return;
-				} else {
+				if (!set.size) {
 					this.duplicated.delete(client.accountId);
+				} else if (this.mappedByAccountId.get(client.accountId) === client) {
+					this.mappedByAccountId.set(client.accountId, Array.from(set).pop()!);
 				}
 			}
 		}
 
-		this.mappedByAccountId.delete(client.accountId);
-		this.mappedByTokenId.delete(client.tokenId!);
-		this.mappedByCharacterId.delete(client.characterId!);
-		if (client.pony.id) {
-			this.mappedByPonyId.delete(client.pony.id);
+		this.unmap(this.mappedByAccountId, client.accountId, client);
+		this.unmap(this.mappedByTokenId, client.tokenId!, client);
+		this.unmap(this.mappedByCharacterId, client.characterId, client);
+		this.unmap(this.mappedByPonyId, client.pony.id, client);
+	}
+
+	private unmap<T>(map: Map<T, IClient>, key: T, client: IClient) {
+		if (map.get(key) === client) {
+			map.delete(key);
 		}
 	}
 
