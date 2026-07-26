@@ -26,6 +26,10 @@ export function startGameLoop(game: Game, onError = (e: Error) => console.error(
 	let fps = 0;
 
 	function step(now: number, draw: boolean) {
+		if (cancelled) {
+			return;
+		}
+
 		if (draw) {
 			handle = requestAnimationFrame(onFrame);
 		}
@@ -54,17 +58,19 @@ export function startGameLoop(game: Game, onError = (e: Error) => console.error(
 		}
 
 		last = now;
+
+		if (!cancelled) {
+			backup = setTimeout(onTimer, 1000 / 10);
+		}
 	}
 
 	function onTimer() {
 		step(Math.round(performance.now()), false);
-		backup = setTimeout(onTimer, 1000 / 10);
 	}
 
 	function onFrame() {
 		clearTimeout(backup);
 		step(Math.round(performance.now()), true);
-		backup = setTimeout(onTimer, 1000 / 10);
 	}
 
 	function cancel() {
