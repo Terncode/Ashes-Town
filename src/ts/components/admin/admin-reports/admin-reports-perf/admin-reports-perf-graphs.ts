@@ -47,6 +47,7 @@ export class AdminReportsPerfGraphs implements OnDestroy {
 	enableDisable() {
 		if (this.sub) {
 			this.sub.unsubscribe();
+			this.sub = undefined;
 		} else {
 			this.sub = this.model.eventPrefUpdate.subscribe(e => {
 				this.lastUpdateTime.push(e.lastUpdateTime);

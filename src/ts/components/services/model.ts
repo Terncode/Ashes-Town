@@ -412,10 +412,14 @@ export class Model {
 		const image = new Image();
 		return new Promise<HTMLImageElement>((resolve, reject) => {
 			image.addEventListener('load', () => {
+				URL.revokeObjectURL(url);
 				mapCache.set(key, image);
 				resolve(image);
 			});
-			image.addEventListener('error', reject);
+			image.addEventListener('error', e => {
+				URL.revokeObjectURL(url);
+				reject(e);
+			});
 			image.src = url;
 		});
 	}

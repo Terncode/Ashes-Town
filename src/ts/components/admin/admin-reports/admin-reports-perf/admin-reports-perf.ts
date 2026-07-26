@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel } from '../../../services/adminModel';
 import { TimingEntry, TimingEntryType, WorldPerfStats, defaultWorldPerfStats } from '../../../../common/interfaces/adminInterfaces';
 import { findById, pointInRect, clamp } from '../../../../common/utils';
@@ -31,7 +31,7 @@ const timePadding = 10; // ms
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class AdminReportsPerf {
+export class AdminReportsPerf implements OnDestroy {
 	@ViewChild('container', { static: true }) container!: ElementRef;
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef;
 	@ViewChild('tooltip', { static: true }) tooltip!: ElementRef;
@@ -47,17 +47,24 @@ export class AdminReportsPerf {
 	private endTimeFrom = 0;
 	private frame: any = 0;
 	private lastZoom = 0;
+	private updateInterval: any;
+	private devInterval: any;
 	constructor(private model: AdminModel) {
 		if (DEVELOPMENT) {
-			const interval = setInterval(() => {
+			this.devInterval = setInterval(() => {
 				if (findById(this.model.state.gameServers, 'dev')) {
-					clearInterval(interval);
+					clearInterval(this.devInterval);
 					this.load('dev');
 				}
 			}, 100);
 		}
 
-		setInterval(this.update, frameTime, this);
+		this.updateInterval = setInterval(this.update, frameTime, this);
+	}
+	ngOnDestroy() {
+		clearInterval(this.devInterval);
+		clearInterval(this.updateInterval);
+		cancelAnimationFrame(this.frame);
 	}
 	get servers() {
 		return this.model.state.gameServers.map(s => s.id);

@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, HostListener, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { audioFiles } from "../../../generated/audioFiles";
 import { faHome, faSpinner } from "../../../client/icons";
 import { MusicSource, Playable, Point } from "../../../common/interfaces/interfaces";
@@ -19,7 +19,9 @@ const STORAGE_KEY = '_TOOLS_AUDIO_SEARCH';
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class ToolsAudio implements OnInit {
+export class ToolsAudio implements OnInit, OnDestroy {
+	private refreshInterval: any;
+	private destroyed = false;
 	readonly homeIcon = faHome;
 	readonly spinnerIcon = faSpinner;
 	@ViewChild('canvas', { static: true }) canvas!: ElementRef<HTMLCanvasElement>;
@@ -69,10 +71,18 @@ export class ToolsAudio implements OnInit {
 				this.error = 'Unable to load';
 				this.cdr.detectChanges();
 			}
-			setInterval(() => {
+			if (this.destroyed) {
+				return;
+			}
+
+			this.refreshInterval = setInterval(() => {
 				this.cdr.detectChanges();
 			})
 		})
+	}
+	ngOnDestroy() {
+		this.destroyed = true;
+		clearInterval(this.refreshInterval);
 	}
 	drawCanvas() {
 		const canvas = this.canvas.nativeElement;

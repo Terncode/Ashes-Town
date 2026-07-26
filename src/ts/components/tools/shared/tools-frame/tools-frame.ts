@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, Input, Output, EventEmitter, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Sprite, PonyInfo } from '../../../../common/interfaces/interfaces';
 
 let openedPopover: ToolsFrame;
@@ -10,7 +10,7 @@ let openedPopover: ToolsFrame;
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class ToolsFrame {
+export class ToolsFrame implements OnDestroy {
 	@Input() x = 0;
 	@Input() y = 0;
 	@Input() sprites!: Sprite[];
@@ -32,6 +32,9 @@ export class ToolsFrame {
 		if (this.popoverIsOpen) {
 			this.togglePopover();
 		}
+	}
+	ngOnDestroy() {
+		window.removeEventListener('mousedown', this.closePopover);
 	}
 	togglePopover() {
 		const rect = (this.element.nativeElement as HTMLElement).getBoundingClientRect();

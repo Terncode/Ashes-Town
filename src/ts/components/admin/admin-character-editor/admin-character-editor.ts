@@ -105,6 +105,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 		});
 	}
 	ngOnDestroy(): void {
+		this.accountSubscription && this.accountSubscription.unsubscribe();
 		this.characterSubscription && this.characterSubscription.unsubscribe();
 	}
 	changeToy(state: CharacterStateEx, toy?: ToyDef) {

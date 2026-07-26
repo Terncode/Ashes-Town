@@ -81,6 +81,7 @@ export class ModelSubscriber<T> {
 			removeItem(subscription.callbacks, callback);
 
 			if (subscription.callbacks.length === 0) {
+				clearTimeout(subscription.timeout);
 				subscription.timeout = setTimeout(() => {
 					this.socket.server.unsubscribe(this.type, id);
 					this.subscriptions.delete(id);

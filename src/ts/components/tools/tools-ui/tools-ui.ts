@@ -161,6 +161,7 @@ export class ToolsUI implements OnInit, OnDestroy {
 	}
 	ngOnDestroy() {
 		cancelAnimationFrame(this.animationFrame);
+		clearInterval(this.spamChatInterval);
 	}
 	get baseHairColor() {
 		return getBaseFill(this.pony.mane);
