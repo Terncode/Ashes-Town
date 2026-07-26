@@ -129,6 +129,7 @@ export class TemporaryEntities implements IClientService {
 		if (canPlaceFireEntity(entityRaw, client.pony, bounds, client.map, () => generator.next().value)) {
 			const entities = this.clientTempEntities.get(accountId) || [];
 			for (const ref of [...entities]) {
+				clearTimeout(ref.timeout.ref);
 				ref.serverMap.world.removeEntity(ref.entity, ref.serverMap);
 				removeItemFast(entities, ref);
 			}
@@ -184,7 +185,9 @@ export class TemporaryEntities implements IClientService {
 		let i = 0;
 		if (entities) {
 			for (const { entity } of [...entities] ) {
-				this.disposeOneCampfire(client.accountId, entity);
+				if (this.disposeOneCampfire(client.accountId, entity)) {
+					i++;
+				}
 			}
 		}
 		return i;
