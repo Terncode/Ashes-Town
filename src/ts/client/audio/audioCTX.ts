@@ -69,7 +69,7 @@ export class LiveBufferSource {
 	}
 	private disposeBuffer() {
 		if (this.source) {
-			this.source.onended = null;
+			this.source.removeEventListener('ended', this.onEnd);
 			this.source.disconnect(0);
 			// Scratch buffer for enabling iOS to dispose of web audio buffers correctly, as per:
 			// http://stackoverflow.com/questions/24119684
@@ -78,6 +78,7 @@ export class LiveBufferSource {
 					this.source.buffer = this.scratchBuffer;
 				} catch (e) {}
 			}
+			this.source = undefined;
 		}
 	}
 

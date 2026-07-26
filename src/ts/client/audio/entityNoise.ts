@@ -85,7 +85,7 @@ class SurfaceSounds {
 
 export class EntityNoise {
 	private surfaces = new SurfaceSounds();
-	private last = new Map<Entity, LastFrame>();
+	private last = new WeakMap<Entity, LastFrame>();
 	constructor(private __game: PonyTownGame, private audioEngine: AudioEngine) {}
 
 	soudify(entity: Entity) {
@@ -96,10 +96,6 @@ export class EntityNoise {
 		} else {
 			this.entityNoise(entity);
 		}
-	}
-
-	clear() {
-		this.last.clear();
 	}
 
 	private createOrReuse(pony: Pony, last?: LastFrame): LastFrame {

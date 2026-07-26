@@ -36,8 +36,9 @@ export class SoundChannel<T = undefined> {
 	}
 
 	onEvent = (playingSound: PlayingSound<T>, event: SoundEvent) => {
-		if (event === SoundEvent.End) {
+		if (event === SoundEvent.End || event === SoundEvent.Stop) {
 			removeItemFast(this.playing, playingSound);
+			playingSound.data = undefined;
 			this.pool.free(playingSound);
 		}
 	};
@@ -48,9 +49,7 @@ export class SoundChannel<T = undefined> {
 		let soundObj = this.pool.get(sound, chunk);
 
 		if (important && !soundObj && this.playing.length) {
-			const audio = this.playing.shift()!;
-			audio.stop();
-			this.pool.free(audio);
+			this.playing[0].stop();
 			soundObj = this.pool.get(sound, chunk);
 		}
 

@@ -121,10 +121,10 @@ export class AudioEngine {
 
 	stopAll() {
 		this.music.stop();
-		this.ambient.playing.forEach(s => s.stop());
-		this.notification.playing.forEach(s => s.stop());
-		this.entities.playing.forEach(s => s.stop());
-		this.ui.playing.forEach(s => s.stop());
+		this.ambient.playing.slice().forEach(s => s.stop());
+		this.notification.playing.slice().forEach(s => s.stop());
+		this.entities.playing.slice().forEach(s => s.stop());
+		this.ui.playing.slice().forEach(s => s.stop());
 	}
 
 	public static async load(
@@ -345,7 +345,7 @@ export class AudioEngine {
 		this.mapType = this.game?.__map.type;
 	}
 	private stopAllAmbientTracks() {
-		this.ambient.playing.forEach(e => e.stop());
+		this.ambient.playing.slice().forEach(e => e.stop());
 	}
 	private nextAmbientTrack() {
 		this.stopAllAmbientTracks();
