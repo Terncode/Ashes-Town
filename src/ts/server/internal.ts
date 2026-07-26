@@ -88,18 +88,25 @@ export function createApi<T extends {}>(host: string, url: string, apiToken: str
 					method: 'POST',
 					body: JSON.stringify({ method: key, args }),
 					headers: { 'api-token': apiToken, 'Content-Type': 'application/json' },
-				}).then(res => {
-					const contentType = res.headers.get('content-type') || res.headers.get('Content-Type') || '';
+				}).then(async res => {
+					const contentType = res.headers.get('content-type') || '';
+					const text = await res.text();
+					let data: any = text;
+
 					if (contentType.includes('application/json')) {
-						return res.text().then(res => {
-							try {
-								return JSON.parse(res);
-							} catch {
-								return res || null;
-							}
-						});
+						try {
+							data = JSON.parse(text);
+						} catch {
+							data = text || null;
+						}
 					}
-					return res.text();
+
+					if (!res.ok) {
+						const message = data?.error || `${String(key)} failed (${res.status})`;
+						throw Object.assign(new Error(message), { statusCode: res.status, error: data });
+					}
+
+					return data;
 				})),
 	});
 }
