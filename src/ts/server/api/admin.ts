@@ -1,10 +1,12 @@
 import fs from 'fs';
+import path from 'path';
+import { spawn } from 'child_process';
+import { escapeRegExp } from 'lodash';
 import moment from 'moment';
 import {
 	eventFields, AccountDetails, OtherStats,  EndPointEvents, ChatLogSearchQuery, MapId,
 	DBQueryResults, SearchQueryWithAccount
 } from '../../common/interfaces/adminInterfaces';
-import { execAsync } from '../serverUtils';
 import { Account, Origin, Event, iterate, Session, SupporterInvite as DBSupporterInvite,
 	findAccount, ID, Auth, iterateThrottle } from '../db';
 import { servers, serverStatus, loginServers } from '../internal';
@@ -13,7 +15,7 @@ import { createLiveEndPoint, LiveEndPoint, LiveEndPointConfig } from '../liveEnd
 import * as paths from '../paths';
 import { logger, logServer } from '../logger';
 import { loadSettings, saveSettings } from '../settings';
-import { empty, flatten, isErrorAlike, removeItemFast } from '../../common/utils';
+import { empty, removeItemFast } from '../../common/utils';
 import { AdminState, InternalLoginServerState,
 	InternalGameServerState } from '../../common/interfaces/apisInterfaces';
 import { BaseValues, IAccount, IAuth, IEvent, ISession, ISupporterInvite,
@@ -60,7 +62,7 @@ export async function taskCollectOtherStats(): Promise<TimestampData<OtherStats>
 			totalIgnores,
 		}
 	};
-	logServer(`[task] updatePastSupporters (${Date.now() - start}ms)`);
+	logServer(`[task] collectOtherStats (${Date.now() - start}ms)`);
 	return cacheOtherStats;
 }
 
@@ -180,20 +182,93 @@ export async function reloadSettingsOnAllServers() {
 	]);
 }
 
-function sanitizeValue(value: string) {
-	return value
-		.replace(/\\/g, '\\\\')
-		.replace(/"/g, '\\"')
-		.replace(/\./g, '\\.')
-		.replace(/\*/g, '\\*')
-		.replace(/\$/g, '\\*')
-		.replace(/\^/g, '\\*');
+const MAX_CHAT_SIZE = 1024 * 1024;
+const MAX_CHAT_LINES = 8192;
+
+function createSearchPattern(value: string) {
+	const phrases = value.split('|').filter(Boolean);
+	return phrases.length ? `(${phrases.map(escapeRegExp).join('|')})` : escapeRegExp(value);
+}
+
+function createTagPattern(values: string[]) {
+	return values.length ? `.*\\[(${values.map(escapeRegExp).join('|')})\\]` : '';
 }
 
 function includeServersAndMaps(search: string, servers: string[], maps: string[]) {
-	const serversStr = servers.join('|');
-	const mapsStr = maps.join('|');
-	return `${serversStr ? `.*\\[${serversStr}\\].*` : ''}${mapsStr ? `.*\\[${mapsStr}\\].*` : ''}.*${sanitizeValue(search || '')}.*`;
+	return `${createTagPattern(servers)}${createTagPattern(maps)}.*${createSearchPattern(search)}`;
+}
+
+function grepFile(pattern: string, file: string, caseInsensitive: boolean, maxSize: number) {
+	return new Promise<{ text: string; truncated: boolean; }>((resolve, reject) => {
+		const args = ['-a', '-E', ...(caseInsensitive ? ['-i'] : []), '-e', pattern, '--', file];
+		const child = spawn('grep', args, { stdio: ['ignore', 'pipe', 'pipe'] });
+		const chunks: Buffer[] = [];
+		let size = 0;
+		let truncated = false;
+		let errors = '';
+
+		child.stdout.on('data', (chunk: Buffer) => {
+			chunks.push(chunk);
+			size += chunk.length;
+
+			while (chunks.length > 1 && (size - chunks[0].length) >= maxSize) {
+				size -= chunks.shift()!.length;
+				truncated = true;
+			}
+		});
+		child.stderr.on('data', chunk => errors += chunk);
+		child.on('error', reject);
+		child.on('close', code => {
+			if (code !== 0 && code !== 1) {
+				reject(new Error(errors || `grep exited with ${code}`));
+				return;
+			}
+
+			let text = Buffer.concat(chunks).toString('utf8');
+
+			if (truncated) {
+				text = text.substring(text.indexOf('\n') + 1);
+			}
+
+			resolve({ text, truncated });
+		});
+	});
+}
+
+async function grepLog(pattern: string, date: string, caseInsensitive: boolean) {
+	const file = paths.pathTo('logs', `info.${moment(date).format('YYYYMMDD')}.log`);
+
+	if (!fs.existsSync(file))
+		return '';
+
+	const { text, truncated } = await grepFile(pattern, file, caseInsensitive, MAX_CHAT_SIZE);
+	const lines = text.split('\n');
+	const cut = lines.length > (MAX_CHAT_LINES + 1);
+	const log = cut ? lines.slice(-(MAX_CHAT_LINES + 1)).join('\n') : text;
+	return truncated || cut ? `... more lines ...\n${log}` : log;
+}
+
+async function grepAllLogs(pattern: string, caseInsensitive: boolean) {
+	const directory = paths.pathTo('logs');
+	const files = fs.readdirSync(directory).filter(file => /^info\.\d+\.log$/.test(file)).sort().reverse();
+	const results: string[] = [];
+	let remaining = MAX_CHAT_SIZE;
+
+	for (const file of files) {
+		const { text, truncated } = await grepFile(pattern, path.join(directory, file), caseInsensitive, remaining);
+
+		if (text) {
+			results.push(`${/\d+/.exec(file)![0]}\n${truncated ? '... more lines ...\n' : ''}${text}`);
+			remaining -= Buffer.byteLength(text);
+		}
+
+		if (truncated || remaining <= 0) {
+			results.push('... more lines ...\n');
+			break;
+		}
+	}
+
+	return results.reverse().join('');
 }
 
 function postChatFilter(string: string, query: ChatLogSearchQuery) {
@@ -209,53 +284,24 @@ function postChatFilter(string: string, query: ChatLogSearchQuery) {
 }
 
 export async function getChatlog(query: ChatLogSearchQuery, caseInsensitive: boolean) {
+	const search = query.search || '';
+
 	if (query.servers.length || query.maps.length) {
-		const search = includeServersAndMaps(query.search || '', query.servers , query.maps);
-		return postChatFilter(await getChat(search, query.date || '', caseInsensitive, false), query);
+		const pattern = includeServersAndMaps(search, query.servers, query.maps);
+		return postChatFilter(await getChat(pattern, query.date || '', caseInsensitive), query);
 	} else {
-		return getChat(query.search || '', query.date || '', caseInsensitive, true);
+		return getChat(search && createSearchPattern(search), query.date || '', caseInsensitive);
 	}
 }
 
-export async function getChat(search: string, date: string, caseInsensitive: boolean, sanitizeQuery = true) {
-	const query = sanitizeQuery ? sanitizeValue(search) : search;
-	const flags = caseInsensitive ? '-i -E ' : '-E ';
-	const options = { maxBuffer: 1 * 1024 * 1024 }; // 1MB
-
-	async function fetchChatlog(lines: number) {
-		const logFile = paths.pathTo('logs', `info.${moment(date).format('YYYYMMDD')}.log`);
-		const { stdout } = await execAsync(`grep ${flags}"${query}" "${logFile}" | tail -n ${lines}`, options);
-		return stdout;
-	}
-
+async function getChat(pattern: string, date: string, caseInsensitive: boolean) {
 	try {
-		if (!search) {
+		if (!pattern) {
 			return '';
 		} else if (date === 'all') {
-			const { stdout } = await execAsync(`for f in ${paths.pathTo('logs')}/*.log; do `
-				+ `echo "$f" | grep -o '[0-9]*';`
-				+ `cat "$f" | grep ${flags}"${query}";`
-				+ `done`, options);
-			return stdout;
+			return await grepAllLogs(pattern, caseInsensitive);
 		} else {
-			let lines = 8192;
-			let more = '';
-
-			do {
-				try {
-					const log = await fetchChatlog(lines);
-					return more + log;
-				} catch (e) {
-					if (isErrorAlike(e) && e.message !== 'stdout maxBuffer exceeded') {
-						throw e;
-					}
-				}
-
-				lines /= 2;
-				more = '... more lines ...\n';
-			} while (lines > 1);
-
-			return '<error size exceeded>';
+			return await grepLog(pattern, date, caseInsensitive);
 		}
 	} catch (e) {
 		console.error('Failed to fetch chatlog: ', e);
@@ -265,38 +311,44 @@ export async function getChat(search: string, date: string, caseInsensitive: boo
 
 export async function getChatForAccounts(accountIds: string[], chatlogQuery: ChatLogSearchQuery) {
 	const accounts = await Account.find({ _id: { $in: accountIds } }, '_id merges').lean().exec();
+
+	if (!accounts.length)
+		return '';
+
 	const map = new Map<string, string>();
-	const ids = flatten(accounts.map(a => [a._id.toString(), ...(a.merges || []).map(a => a.id)]));
+	const multiple = accountIds.length > 1;
 
-	const offset = accountIds.length > 1 ? 1 : 0;
 	for (const a of accounts) {
-		const index = accountIds.indexOf(a._id.toString());
-		map.set(a._id.toString(), (offset ? index !== undefined : index) ? `[${index + offset}]` : ``);
+		const id = a._id.toString();
+		const index = accountIds.indexOf(id) + 1;
+		map.set(id, multiple ? `[${index}]` : '');
 
-		(a.merges || []).forEach(({ id }) => {
-			map.set(id, index ? `[${index}:merged]` : `[merged]`);
-		});
+		for (const merge of (a.merges || [])) {
+			if (merge.id && !accountIds.includes(merge.id)) {
+				map.set(merge.id, multiple ? `[${index}:merged]` : '[merged]');
+			}
+		}
 	}
-	let query = '';
-	let sanitize = true;
-	const hasMapsAndServers = chatlogQuery.servers.length || chatlogQuery.maps.length ;
-	const search = hasMapsAndServers ? includeServersAndMaps(chatlogQuery.search || '', chatlogQuery.servers , chatlogQuery.maps) : chatlogQuery.search;
-	if (search) {
-		const idsQ = `(${ids.map(v => sanitizeValue(v)).join('|')})`;
-		query = `${idsQ}.*${hasMapsAndServers ? search : sanitizeValue(chatlogQuery.search || '')}.*`;
-		sanitize = false;
-	} else {
-		query = ids.join('|');
+
+	const { servers, maps, search = '', date = '' } = chatlogQuery;
+	const ids = `\\[(${Array.from(map.keys()).map(escapeRegExp).join('|')})\\]`;
+	const hasMapsOrServers = servers.length || maps.length;
+	let query = ids;
+
+	if (hasMapsOrServers) {
+		query += includeServersAndMaps(search, servers, maps);
+	} else if (search) {
+		query += `.*${createSearchPattern(search)}`;
 	}
-	let chat = await getChat(query, chatlogQuery.date || '', false, sanitize);
-	if (hasMapsAndServers) {
+
+	let chat = await getChat(query, date, false);
+
+	if (hasMapsOrServers) {
 		chat = postChatFilter(chat, chatlogQuery);
 	}
 
-	const fixed = chat.replace(/^([0-9:]+) \[([a-f0-9]{24})\]/gmu, (_, date, id) =>
+	return chat.replace(/^([0-9:]+) \[([a-f0-9]{24})\]/gmu, (_, date, id) =>
 		`${date} ${map.has(id) ? map.get(id) : `[${id}]`}`);
-
-	return fixed;
 }
 
 export async function clearSessions(accountId: string) {
