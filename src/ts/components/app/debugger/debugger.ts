@@ -1,4 +1,5 @@
-import { Component, ElementRef, HostListener, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, ElementRef, HostListener, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { /*faBugSlash*/ faBug, faTimes } from '../../../client/icons';
 import { ChatType, Engine, GraphicsQuality, Point, PonyStateFlags } from '../../../common/interfaces/interfaces';
@@ -28,7 +29,9 @@ interface DebugDef {
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class Debugger implements OnInit {
+export class Debugger implements OnInit, OnDestroy {
+	private joinSubscription?: Subscription;
+	private keyHandlers: [UserInput, () => void][] = [];
 	@ViewChild('wnd', { static: true }) wnd!: ElementRef<HTMLDivElement>;
 	debuggerIcon = faBug;
 	exitIcon = faTimes;
@@ -75,9 +78,7 @@ export class Debugger implements OnInit {
 			];
 			for (const flag of this.booleanDebugFlag) {
 				if (flag.userInput) {
-					this.game.input.onPressed(flag.userInput, () => {
-						this.toggleBooleanOption(flag.flag);
-					});
+					this.onPressed(flag.userInput, () => this.toggleBooleanOption(flag.flag));
 				}
 			}
 
@@ -89,7 +90,7 @@ export class Debugger implements OnInit {
 
 			if (DEVELOPMENT) {
 				let godMode = this.storage.getBoolean('godmode');
-				game.onJoined.subscribe(() => {
+				this.joinSubscription = game.onJoined.subscribe(() => {
 					if (godMode) {
 						game.send(s => s.say(0, '/godmode', ChatType.Say));
 					}
@@ -259,9 +260,20 @@ export class Debugger implements OnInit {
 			this.actionDebugFlags.push({name: 'Delta multiplayer 2x', fn: () => {
 				this.game.deltaMultiplier = 2;
 		   	}});
-			game.input.onPressed(UserInput.DEBUGGER, () => {
+			this.onPressed(UserInput.DEBUGGER, () => {
 				this.enabled = true;
 			});
+		}
+	}
+	private onPressed(input: UserInput, handler: () => void) {
+		this.keyHandlers.push([input, handler]);
+		this.game.input.onPressed(input, handler);
+	}
+	ngOnDestroy() {
+		this.joinSubscription?.unsubscribe();
+
+		for (const [input, handler] of this.keyHandlers) {
+			this.game.input.offPressed(input, handler);
 		}
 	}
 	ngOnInit(): void {

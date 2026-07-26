@@ -77,6 +77,8 @@ export class InteractionManager implements OnInit, OnDestroy {
 		}));
 	}
 	ngOnDestroy() {
+		this.openModelDelay.cancel();
+		this.hide();
 		for (const sub of this.subscriptions) {
 			sub.unsubscribe();
 		}

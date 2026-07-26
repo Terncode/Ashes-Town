@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { clamp } from '../../../common/utils';
 import { AgDragEvent } from '../directives/agDrag';
 import { colorFromHSVA, colorNames, colorToCSS, colorToHexRGB, colorToHSVA, getAlpha, parseColor, parseColorFast } from '../../../common/color';
@@ -15,7 +15,7 @@ const SIZE = 175;
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class ColorPicker {
+export class ColorPicker implements OnDestroy {
 	readonly chevronIcon = faChevronDown;
 	@Input() isOpen = false;
 	@Input() isDisabled = false;
@@ -136,8 +136,10 @@ export class ColorPicker {
 			this.isOpen = true;
 
 			setTimeout(() => {
-				document.addEventListener('mousedown', this.closeHandler);
-				document.addEventListener('touchstart', this.closeHandler);
+				if (this.isOpen) {
+					document.addEventListener('mousedown', this.closeHandler);
+					document.addEventListener('touchstart', this.closeHandler);
+				}
 			});
 		}
 	}
@@ -145,6 +147,9 @@ export class ColorPicker {
 		this.isOpen = false;
 		document.removeEventListener('mousedown', this.closeHandler);
 		document.removeEventListener('touchstart', this.closeHandler);
+	}
+	ngOnDestroy() {
+		this.close();
 	}
 	toggleOpen() {
 		if (!this.isDisabled) {

@@ -161,14 +161,14 @@ export class App implements OnInit, OnDestroy {
 				this.tosModalRef = this.modalService.show(this.tosModal, { ignoreBackdropClick: true });
 			}
 		}));
-		this.activatedRoute.queryParams.subscribe(({ error, merged, alert, banTimer }) => {
+		this.subscriptions.push(this.activatedRoute.queryParams.subscribe(({ error, merged, alert, banTimer }) => {
 			this.model.authError = error;
 			this.model.accountAlert = alert;
 			this.model.mergedAccount = !!merged;
 			if (banTimer) {
 				this.model.banTimer = banTimer;
 			}
-		});
+		}));
 
 		this.subscriptions.push(this.model.protectionErrors.subscribe(() => {
 			this.openReloadModal();
@@ -176,6 +176,7 @@ export class App implements OnInit, OnDestroy {
 	}
 	ngOnDestroy() {
 		this.subscriptions.forEach(s => s.unsubscribe());
+		clearInterval(this.reloadInterval);
 	}
 	@HostListener('window:focus')
 	focus() {

@@ -1,6 +1,6 @@
 import {
 	Directive, HostListener, Input, Output, EventEmitter, TemplateRef, ViewContainerRef, ContentChild,
-	Renderer2, ElementRef, EmbeddedViewRef, Component, Injectable, ChangeDetectionStrategy
+	Renderer2, ElementRef, EmbeddedViewRef, Component, Injectable, ChangeDetectionStrategy, OnDestroy
 } from '@angular/core';
 import { uniqueId } from 'lodash';
 import { focusFirstElement } from '../../../client/htmlUtils';
@@ -28,7 +28,7 @@ export class DropdownOutlet {
 	selector: '[dropdownMenu]',
 	standalone: false,
 })
-export class DropdownMenu {
+export class DropdownMenu implements OnDestroy {
 	ref?: EmbeddedViewRef<any>;
 	id = uniqueId('dropdown-menu-');
 	private onClose?: () => void;
@@ -100,6 +100,9 @@ export class DropdownMenu {
 			this.onClose = undefined;
 		}
 	}
+	ngOnDestroy() {
+		this.close();
+	}
 	checkTarget(e: Event) {
 		return this.root && this.root.contains(e.target as any);
 	}
@@ -118,7 +121,7 @@ export class DropdownMenu {
 	},
 	standalone: false,
 })
-export class Dropdown {
+export class Dropdown implements OnDestroy {
 	dropdownToggle?: DropdownToggle;
 	@ContentChild(DropdownMenu, { static: false }) menu!: DropdownMenu;
 	@Input() autoClose: boolean | 'outsideClick' = true;
@@ -141,6 +144,10 @@ export class Dropdown {
 			this.menu.open(this.useOutlet, this.element.nativeElement);
 
 			setTimeout(() => {
+				if (!this.isOpen) {
+					return;
+				}
+
 				document.addEventListener('click', this.closeHandler);
 				document.addEventListener('keydown', this.closeHandler);
 
@@ -169,16 +176,23 @@ export class Dropdown {
 				this.dropdownToggle.focus();
 			}
 
-			document.removeEventListener('click', this.closeHandler);
-			document.removeEventListener('keydown', this.closeHandler);
+			this.removeListeners();
+		}
+	}
+	ngOnDestroy() {
+		this.isOpen = false;
+		this.removeListeners();
+	}
+	private removeListeners() {
+		document.removeEventListener('click', this.closeHandler);
+		document.removeEventListener('keydown', this.closeHandler);
 
-			if (this.hookToCanvas) {
-				const canvas = document.getElementById('canvas');
+		if (this.hookToCanvas) {
+			const canvas = document.getElementById('canvas');
 
-				if (canvas) {
-					canvas.removeEventListener('touchstart', this.canvasCloseHandler);
-					canvas.removeEventListener('mousedown', this.canvasCloseHandler);
-				}
+			if (canvas) {
+				canvas.removeEventListener('touchstart', this.canvasCloseHandler);
+				canvas.removeEventListener('mousedown', this.canvasCloseHandler);
 			}
 		}
 	}

@@ -45,8 +45,8 @@ export class KeyboardController implements InputController {
 	}
 	release() {
 		this.initialized = false;
-		window.addEventListener('keydown', this.keydownTrue, true);
-		window.addEventListener('keydown', this.keydownFalse);
+		window.removeEventListener('keydown', this.keydownTrue, true);
+		window.removeEventListener('keydown', this.keydownFalse);
 		window.removeEventListener('keyup', this.keyup);
 		window.removeEventListener('blur', this.blur);
 		this.clear();

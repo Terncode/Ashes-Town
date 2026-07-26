@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { PonyTownGame } from '../../../client/game';
 import { MAX_HEALTH, SECOND } from '../../../common/constants';
 import { SettingsService } from '../../services/settingsService';
@@ -10,25 +11,30 @@ import { SettingsService } from '../../services/settingsService';
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class HealthBar {
+export class HealthBar implements OnDestroy {
+	private subscription: Subscription;
 	private timeout?: NodeJS.Timeout;
 	private shakeActive = false;
 	lastUpdated = Date.now();
 	private SHOW_TIME = SECOND * 15;
 
 	constructor(public game: PonyTownGame, private browser: SettingsService) {
-		game.onHealthUpdate.subscribe((health) => {
+		this.subscription = game.onHealthUpdate.subscribe((health) => {
 			const [oldHealth, newHealth] = health;
 			this.lastUpdated = Date.now();
 			if (oldHealth > newHealth) {
 				this.shakeActive = true;
 				this.clearTimeout();
-				setTimeout(() => {
+				this.timeout = setTimeout(() => {
 					this.shakeActive = false;
 				}, 500);
 			}
 		});
 
+	}
+	ngOnDestroy() {
+		this.subscription.unsubscribe();
+		this.clearTimeout();
 	}
 	get shake() {
 		return (this.currentHealth < 10 && this.currentHealth > 0 || this.shakeActive) ? 'shake' : 'none';
@@ -36,7 +42,7 @@ export class HealthBar {
 	private clearTimeout() {
 		if (this.timeout) {
 			clearTimeout(this.timeout);
-			this.timeout;
+			this.timeout = undefined;
 		}
 	}
 

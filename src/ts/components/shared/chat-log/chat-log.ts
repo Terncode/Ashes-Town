@@ -247,6 +247,9 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	private lastOpacity = 0;
 	private autoClear?: NodeJS.Timeout;
 	private autoUnfocus?: NodeJS.Timeout;
+	private widthTimeout?: NodeJS.Timeout;
+	private canvas?: HTMLCanvasElement;
+	private canvasClick = () => this.unFocus();
 	constructor(
 		private game: PonyTownGame,
 		private settingsService: SettingsService,
@@ -342,7 +345,8 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 	}
 	ngAfterViewInit() {
 		if (this.game.canvas) {
-			this.game.canvas.addEventListener('click', () => this.unFocus());
+			this.canvas = this.game.canvas;
+			this.canvas.addEventListener('click', this.canvasClick);
 		}
 		this.game.findEntityFromChatLog = this.findEntityFromMessages;
 		this.game.findEntityFromChatLogByName = this.findEntityFromMessagesByName;
@@ -364,7 +368,7 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 			});
 		});
 
-		setTimeout(() => {
+		this.widthTimeout = setTimeout(() => {
 			this.scrollToEnd();
 			this.updateInnerWidth();
 		});
@@ -392,6 +396,11 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 
 		this.subscriptions.forEach(s => s.unsubscribe());
 		this.subscriptions = [];
+		this.canvas?.removeEventListener('click', this.canvasClick);
+		this.canvas = undefined;
+		clearTimeout(this.widthTimeout);
+		this.clearTimeOutAutoClear();
+		this.clearTimeOutAutoUnfocus();
 	}
 	ngDoCheck() {
 		if (this.lastOpacity !== this.opacity) {
@@ -411,7 +420,8 @@ export class ChatLog implements AfterViewInit, OnInit, OnDestroy, DoCheck {
 		}
 
 		if (!maxWidth) {
-			setTimeout(() => this.updateInnerWidth(), 10);
+			clearTimeout(this.widthTimeout);
+			this.widthTimeout = setTimeout(() => this.updateInnerWidth(), 10);
 		}
 	}
 	get messages() {

@@ -128,6 +128,8 @@ export class Inventory implements OnInit, OnDestroy {
 		for (const sub of this.subs) {
 			sub.unsubscribe();
 		}
+		this.subs.length = 0;
+		clearTimeout(this.clickTimeout);
 	}
 	@HostListener('window:touchmove', ['$event'])
 	touchStart(event: TouchEvent) {

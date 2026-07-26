@@ -1,4 +1,4 @@
-import { Component, ElementRef, NgZone, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, ElementRef, NgZone, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { debounce, noop, uniq } from 'lodash';
 import { faEdit, faCog, faDrawPolygon, faTrash, emptyIcon, faCheck, faBezierCurve, faStar, faTimes, faSmog, faLightbulb, faSync, faClipboard } from '../../../client/icons';
 import { PonyTownGame, engines } from '../../../client/game';
@@ -25,7 +25,7 @@ import { roundPositionX, roundPositionY, toScreenX, toScreenY, toWorldX, toWorld
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class EditorBox implements OnInit {
+export class EditorBox implements OnInit, OnDestroy {
 	@ViewChild('entitiesContainer', { static: false }) entitiesScrollerRef!: ElementRef<HTMLDivElement>;
 	readonly editorFav = 'editor-fav';
 	readonly dev = DEVELOPMENT;
@@ -67,6 +67,9 @@ export class EditorBox implements OnInit {
 		this.entitySearcher = this.storage.getItem('editor-entity-searcher') || '';
 		this.showEditor = this.storage.getBoolean('show-editor');
 		this.game.editor.active = this.showEditor;
+	}
+	ngOnDestroy() {
+		this.clearLiveWayPointsTimeout();
 	}
 	ngOnInit () {
 		this.mapEntities();

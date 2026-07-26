@@ -26,7 +26,7 @@ export class WeaponActivator implements OnInit, OnDestroy {
 		window.addEventListener('mouseup', this.onMouseUp, true);
 	}
 	ngOnDestroy(): void {
-		window.removeEventListener('click', this.onPointerEvent,);
+		window.removeEventListener('click', this.onPointerEvent, true);
 		window.removeEventListener('touchstart', this.onTouchEvent, true);
 		window.removeEventListener('mousedown', this.onMouseDown, true);
 		window.removeEventListener('mouseup', this.onMouseUp, true);

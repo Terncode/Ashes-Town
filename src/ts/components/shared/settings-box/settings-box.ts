@@ -92,7 +92,7 @@ export class SettingsBox implements OnInit, OnDestroy {
 		return this.musicVolume === 0 ? faVolumeOff : (this.musicVolume < 50 ? faVolumeDown : faVolumeUp);
 	}
 	ngOnInit() {
-		this.game.onClock
+		this.subscription = this.game.onClock
 			.pipe(
 				distinctUntilChanged(),
 			)
