@@ -116,11 +116,18 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (disconnectSave) {
 			await disconnectSave;
 		}
+		if (this.client.offline) {
+			return;
+		}
 		const state = getHoldItemName(this.client.pony);
 		this.client.reporter.systemLog(`joined [${this.server.id}] as "${this.client.characterName}" (h:${state}) [${this.client.ip}]`);
 
 		if (DEVELOPMENT && /slow/.test(this.client.characterName)) {
-			setTimeout(() => this.world.joinClientToQueue(this.client), 5000);
+			setTimeout(() => {
+				if (!this.client.offline) {
+					this.world.joinClientToQueue(this.client);
+				}
+			}, 5000);
 		} else {
 			this.world.joinClientToQueue(this.client);
 		}
@@ -161,11 +168,20 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (hasBeenInGame) {
 			promises.push(this.accountService.updateCharacterState(this.client.characterId, state));
 		}
-		const promisesMerged = Promise.all(promises);
+		const saving = Promise.allSettled(promises);
 
-		this.world.disconnectSaving.set(this.client.accountId, promisesMerged);
-		await promisesMerged;
-		this.world.disconnectSaving.delete(this.client.accountId);
+		this.world.disconnectSaving.set(this.client.accountId, saving);
+		const results = await saving;
+
+		if (this.world.disconnectSaving.get(this.client.accountId) === saving) {
+			this.world.disconnectSaving.delete(this.client.accountId);
+		}
+
+		for (const result of results) {
+			if (result.status === 'rejected') {
+				this.client.reporter.error(result.reason);
+			}
+		}
 	}
 	@Method({ rateLimit: '1/s', binary: [], promise: true })
 	async ping() {}
