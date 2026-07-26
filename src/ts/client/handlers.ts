@@ -1038,10 +1038,10 @@ export function handleSay(game: PonyTownGame, entity: Entity | FakeEntity, messa
 			const saysType = entity.says && entity.says.type;
 			const time = 3;
 
-			if (saysType === undefined || (isTypingMessage(saysType) && saysType !== saysType)) {
+			if (saysType === undefined || (isTypingMessage(saysType) && saysType !== type)) {
 				addChatBubble(game.__map, entity, { message, type, total : time, timer: time, typingTime: 0, created: Date.now() });
 			} else if (entity.says && isTypingMessage(saysType)) {
-				if (entity.says.type === saysType) {
+				if (saysType === type) {
 					entity.says.timer = entity.says.total! * 0.9; // extend time by skipping popup animation
 				}
 			}

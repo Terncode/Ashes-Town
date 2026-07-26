@@ -168,7 +168,7 @@ export default function (server: ServerConfig, settings: Settings) {
 
 	const changelog = createChangelogs();
 	app.post('/changelog', offline(settings), limit(60, 5 * 60), async (req, res, next) => {
-		const lang = req.query.lang === 'string' ? req.query.lang : 'default';
+		const lang = typeof req.query.lang === 'string' ? req.query.lang : 'default';
 		const fallback = !!req.query.fallback;
 		try {
 			if (lang.length > 50) throw new Error('Lang to long to query');
