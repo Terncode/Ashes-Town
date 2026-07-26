@@ -73,6 +73,7 @@ import { Types } from 'mongoose';
 export class AdminServerActions implements IAdminServerActions, SocketServer {
 	private account: IAccount;
 	private subscriptions = new Map<string, Subscription>();
+	private closed = false;
 
 	constructor(
 		private client: ClientAdminActionsTemplate & ClientExtensions,
@@ -85,8 +86,11 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		this.account = (client.tokenData as TokenData).account;
 	}
 	disconnected() {
+		this.closed = true;
 		this.subscriptions.forEach(subscription => subscription.unsubscribe());
+		this.subscriptions.clear();
 		clearTimeout(this.updatesTimeout);
+		this.updates = [];
 	}
 	// other
 	@Method({ promise: true })
@@ -106,7 +110,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			auths,
 			origins,
 			suspiciousMessages,
-			events: this.adminService.eventsCounts
+			events: await this.adminService.getEventsCounts()
 		};
 	}
 	@Method({ promise: true })
@@ -117,6 +121,9 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	private updates: ClientUpdate[] = [];
 	private updatesTimeout: any;
 	private pushUpdate(type: ModelTypes, id: string, update: any) {
+		if (this.closed)
+			return;
+
 		const index = this.updates.findIndex(u => u.type === type && u.id === id);
 
 		if (index !== -1) {
@@ -137,7 +144,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async subscribe(type: ModelTypes, id: string) {
 		const key = `${type}:${id}`;
 
-		if (this.subscriptions.has(key))
+		if (this.closed || this.subscriptions.has(key))
 			return;
 
 		let subscription: Subscription | undefined;

@@ -438,7 +438,7 @@ export class ClientsMapper {
 	}
 }
 
-export function createDeferSubscription(fn: () => Promise<SubscriptionLike>): SubscriptionLike {
+export function createDeferSubscription(fn: () => Promise<SubscriptionLike | undefined>): SubscriptionLike {
 	let canceled = false;
 	const returnabled: SubscriptionLike = {
 		unsubscribe: () => {
@@ -448,9 +448,9 @@ export function createDeferSubscription(fn: () => Promise<SubscriptionLike>): Su
 	};
 	fn().then(sub => {
 		if (canceled) {
-			sub.unsubscribe();
+			sub?.unsubscribe();
 		} else {
-			returnabled.unsubscribe = () => sub.unsubscribe();
+			returnabled.unsubscribe = () => sub?.unsubscribe();
 		}
 	}).catch(error => {
 		globalReporter.danger(error);

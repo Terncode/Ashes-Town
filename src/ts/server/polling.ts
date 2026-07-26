@@ -93,6 +93,8 @@ async function countUsersVisitedToday() {
 async function mergePotentialDuplicates(service: AdminService) {
 	if (loginServers[0].state.autoMergeDuplicates) {
 		await service.mergePotentialDuplicates();
+	} else {
+		service.clearPotentialDuplicates();
 	}
 }
 

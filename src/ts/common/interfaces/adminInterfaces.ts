@@ -266,6 +266,8 @@ export interface IObservableList<T, V> {
 	trigger(): void;
 	push(item: T): void;
 	pushOrdered(item: T, compare: (a: T, b: T) => number): void;
+	upsertOrdered(item: T, compare: (a: T, b: T) => number, isSame: (item: T) => boolean): void;
+	removeWhere(isSame: (item: T) => boolean): boolean;
 	remove(item: T): boolean;
 	replace(list: T[]): void;
 	subscribe(listener: ListListener<V>): Subscription;

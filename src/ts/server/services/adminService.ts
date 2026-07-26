@@ -41,20 +41,20 @@ function addAuthToAccount(account: Account, auth: Auth, log: string) {
 
 function removeAuthFromAccount(account: Account, auth: Auth) {
 	if (account.authsList) {
-		return account.authsList!.remove(auth);
+		return account.authsList!.removeWhere(a => a._id === auth._id);
 	}
 	return false;
 }
 
 function addPonyToAccount(account: Account, pony: Character) {
 	if (account.poniesList) {
-		account.poniesList.pushOrdered(pony, compareByName);
+		account.poniesList.upsertOrdered(pony, compareByName, p => p._id === pony._id);
 	}
 }
 
 function removePonyFromAccount(account: Account, pony: Character) {
 	if (account.poniesList) {
-		return account.poniesList.remove(pony);
+		return account.poniesList.removeWhere(p => p._id === pony._id);
 	} else {
 		return false;
 	}
@@ -62,13 +62,13 @@ function removePonyFromAccount(account: Account, pony: Character) {
 
 function addOrignToAccount(account: Account, origin: Origin) {
 	if (account.originsList) {
-		account.originsList.pushOrdered(origin, compareOrigins);
+		account.originsList.upsertOrdered(origin, compareOrigins, o => o.ip === origin.ip);
 	}
 }
 
 function removeOriginFromAccount(account: Account, origin: Origin) {
 	if (account.originsList) {
-		return account.originsList.remove(origin);
+		return account.originsList.removeWhere(o => o.ip === origin.ip);
 	} else {
 		return false;
 	}
@@ -85,12 +85,6 @@ export class AdminService {
 	private unassignedAuths: Auth[] = [];
 	private unassignedPonies: Character[] = [];
 	private susSubscriptions: Listener<SuspiciousMessage>[] = [];
-
-	eventsCounts: ItemCounts['events'] = {
-		'Mod-Other': 0,
-		'Mod-Report': 0,
-		events: 0
-	};
 
 	constructor() {
 		const accountId = createIdStore();
@@ -125,7 +119,7 @@ export class AdminService {
 					}
 				}).catch(db.dbCatch);
 
-				this.accountsForPotentialDuplicatesCheck.push(account);
+				this.accountsForPotentialDuplicatesCheck.add(account._id);
 			},
 			onUncache: this.cleanAccountUpLocks,
 			onUpdate: (oldAccount, newAccount) => {
@@ -147,7 +141,13 @@ export class AdminService {
 					oldAccount.supporterFlags = undefined;
 				}
 
-				this.accountsForPotentialDuplicatesCheck.push(oldAccount);
+				newAccount.auths = oldAccount.auths;
+				newAccount.authsList = oldAccount.authsList;
+				newAccount.ponies = oldAccount.ponies;
+				newAccount.poniesList = oldAccount.poniesList;
+				newAccount.originsList = oldAccount.originsList;
+
+				this.accountsForPotentialDuplicatesCheck.add(oldAccount._id);
 			},
 			onAddedOrUpdated: () => {
 				this.assignItems(this.unassignedAuths, (account, auth) => addAuthToAccount(account, auth, 'onAddedOrUpdated'));
@@ -218,6 +218,9 @@ export class AdminService {
 				removeItem(this.unassignedAuths, auth);
 				this.accounts.for(auth.account, account => removeAuthFromAccount(account, auth));
 			},
+			onDeleteUncached: id => {
+				this.accounts.forEachCached(account => account.authsList?.removeWhere(a => a._id === id));
+			},
 			onFinished: () => {
 				logger.info('Admin service loaded');
 			},
@@ -248,28 +251,16 @@ export class AdminService {
 				removeItem(this.unassignedPonies, pony);
 				this.accounts.for(pony.account, account => removePonyFromAccount(account, pony));
 			},
+			onDeleteUncached: id => {
+				this.accounts.forEachCached(account => account.poniesList?.removeWhere(p => p._id === id));
+			},
 			// afterAssign: (from, to) => Promise.all([updateCharacterCount(from), updateCharacterCount(to)]),
 		});
-
-		const eventUpdate = (event: NMMEvent, increment: boolean) =>  {
-			const c = increment ? 1 : -1;
-			switch (event.type) {
-				case 'Mod-Report':
-				case 'Mod-Other':
-					this.eventsCounts[event.type] += c;
-					break;
-				default:
-					this.eventsCounts.events += c;
-					break;
-			}
-		};
 
 		this.events = new LiveList<NMMEvent>(db.Event, {
 			fields: eventFields,
 			clean: ({ _id, createdAt, updatedAt, message, desc, account, pony, origin }) =>
 				({ _id, createdAt, updatedAt, message, desc, account, pony, origin }),
-			onAdd: (item) => eventUpdate(item, true),
-			onDelete: (item) => eventUpdate(item, false),
 		});
 
 		this.suspicious = new LiveList<SuspiciousMessage>(db.SuspiciousMessage, {
@@ -298,12 +289,34 @@ export class AdminService {
 			if (account[key]) {
 				for (const obj of account[key]!) {
 					const { _id } = obj as { _id: string };
-					this[key].unlock(_id);
 					this[key].suggestCacheRemove(_id);
 				}
 			}
 		}
 	};
+	async getEventsCounts() {
+		const counts: ItemCounts['events'] = { 'Mod-Other': 0, 'Mod-Report': 0, events: 0 };
+		const groups: { _id: string; count: number; }[] = await db.Event.aggregate([
+			{ $group: { _id: '$type', count: { $sum: 1 } } },
+		]).exec();
+
+		for (const { _id, count } of groups) {
+			const key = _id === 'Mod-Other' || _id === 'Mod-Report' ? _id : 'events';
+			counts[key] += count;
+		}
+
+		return counts;
+	}
+	private lockAccount(accountId: string, subscription: Subscription): Subscription {
+		this.accounts.lock(accountId);
+
+		return {
+			unsubscribe: () => {
+				subscription.unsubscribe();
+				this.accounts.unlock(accountId);
+			}
+		};
+	}
 	removedItem(type: 'events' | 'ponies' | 'accounts' | 'auths' | 'origins', id: string) {
 		if (type === 'accounts') {
 			this.accounts.removed(id);
@@ -339,7 +352,7 @@ export class AdminService {
 			if (!account.authsList) {
 				account.authsList = new ObservableList(account.auths, a => a._id);
 			}
-			return account.authsList!.subscribe(listener);
+			return this.lockAccount(accountId, account.authsList!.subscribe(listener));
 		} else {
 			return undefined;
 		}
@@ -352,7 +365,7 @@ export class AdminService {
 				account.originsList = new ObservableList<OriginInfoBase, OriginInfoBase>(account.origins, ({country,ip,last}) => ({ country, ip, last }));
 			}
 
-			return account.originsList.subscribe(listener);
+			return this.lockAccount(accountId, account.originsList.subscribe(listener));
 		}
 
 		return undefined;
@@ -371,7 +384,7 @@ export class AdminService {
 					account.ponies!, p => ({ id: p._id, name: p.name, date: p.lastUsed ? p.lastUsed.getTime() : 0 }));
 			}
 
-			return account.poniesList.subscribe(listener);
+			return this.lockAccount(accountId, account.poniesList.subscribe(listener));
 		}
 
 		return undefined;
@@ -390,8 +403,9 @@ export class AdminService {
 		if (account && account.auths && !account.authsList?.hasSubscribers()) {
 			const auths = account.auths;
 			account.auths = undefined;
+			account.authsList = undefined;
 			for (const auth of auths) {
-				this.auths.unlock(auth._id);
+				this.auths.suggestCacheRemove(auth._id);
 			}
 		}
 	}
@@ -427,15 +441,18 @@ export class AdminService {
 		}
 	}
 	//private duplicateFilter = createPotentialDuplicatesFilter(id => this.browserIdMap.get(id));
-	private accountsForPotentialDuplicatesCheck: Account[] = [];
+	private accountsForPotentialDuplicatesCheck = new Set<string>();
+	clearPotentialDuplicates() {
+		this.accountsForPotentialDuplicatesCheck.clear();
+	}
 	async mergePotentialDuplicates() {
 		const start = Date.now();
 		//const duplicateFilter = this.duplicateFilter;
 		const reporter = createReporter({ id: 'login' } as ServerConfig).mod;
 
-		while (this.accountsForPotentialDuplicatesCheck.length) {
-			const popedAccount = this.accountsForPotentialDuplicatesCheck.pop()!;
-			const account = await this.getAccount(popedAccount._id);
+		for (const id of this.accountsForPotentialDuplicatesCheck) {
+			this.accountsForPotentialDuplicatesCheck.delete(id);
+			const account = await this.getAccount(id);
 
 			if (account) {
 				const threshold = fromNow(-1 * HOUR).getTime();
@@ -456,8 +473,6 @@ export class AdminService {
 				}
 			}
 		}
-
-		this.accountsForPotentialDuplicatesCheck = [];
 
 		logPerformance(`mergePotentialDuplicates (${Date.now() - start}ms) [no]`);
 		return undefined;

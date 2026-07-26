@@ -245,7 +245,7 @@ export class OptimizedCache<B = any, A = any> {
 		if (index !== undefined) {
 			const object = this._items[index]!;
 			if (object) {
-				object.lock--;
+				object.lock = Math.max(0, object.lock - 1);
 				this.swapIfNeeded(index);
 			}
 		}
@@ -257,6 +257,20 @@ export class OptimizedCache<B = any, A = any> {
 		if (!exist) {
 			const index = this._items.length;
 			this._items.push({ item: object, lastAccessed, access: 0, lock: 0 });
+			this.map.set(id, index);
+		}
+	}
+
+	replace(identity: A, item: B) {
+		const index = this.map.get(identity);
+		if (index === undefined) {
+			this.add(item);
+			return;
+		}
+		const id = this.getId(item);
+		this._items[index].item = item;
+		if (id !== identity) {
+			this.map.delete(identity);
 			this.map.set(id, index);
 		}
 	}
@@ -299,26 +313,15 @@ export class OptimizedCache<B = any, A = any> {
 		}
 	}
 	private clean = () => {
-		const now = Date.now() - this.objectLifetime;
-		let i = 1;
-		while (i <= this._items.length) {
-			const index = this._items.length - i;
-			const item = this._items[index];
-			if (!item) break;
-			if (item.lock > 0) {
-				i++;
-			} else if (item.lastAccessed < now) {
-				this._remove(index);
-				this.unCncached?.(item.item);
-				i = Math.max(++i, 1);
-			} else {
-				break;
-			}
-		}
+		const threshold = Date.now() - this.objectLifetime;
 
-		const leftToRemove = this._items.filter(e => e.lastAccessed < now && e.lock > 1);
-		if (leftToRemove.length) {
-			console.log(leftToRemove);
+		for (let i = this._items.length - 1; i >= 0; i--) {
+			const object = this._items[i];
+
+			if (object && object.lock <= 0 && object.lastAccessed < threshold) {
+				this._remove(i);
+				this.unCncached?.(object.item);
+			}
 		}
 	};
 

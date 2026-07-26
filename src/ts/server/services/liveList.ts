@@ -21,6 +21,7 @@ export interface LiveListConfig<T> {
 	onAdd?: (item: T) => void;
 	onUpdate?: (oldItem: T, newItem: T) => void;
 	onDelete?: (item: T) => void;
+	onDeleteUncached?: (id: string) => void;
 	onFinished?: () => void;
 	onAddedOrUpdated?: () => void;
 	onUncache?: (item: T) => void;
@@ -126,7 +127,12 @@ export class LiveList<T extends CustomDocument> {
 			this.trigger(id, undefined);
 			this.cache.remove(id);
 			this.config.onDelete && this.config.onDelete(item);
+		} else if (this.config.onDeleteUncached) {
+			this.config.onDeleteUncached(id);
 		}
+	}
+	forEachCached(callback: (item: T) => void) {
+		this.cache.items.forEach(({ item }) => callback(item));
 	}
 	discard(id: string) {
 		const item = this.getFromCache(id);
@@ -148,30 +154,38 @@ export class LiveList<T extends CustomDocument> {
 		listeners.push(listener);
 		this.listeners.set(id, listeners);
 
-		let item = this.getFromCache(id);
-		if (!item)
+		let item: T | undefined;
+
+		try {
 			item = await this.get(id);
+		} catch (e) {
+			this.removeListener(id, listener);
+			throw e;
+		}
 
 		if (item) {
 			listener(id, this.config.clean(item));
-			this.cache.lock(item._id);
+			this.cache.lock(id);
 		} else if (this.config.onSubscribeToMissing) {
 			this.add(this.config.onSubscribeToMissing(id));
 		}
 
 		return {
 			unsubscribe: () => {
-				const listeners = this.listeners.get(id) || [];
-				removeItem(listeners, listener);
+				this.removeListener(id, listener);
 				if (item) {
-					this.cache.unlock(item._id);
-				}
-
-				if (listeners.length === 0) {
-					this.listeners.delete(id);
+					this.cache.unlock(id);
 				}
 			}
 		};
+	}
+	private removeListener(id: string, listener: Listener) {
+		const listeners = this.listeners.get(id) || [];
+		removeItem(listeners, listener);
+
+		if (listeners.length === 0) {
+			this.listeners.delete(id);
+		}
 	}
 	hasSubscriptions(id: string) {
 		return !!this.listeners.get(id);
@@ -219,8 +233,7 @@ export class LiveList<T extends CustomDocument> {
 			if (doc !== undefined) {
 				applyUpdate(doc, update);
 				const id = this.getId(doc);
-				this.cache.remove(id);
-				this.cache.add(update);
+				this.cache.replace(id, update);
 				this.trigger(id, update);
 			} else if (fetching || !(this.config.ignore && Promise.resolve(this.config.ignore(update)))) {
 				this.add(update);

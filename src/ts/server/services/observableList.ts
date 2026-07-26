@@ -26,10 +26,23 @@ export class ObservableList<T, V> implements IObservableList<T, V> {
 		pushOrdered(this.list, item, compare);
 		this.trigger();
 	}
+	upsertOrdered(item: T, compare: (a: T, b: T) => number, isSame: (item: T) => boolean) {
+		const index = this.list.findIndex(isSame);
+
+		if (index !== -1) {
+			this.list.splice(index, 1);
+		}
+
+		this.pushOrdered(item, compare);
+	}
 	remove(item: T) {
 		const removed = removeItem(this.list, item);
 		this.trigger();
 		return removed;
+	}
+	removeWhere(isSame: (item: T) => boolean) {
+		const item = this.list.find(isSame);
+		return item !== undefined && this.remove(item);
 	}
 	replace(list: T[]) {
 		this.list = list;
