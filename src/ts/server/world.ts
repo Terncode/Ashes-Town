@@ -685,6 +685,7 @@ export class World {
 				// } else {
 				for (const region of map.__regions) {
 					for (const entity of region.entities) {
+						clearTimeout(entity.despawnTimeout);
 						this.entityById.delete(entity.id);
 					}
 				}
@@ -799,7 +800,7 @@ export class World {
 
 		if (reserved) {
 			client.pony.id = reserved.id;
-			this.reservedIdsByKey.delete(client.accountId);
+			this.reservedIdsByKey.delete(key);
 			this.reservedIds.delete(reserved.id);
 		} else {
 			client.pony.id = this.getNewEntityId();
