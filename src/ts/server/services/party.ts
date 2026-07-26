@@ -68,7 +68,7 @@ export class PartyService implements IClientService {
 
 			if (party.leader.accountId === existing.client.accountId) {
 				party.leader = client;
-				clearTimeout(party.leaderTimeout);
+				this.clearLeaderTimeout(party);
 			}
 
 			existing.client.party = undefined;
@@ -84,6 +84,10 @@ export class PartyService implements IClientService {
 		if (party) {
 			this.sendPartyUpdateToAll(party);
 
+			if (party.leader !== client)
+				return;
+
+			this.clearLeaderTimeout(party);
 			party.leaderTimeout = setTimeout(() => {
 				const newLeader = party.members.find(c => c.client !== client && !c.client.offline);
 
@@ -93,9 +97,6 @@ export class PartyService implements IClientService {
 					const sortedClients = party.members.sort((c1, c2) => (c1.client.supporter ?? -0xf) < (c2.client.supporter ?? -0xf) ? 1 : -1);
 					const highSupport = sortedClients[0];
 					if (highSupport && !isNullUndefined(highSupport.client.supporter)) {
-						if (party.leaderTimeout) {
-							clearTimeout(party.leaderTimeout);
-						}
 						party.leaderTimeout = setTimeout(() => {
 							const online = party.members.find(c => !c.client.offline);
 							if (online) {
@@ -215,6 +216,7 @@ export class PartyService implements IClientService {
 			const newLeader = party.members.find(c => c.client !== client && !c.client.offline) || party.members[0];
 			if (party.leader === client && newLeader) {
 				party.leader = newLeader.client;
+				this.clearLeaderTimeout(party);
 			}
 
 			client.updateParty(undefined);
@@ -324,6 +326,7 @@ export class PartyService implements IClientService {
 			return saySystem(leader, leader.localization.get(lNotInTheParty));
 
 		party.leader = client;
+		this.clearLeaderTimeout(party);
 		if (client.map.usage === MapUsage.Party) {
 			setMapLimits(client.map, client);
 		}
@@ -425,7 +428,12 @@ export class PartyService implements IClientService {
 		this.parties.push(party);
 		return party;
 	}
+	private clearLeaderTimeout(party: ServerParty) {
+		clearTimeout(party.leaderTimeout);
+		party.leaderTimeout = undefined;
+	}
 	private destroyParty(party: ServerParty) {
+		this.clearLeaderTimeout(party);
 		const clients = party.members;
 		clients.forEach(c => c.client.party = undefined);
 		clients.forEach(c => c.client.updateParty(undefined));
