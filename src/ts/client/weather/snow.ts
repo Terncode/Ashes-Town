@@ -23,6 +23,7 @@ export class Snow {
 	private snowflakeMap = new Map<Region, EntityLife[]>();
 	private snowTransition = 0;
 	private nextIntensity = 0;
+	private waitFrame = 0;
 	private nextSpeed = 0;
 	private currentWeatherDetails: WeatherDetails | undefined = WeatherDetails.Medium;
 	private active = false;
@@ -34,17 +35,18 @@ export class Snow {
 	create() {
 		this.snowTransition = 100;
 		this.removeAllSnowFlakes();
+		cancelAnimationFrame(this.waitFrame);
 		const waitForRegions = () => {
 			const regions = this.game.__map.__regions.filter(r => r) as Region[];
 			if (!regions.length) {
-				requestAnimationFrame(waitForRegions);
+				this.waitFrame = requestAnimationFrame(waitForRegions);
 				return;
 			}
 			for (const region of regions) {
 				this.addManyRandomSnowToRegion(region);
 			}
 		};
-		requestAnimationFrame(waitForRegions);
+		this.waitFrame = requestAnimationFrame(waitForRegions);
 	}
 
 	update(delta: number, canDoTransition: boolean) {
@@ -161,7 +163,7 @@ export class Snow {
 
 	private removeAllSnowFlakes() {
 		this.snowflakeMap.forEach((entitiesLife, region) => {
-			for (const entity of entitiesLife) {
+			for (const entity of entitiesLife.slice()) {
 				this.removeEntity(entity, region);
 			}
 		});
@@ -212,6 +214,7 @@ export class Snow {
 		return region;
 	}
 	remove() {
+		cancelAnimationFrame(this.waitFrame);
 		this.snowTransition = 0;
 		this.removeAllSnowFlakes();
 	}

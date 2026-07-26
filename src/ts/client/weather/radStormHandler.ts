@@ -63,6 +63,9 @@ export class FogHandler implements WeatherHandler  {
 		this.fogTransition = 0;
 		this.removeFog();
 	}
+	removeOldRegion(region: Region) {
+		this.fogSprites.delete(region);
+	}
 	get transition() {
 		return this.fogTransition;
 	}

@@ -856,6 +856,7 @@ export class PonyTownGame implements Game {
 		this.headTurnedOverride = undefined;
 		this.stateOverride = undefined;
 		this.notifications = [];
+		this.weatherHandler.release();
 		this.__map = createWorldMap();
 		this.camera = createSmoothCamera();
 		this.frozen = false;

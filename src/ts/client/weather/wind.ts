@@ -21,6 +21,7 @@ export class Wind {
 	private leavesMap = new Map<Region, EntityLife[]>();
 	private leafTransition = 0;
 	private nextIntensity = 0;
+	private waitFrame = 0;
 	private nextSpeed = 0;
 	private regionCheckRate = 1;
 	private nextRegionCheck = 0;
@@ -36,10 +37,11 @@ export class Wind {
 		this.leafTransition = 100;
 		this.removeAllLeaves();
 		this.nextRegionCheck = 0;
+		cancelAnimationFrame(this.waitFrame);
 		const waitForRegions = () => {
 			const regions = this.game.__map.__regions.filter(r => r) as Region[];
 			if (!regions.length) {
-				requestAnimationFrame(waitForRegions);
+				this.waitFrame = requestAnimationFrame(waitForRegions);
 				return;
 			}
 			for (const region of regions) {
@@ -51,7 +53,7 @@ export class Wind {
 				}
 			}
 		};
-		requestAnimationFrame(waitForRegions);
+		this.waitFrame = requestAnimationFrame(waitForRegions);
 	}
 
 	update(delta: number, canDoTransition: boolean) {
@@ -185,7 +187,7 @@ export class Wind {
 
 	private removeAllLeaves() {
 		this.leavesMap.forEach((entitiesLife, region) => {
-			for (const entity of entitiesLife) {
+			for (const entity of entitiesLife.slice()) {
 				this.removeEntity(entity, region);
 			}
 		});
@@ -232,6 +234,7 @@ export class Wind {
 		return region;
 	}
 	remove() {
+		cancelAnimationFrame(this.waitFrame);
 		this.leafTransition = 0;
 		this.removeAllLeaves();
 	}

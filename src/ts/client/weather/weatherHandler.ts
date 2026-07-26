@@ -85,6 +85,9 @@ export class WeatherHandler {
 					case Weather.Snow:
 						this.snow.create();
 						break;
+					case Weather.Blizzard:
+						this.blizzard.create();
+						break;
 					default:
 						break;
 				}
@@ -104,6 +107,11 @@ export class WeatherHandler {
 	}
 	removeOldRegion(region: Region) {
 		this.rainHandler.removeOldRegion(region);
+		this.radStorm.removeOldRegion(region);
+		this.fog.removeOldRegion(region);
+	}
+	release() {
+		this.removeAllWeatherEffects();
 	}
 	private removeAllWeatherEffects() {
 		this.rainHandler.remove();
@@ -111,6 +119,7 @@ export class WeatherHandler {
 		this.fog.remove();
 		this.leafWind.remove();
 		this.snow.remove();
+		this.blizzard.remove();
 	}
 	private isIndoor(mapType: MapType) {
 		switch (mapType) {
