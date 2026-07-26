@@ -97,6 +97,11 @@ export class PartyService implements IClientService {
 							clearTimeout(party.leaderTimeout);
 						}
 						party.leaderTimeout = setTimeout(() => {
+							const online = party.members.find(c => !c.client.offline);
+							if (online) {
+								this.promoteLeader(party.leader, online.client);
+								return;
+							}
 							this.destroyParty(party);
 						}, this.getLeaderTimeout(highSupport.client));
 					} else {
@@ -329,8 +334,7 @@ export class PartyService implements IClientService {
 		const dateValidate = (c: IClient) => {
 			if (isNullUndefined(c.supporter)) return true;
 			if (c.offline && c.offlineAt) {
-				const targetDate = now + this.getLeaderTimeout(c);
-				return c.offlineAt.getTime() > targetDate;
+				return now > c.offlineAt.getTime() + this.getLeaderTimeout(c);
 			}
 			return true;
 		};
@@ -375,7 +379,7 @@ export class PartyService implements IClientService {
 	private sendHealthUpdate(party: ServerParty, partyMember: ServerPartyMember) {
 		const update = encodePartyHealthUpdate(partyMember.client.pony.id, partyMember.client.health.current);
 		for (const { client } of party.members) {
-			if (!client.offline && !client.pony.region!.subClients.includes(partyMember.client)) {
+			if (!client.offline && !client.pony.region?.subClients.includes(partyMember.client)) {
 				client.updateParty(update);
 			}
 		}
