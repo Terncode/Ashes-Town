@@ -164,6 +164,7 @@ export function disposeWebGL(webgl: WebGL) {
 	unbindAllTexturesAndBuffers(gl);
 	disposeTexturesForSpriteSheets(gl, sprites.spriteSheets);
 	disposeFrameBuffer(gl, webgl.frameBuffer);
+	disposeFrameBuffer(gl, webgl.frameBuffer2);
 	disposeShaderProgramData(gl, webgl.paletteShader);
 	disposeShaderProgramData(gl, webgl.paletteShaderWithDepth);
 	disposeShaderProgramData(gl, webgl.spriteShader);
