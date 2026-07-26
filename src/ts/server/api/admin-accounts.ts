@@ -1,4 +1,4 @@
-import { noop, uniq, fromPairs } from 'lodash';
+import { noop, uniq, fromPairs, escapeRegExp } from 'lodash';
 import { AccountCounters } from '../../common/interfaces/interfaces';
 import { AccountState, FindAccountQuery, DBQueryResults, Pagination } from '../../common/interfaces/adminInterfaces';
 import {
@@ -108,7 +108,7 @@ export async function updateAccountSafe(accountId: string, update: AccountUpdate
 		checkIfNotAdmin(account, `update account: ${accountId}`);
 	}
 
-	const isNoteUpdate = 'note' in update && update.note !== account.note;
+	const isNoteUpdate = 'note' in update && (update.note || '') !== (account.note || '');
 	const accountUpdate = isNoteUpdate ? { ...update, noteUpdated: new Date() } : update;
 
 	await updateAccountAndNotify(accountId, accountUpdate);
@@ -156,7 +156,7 @@ export async function findAccounts(
 
 	if (!queryResult) {
 		queryResult = await searchAccounts(acc => {
-			service.accounts.onUpdate(acc, false);
+			service.accounts.onUpdate(acc, true);
 			return acc;
 		}, search, page, itemsPerPage, showOnly, not);
 		accountCache.set(key, queryResult);
@@ -170,7 +170,7 @@ export async function findAccounts(
 
 export async function getAccountsByBrowserId(lastBrowserId: string): Promise<Account[]>  {
 	try {
-		return dbAccount.find({ lastBrowserId });
+		return await dbAccount.find({ lastBrowserId });
 	  } catch (error) {
 		dbCatch()(error);
 		return [];
@@ -179,8 +179,8 @@ export async function getAccountsByBrowserId(lastBrowserId: string): Promise<Acc
 
 export async function getAccountsByEmailName(name: string): Promise<Account[]> {
 	try {
-	  const regex = new RegExp(`^${name}@`, 'i');
-	  return dbAccount.find({ emails: { $regex: regex } });
+	  const regex = new RegExp(`^${escapeRegExp(name)}@`, 'i');
+	  return await dbAccount.find({ emails: { $regex: regex } });
 	} catch (error) {
 	  dbCatch()(error);
 	  return [];
@@ -212,9 +212,9 @@ export async function getAccountsByEmails(emails: string[]) {
 	return fromPairs(pairs.filter(([_, accounts]) => accounts.length > 0));
 }
 
-export async function getAccountsByOrigin(service: AdminService, ip: string): Promise<string[]> {
-	const origin = await service.origins.get(ip);
-	return origin && origin.accounts && origin.accounts.map(a => a._id) || [];
+export async function getAccountsByOrigin(ip: string): Promise<string[]> {
+	const accounts = await dbAccount.find({ 'origins.ip': ip }, '_id').lean().exec();
+	return accounts.map(a => a._id.toString());
 }
 
 export async function removeAccount(service: AdminService, accountId: string) {

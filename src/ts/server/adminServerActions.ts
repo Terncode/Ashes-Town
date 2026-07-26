@@ -1,4 +1,5 @@
 import moment from 'moment';
+import { isEqual, pick } from 'lodash';
 import { Socket, SocketServer, Method, ClientExtensions } from 'ag-sockets';
 import { AccountCounters, InventoryItem, InventoryObject, Subscription } from '../common/interfaces/interfaces';
 import { HOUR, INVENTORY_ROW_SIZE, SUPPORTED_INV_ROWS, SupporterTier } from '../common/constants';
@@ -63,6 +64,10 @@ import { ServerConfig, Settings, GameServerSettings } from '../common/interfaces
 import { SubscriptionLike } from 'rxjs';
 import { Types } from 'mongoose';
 
+const ACCOUNT_UPDATE_FIELDS: (keyof AccountUpdate)[] = [
+	'name', 'note', 'alert', 'flags', 'supporterFlags', 'mute', 'shadow', 'ban',
+];
+
 @Socket({
 	id: 'admin',
 	path: '/ws-admin',
@@ -101,7 +106,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async getCounts() {
 		const characters = await Promise.resolve(Character.estimatedDocumentCount() as any);
 		const accounts = await Promise.resolve(Account.estimatedDocumentCount() as any);
-		const auths = await Promise.resolve(Account.estimatedDocumentCount() as any);
+		const auths = await Promise.resolve(Auth.estimatedDocumentCount() as any);
 		const origins = await Promise.resolve(Origin.estimatedDocumentCount() as any);
 		const suspiciousMessages = await Promise.resolve(SuspiciousMessage.estimatedDocumentCount() as any);
 		return {
@@ -124,7 +129,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		if (this.closed)
 			return;
 
-		const index = this.updates.findIndex(u => u.type === type && u.id === id);
+		const index = type === 'newSuspicious' ? -1 : this.updates.findIndex(u => u.type === type && u.id === id);
 
 		if (index !== -1) {
 			this.updates[index].update = update;
@@ -415,37 +420,40 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	async updateCharacterState(characterId: string, accountId: string, state: Partial<CharacterStateEx>) {
 		const character = await findCharacter(characterId, accountId);
 		if (character) {
-			if (character) {
-				if (character.state && state.server && character.state[state.server]) {
-					const allowedModifiers: (keyof CharacterState)[] = ['toy', 'hold', 'drunk', 'mintAls'];
+			const serverState = state.server ? character.state?.[state.server] : undefined;
 
-					const changes: string[] = [];
-					const stateChanges: Partial<CharacterStateEx> = {
-						server: state.server
-					};
+			if (!state.server || !serverState) {
+				throw new Error(`updateCharacterState() Failed! Unable to modify state for server ${state.server}`);
+			}
 
-					for (const key of allowedModifiers) {
-						if (key in state) {
-							if (state[key] !== character.state[state.server]![key]) {
-								const change = `[${key}] ${state[key]} -> ${character.state[state.server]![key]}`;
-								changes.push(change);
-								(character.state[state.server]![key] as any) = state[key];
-								(stateChanges[key] as any) = state[key];
-							}
+			const allowedModifiers: (keyof CharacterState)[] = ['toy', 'hold', 'drunk', 'mintAls'];
+			const changes: string[] = [];
+			const stateChanges: Partial<CharacterStateEx> = { server: state.server };
+
+			for (const key of allowedModifiers) {
+				if (key in state) {
+					const oldValue = serverState[key] ?? undefined;
+					const newValue = state[key] ?? undefined;
+
+					if (newValue !== oldValue) {
+						changes.push(`[${key}] ${oldValue} -> ${newValue}`);
+						(stateChanges[key] as any) = newValue ?? null;
+
+						if (newValue === undefined) {
+							delete serverState[key];
+						} else {
+							(serverState[key] as any) = newValue;
 						}
 					}
-					if (changes) {
-						await updateCharacterState(characterId, state.server, character.state[state.server]!);
-						characterStateChanged(accountId, characterId, stateChanges);
-
-						this.auditLog('Character state update', changes.join('\n'), accountId, characterId);
-					}
-				} else {
-					throw new Error(`updateCharacterState() Failed! Unable to modify state for server ${state.server}`);
 				}
 			}
-		}
 
+			if (changes.length) {
+				await updateCharacterState(characterId, state.server, serverState);
+				await characterStateChanged(accountId, characterId, stateChanges);
+				this.auditLog('Character state update', changes.join('\n'), accountId, characterId);
+			}
+		}
 	}
 	// auths
 	@Method({ promise: true })
@@ -508,7 +516,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	}
 	@Method({ promise: true })
 	async getAccountsByOrigin(ip: string) {
-		return getAccountsByOrigin(this.adminService, ip);
+		return getAccountsByOrigin(ip);
 	}
 	@Method({ promise: true })
 	async setName(accountId: string, name: string) {
@@ -545,12 +553,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 		const ban = account && account.ban;
 		const mute = account && account.mute;
 		const flags = account && account.flags;
-		await updateAccountSafe(accountId, update);
+		await updateAccountSafe(accountId, pick(update, ACCOUNT_UPDATE_FIELDS));
 
 		if (message) {
 			logSystem(accountId, `${message} ${this.by()}`);
 		}
-		if (update.note && note !== update.note) {
+		if (update.note !== undefined && (note || '') !== update.note) {
 			const changes = `OLD:\n${note || ''}\nNEW:\n${update.note || ''}`;
 			this.auditLog('Set note', changes, accountId);
 		}
@@ -594,11 +602,7 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 			this.auditLog('Flags', `Old: ${flags || 'None'} New: ${update.flags}`, accountId);
 		}
 		if (update.age !== undefined) {
-			if (update.age === -1) {
-				this.auditLog('Set age', 'Reset', accountId);
-			} else {
-				this.auditLog('Set age', update.age.toString(), accountId);
-			}
+			await this.setAge(accountId, update.age);
 		}
 
 	}
@@ -694,10 +698,11 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async setAlert(accountId: string, message: string, expiresIn: number) {
 		await setAccountAlert(accountId, message, fromNow(expiresIn === -1 ? 3155760000000 : expiresIn));
-		const setType = expiresIn ? 'Set' : 'Unset';
-		logSystem(accountId, `${setType} alert for ${formatDuration(expiresIn)} "${message}" ${this.by()}`);
+		const setType = message && expiresIn ? 'Set' : 'Unset';
+		const duration = expiresIn === -1 ? 'ever' : formatDuration(expiresIn);
+		logSystem(accountId, `${setType} alert for ${duration} "${message}" ${this.by()}`);
 		if (setType === 'Set') {
-			this.auditLog('Set alert', `message: ${message}\nexpires: ${formatDuration(expiresIn)}`, accountId);
+			this.auditLog('Set alert', `message: ${message}\nexpires: ${expiresIn === -1 ? 'never' : duration}`, accountId);
 		} else {
 			this.auditLog('Clear alert', undefined, accountId);
 		}
@@ -751,12 +756,12 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 	@Method({ promise: true })
 	async addIgnores(accountId: string, ignores: string[]) {
 		await addIgnores(accountId, ignores);
-		this.auditLog('Remove ignore', `ignores:\n${ignores.join('\n')}`, accountId);
+		this.auditLog('Add ignore', `ignores:\n${ignores.join('\n')}`, accountId);
 	}
 	@Method({ promise: true })
 	async setAccountState(accountId: string, state: AccountState) {
 		await setAccountState(accountId, state);
-		this.auditLog('Set state', `ignores:\n${JSON.stringify(state, undefined, 2)}`, accountId);
+		this.auditLog('Set state', `state:\n${JSON.stringify(state, undefined, 2)}`, accountId);
 	}
 	@Method({ promise: true })
 	async getIgnoresAndIgnoredBy(accountId: string): Promise<{ ignores: string[]; ignoredBy: string[]; }> {
@@ -831,27 +836,39 @@ export class AdminServerActions implements IAdminServerActions, SocketServer {
 
 		const strItem = (inv?: InventoryItem | null) => inv ? `${inv.id}(${(inv.quantity)})${inv.damage && inv.damage > 0 ? `[${inv.damage}]` : ''}` : 'empty';
 
+		const oldItems = inv.items;
+		const newItems = inventoryObject.items.map(item => item || null);
 		let createLog = '';
-		for (let i = 0; i < inv.items.length; i++) {
-			if (inv.items[i]?.id !== inventoryObject.items[i]?.id || inv.items[i]?.quantity !== inventoryObject.items[i]?.quantity || inv.items[i]?.damage !== inventoryObject.items[i]?.damage) {
-				createLog += `[${[i]}] ${strItem(inv.items[i]!)} -> ${strItem(inventoryObject.items[i])}\n`;
-				if (inventoryObject.items[i]) {
-					const item = getInventoryItemById(inventoryObject.items[i]!.id);
-					if (!item) {
-						throw new Error(`Item "${inventoryObject.items[i]!.id}" does not exist!`);
-					}
-					if (!('quantity' in inventoryObject.items[i]!) || inventoryObject.items[i]!.quantity <= 0 || inventoryObject.items[i]!.quantity > item.maxQuantity!) {
-						throw new Error(`Item "${inventoryObject.items[i]!.id}" invalid item quantity!`);
-					}
-					if (item.maxDurability && !('damage' in inventoryObject.items[i]!) || inventoryObject.items[i]!.damage! <= 0 || inventoryObject.items[i]!.damage! > item.maxDurability!) {
-						throw new Error(`Item "${inventoryObject.items[i]!.id}" invalid item durability!`);
-					}
+		for (let i = 0; i < Math.max(oldItems.length, newItems.length); i++) {
+			const oldItem = oldItems[i];
+			const newItem = newItems[i];
+			const sameSlot = i < oldItems.length && i < newItems.length;
+
+			if (sameSlot && oldItem?.id === newItem?.id && oldItem?.quantity === newItem?.quantity &&
+				oldItem?.damage === newItem?.damage && isEqual(oldItem?.data ?? null, newItem?.data ?? null)) {
+				continue;
+			}
+
+			const before = i < oldItems.length ? strItem(oldItem) : 'no slot';
+			const after = i < newItems.length ? strItem(newItem) : 'no slot';
+			createLog += `[${i}] ${before} -> ${after}\n`;
+
+			if (newItem) {
+				const item = getInventoryItemById(newItem.id);
+				if (!item) {
+					throw new Error(`Item "${newItem.id}" does not exist!`);
 				}
-				inv.items[i] = inventoryObject.items[i];
+				if (!(newItem.quantity > 0 && newItem.quantity <= item.maxQuantity!)) {
+					throw new Error(`Item "${newItem.id}" invalid item quantity!`);
+				}
+				if (item.maxDurability && !(newItem.damage! > 0 && newItem.damage! <= item.maxDurability)) {
+					throw new Error(`Item "${newItem.id}" invalid item durability!`);
+				}
 			}
 		}
 		if (!createLog)
 			return inv;
+		inv.items = newItems;
 		await setAccountInventory(accountId, inv);
 		this.auditLog('Inventory update', createLog, accountId);
 		return inv;
