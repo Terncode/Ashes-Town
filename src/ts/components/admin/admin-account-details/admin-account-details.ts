@@ -18,7 +18,7 @@ import { CreateInventoryItem, Subscription, ToyButtonAction } from '../../../com
 import { showTextInNewTab } from '../../../client/htmlUtils';
 import { INVENTORY_ROW_SIZE, MIN_ADULT_AGE, SECOND, SUPPORTED_INV_ROWS, SupporterTier } from '../../../common/constants';
 import { InventoryItem, InventoryObject } from '../../../common/interfaces/interfaces';
-import { emptyInventory, getInventoryItemById, inventoryItems, isOverStack, sortInventory, stringifyInventory, stringifyItems } from '../../../common/inventory';
+import { emptyInventory, inventoryItems, isOverStack, sortInventory, stringifyInventory, stringifyItems } from '../../../common/inventory';
 import { getItemButton, getMaxDurability, toyButtonAction } from '../../../client/buttonActions';
 import { ReleaseMove } from '../../shared/inventory-item-slot/inventory-item-slot';
 import { customPrompt } from '../../../client/popups/prompt';
@@ -240,6 +240,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		this.merges = undefined;
 		this.inventory = undefined;
 		this.inventoryRow = [];
+		this.invChanged = false;
 		this.support = undefined;
 		this.invites = undefined;
 		this.accountObject = undefined;
@@ -344,7 +345,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		const counterName = await customPrompt(this.modal,'Counter name');
 		if (counterName) {
 			if (this.counters.some(c => c.key.toLowerCase() === counterName.toLowerCase())) {
-				await customPrompt(this.modal, `Counter ${counterName} already exist!`);
+				await customAlert(this.modal, `Counter ${counterName} already exist!`);
 			} else {
 				const counters = {
 					key: counterName,
@@ -489,6 +490,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				customAlert(this.modal, 'Max numbers of slots exceeded');
 			} else {
 				this.inventory.items.push(null);
+				this.invChanged = true;
 				this.updateInvUI();
 			}
 		}
@@ -504,6 +506,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 				customAlert(this.modal, "Only empty slots can be removed. You don't have any");
 			} else {
 				this.inventory.items.splice(index, 1);
+				this.invChanged = true;
 				this.updateInvUI();
 			}
 		}
@@ -521,17 +524,18 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	fetchInventory() {
 		if (this.account) {
-			this.model.getAccountInventory(this.account._id).then(inv => {
-				this.invChanged = false;
-				this.inventory = inv;
-				this.fetchedInventory = cloneDeep(this.inventory);
-				this.updateInvUI();
+			const id = this.account._id;
+			this.model.getAccountInventory(id).then(inventory => {
+				if (this.account?._id === id) {
+					this.setInventory(inventory);
+				}
 			});
 		}
 	}
 	sortInventory() {
 		if (this.account && this.inventory) {
 			sortInventory(this.inventory);
+			this.invChanged = true;
 			this.updateInvUI();
 		}
 	}
@@ -545,26 +549,37 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		}
 	}
 	async updateInventory() {
-		if (this.account && this.inventory) {
-			this.model.getAccountInventory(this.account._id).then(async inv => {
-				if (JSON.stringify(this.fetchedInventory) === JSON.stringify(inv)) {
-					this.fetchedInventory = cloneDeep(this.inventory);
-					this.invChanged = false;
-					this.model.updateInventory(this.account!._id, this.inventory!);
-				} else {
-					const res = await customConfirm(this.modal, 'Inventory has been updated by user. Would you like to forcefully update inventory? This will override user changes!');
-					if (res) {
-						this.model.updateInventory(this.account!._id, this.inventory!);
-						this.invChanged = false;
-						this.fetchedInventory = cloneDeep(this.inventory);
-					} else {
-						this.fetchedInventory = cloneDeep(inv);
-						this.inventory = inv;
-					}
-				}
-				this.genRows();
-			});
+		const id = this.account?._id;
+		const inventory = this.inventory;
+
+		if (!id || !inventory)
+			return;
+
+		const current = await this.model.getAccountInventory(id);
+
+		if (!current || this.account?._id !== id)
+			return;
+
+		if (JSON.stringify(this.fetchedInventory) !== JSON.stringify(current)) {
+			const overwrite = await customConfirm(this.modal, 'Inventory has been updated by user. Would you like to forcefully update inventory? This will override user changes!');
+
+			if (!overwrite) {
+				this.setInventory(current);
+				return;
+			}
 		}
+
+		const updated = await this.model.updateInventory(id, inventory);
+
+		if (updated && this.account?._id === id) {
+			this.setInventory(updated);
+		}
+	}
+	private setInventory(inventory: InventoryObject | undefined) {
+		this.inventory = inventory;
+		this.fetchedInventory = cloneDeep(inventory);
+		this.invChanged = false;
+		this.updateInvUI();
 	}
 	getItemButton(inventoryItem?: InventoryItem) {
 		return getItemButton(inventoryItem);
@@ -674,8 +689,8 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.model.removeAccount(this.account._id);
 		}
 	}
-	translateUrl(text: string) {
-		return getTranslationUrl(text);
+	translateUrl(text: string | undefined) {
+		return getTranslationUrl(text || '');
 	}
 	getPoniesCreators() {
 		if (this.account) {
@@ -841,7 +856,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 	}
 	async setAge(age: number) {
 		if (this.account) {
-			const isUserUnderage = age < MIN_ADULT_AGE;
+			const isUserUnderage = age !== -1 && age < MIN_ADULT_AGE;
 			if (isUserUnderage && ! await customConfirm(this.modal,[
 				`Settings age under ${MIN_ADULT_AGE} will automatically logout the player!`,
 				`Are you sure you want to continue?`,
@@ -869,7 +884,7 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 		if (this.account) {
 			let number = counter.value;
 			if (typeof number === 'string') {
-				number = parseInt(number, 16);
+				number = parseInt(number, 10);
 			}
 			if (isNaN(number)) number = 0;
 			if (number < 0) number = 0;
@@ -939,114 +954,47 @@ export class AdminAccountDetails implements OnInit, OnDestroy {
 			this.copyToolTip = '';
 		}, result ? SECOND * 2 : SECOND * 30);
 	}
-	onMove(releaseMove: ReleaseMove) {
-		if (!this.inventory) return;
+	onMove({ from, to }: ReleaseMove) {
+		if (!this.inventory || !to || from.index === to.index)
+			return;
 
-		if (releaseMove.to) {
-			const tempIndexTo = releaseMove.to.index - this.tempNumber;
-			const tempIndexFrom = releaseMove.from.index - this.tempNumber;
-			if (releaseMove.to.index === this.trashIndex) {
-				if (releaseMove.from.index >= this.tempNumber) {
-					if (this.helperInv[tempIndexFrom]) {
-						this.helperInv[tempIndexFrom]!.quantity = releaseMove.from.count;
-						if (this.helperInv[tempIndexFrom]!.quantity <= 0) {
-							this.helperInv[tempIndexFrom] = null;
-						}
-					}
-				} else if (this.inventory.items[releaseMove.from.index]) {
-					this.inventory.items[releaseMove.from.index]!.quantity = releaseMove.from.count;
-					if (this.inventory.items[releaseMove.from.index]!.quantity <= 0) {
-						this.inventory.items[releaseMove.from.index] = null;
-					}
-					this.invChanged = true;
-				}
-				this.genRows();
+		const source = this.getSlotItem(from.index);
+
+		if (!source)
+			return;
+
+		if (to.index !== this.trashIndex) {
+			const target = this.getSlotItem(to.index);
+
+			if (to.index < 0 || (target && target.id !== source.id) || isOverStack(source, to.count))
 				return;
-			}
 
-			// admin storage
-			if (releaseMove.from.index < 0) {
-				const actualIndex = Math.abs(releaseMove.from.index + 1);
-				const index = actualIndex % INVENTORY_ROW_SIZE;
-				const row = Math.floor(actualIndex / INVENTORY_ROW_SIZE);
-				this.adminStorage[row][index];
-				if (releaseMove.to.index >= this.tempNumber) {
-					if (this.helperInv[tempIndexTo]) {
-						this.helperInv[tempIndexTo]!.quantity = releaseMove.to.count;
-					} else {
-						const createInventoryItem = getInventoryItemById(this.adminStorage[row][index]!.id)!;
-						this.helperInv[tempIndexTo]! = createInventoryItem(releaseMove.to.count);
-					}
-				} else if (releaseMove.to.index > 0) {
-					if (this.inventory.items[releaseMove.to.index]) {
-						this.inventory.items[releaseMove.to.index]!.quantity = releaseMove.to.count;
-					} else {
-						const createInventoryItem = getInventoryItemById(this.adminStorage[row][index]!.id)!;
-						this.inventory.items[releaseMove.to.index]! = createInventoryItem(releaseMove.to.count);
-					}
-					this.invChanged = true;
-				}
-				// if index is bigger tempNumber we are moving item to temporary inventory
-			} else if (releaseMove.to.index >= this.tempNumber) {
-				// move item to pos
-				if (this.helperInv[tempIndexTo]) {
-					this.helperInv[tempIndexTo]!.quantity = releaseMove.to.count;
-				} else {
-					let createInventoryItem: CreateInventoryItem;
-					if (releaseMove.from.index >= this.tempNumber) {
-						createInventoryItem = getInventoryItemById(this.helperInv[tempIndexFrom]!.id)!;
-					} else {
-						createInventoryItem = getInventoryItemById(this.inventory.items[releaseMove.from.index]!.id)!;
-					}
-					this.helperInv[tempIndexTo] = createInventoryItem(releaseMove.to.count);
-				}
-
-				// correct existing
-				if (releaseMove.from.index >= this.tempNumber) {
-					this.helperInv[tempIndexFrom]!.quantity = releaseMove.from.count;
-					if (this.helperInv[tempIndexFrom]!.quantity <= 0) {
-						this.helperInv[tempIndexFrom] = null;
-					}
-				} else {
-					this.inventory.items[releaseMove.from.index]!.quantity = releaseMove.from.count;
-					if (this.inventory.items[releaseMove.from.index]!.quantity <= 0) {
-						this.inventory.items[releaseMove.from.index] = null;
-						this.invChanged = true;
-					}
-				}
-			} else if (releaseMove.from.index >= this.tempNumber) {
-				if (this.inventory.items[releaseMove.to.index]) {
-					this.inventory.items[releaseMove.to.index]!.quantity = releaseMove.to.count;
-					this.invChanged = true;
-				} else {
-					const createInventoryItem = getInventoryItemById(this.helperInv[tempIndexFrom]!.id)!;
-					this.inventory.items[releaseMove.to.index] = createInventoryItem(releaseMove.to.count);
-					this.invChanged = true;
-				}
-				if (this.helperInv[tempIndexFrom]) {
-					this.helperInv[tempIndexFrom]!.quantity =  releaseMove.from.count;
-					if (this.helperInv[tempIndexFrom]!.quantity <= 0) {
-						this.helperInv[tempIndexFrom] = null;
-					}
-				}
-			} else {
-				if (releaseMove.from.item && isOverStack(releaseMove.from.item, releaseMove.from.count)) return;
-				if (releaseMove.to.item && isOverStack(releaseMove.to.item, releaseMove.to.count)) return;
-
-				const createInventoryItem = getInventoryItemById(this.inventory.items[releaseMove.from.index]!.id)!;
-				this.inventory.items[releaseMove.from.index]!.quantity = releaseMove.from.count;
-				this.inventory.items[releaseMove.to.index] = createInventoryItem(releaseMove.to.count);
-
-				this.invChanged = true;
-				if (this.inventory.items[releaseMove.from.index]?.quantity === 0) {
-					this.inventory.items[releaseMove.from.index] = null;
-				}
-				if (releaseMove.to && this.inventory.items[releaseMove.to.index]?.quantity === 0) {
-					this.inventory.items[releaseMove.to.index] = null;
-				}
-			}
+			this.setSlotItem(to.index, { ...cloneDeep(source), quantity: to.count });
 		}
+
+		if (from.index >= 0) {
+			this.setSlotItem(from.index, from.count > 0 ? { ...source, quantity: from.count } : null);
+		}
+
 		this.genRows();
+	}
+	private getSlotItem(index: number): InventoryItem | null | undefined {
+		if (index < 0) {
+			const storageIndex = -(index + 1);
+			return this.adminStorage[Math.floor(storageIndex / INVENTORY_ROW_SIZE)]?.[storageIndex % INVENTORY_ROW_SIZE];
+		} else if (index >= this.tempNumber) {
+			return this.helperInv[index - this.tempNumber];
+		} else {
+			return this.inventory?.items[index];
+		}
+	}
+	private setSlotItem(index: number, item: InventoryItem | null) {
+		if (index >= this.tempNumber) {
+			this.helperInv[index - this.tempNumber] = item;
+		} else if (this.inventory) {
+			this.inventory.items[index] = item;
+			this.invChanged = true;
+		}
 	}
 
 	get supporterLevel() {

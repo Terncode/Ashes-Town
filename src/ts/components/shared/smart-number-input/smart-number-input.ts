@@ -69,7 +69,7 @@ export class SmartNumberInput implements OnInit {
 		return this._value;
 	}
 	set actualValue(value: number) {
-		value = clamp(value, this.min, this.max);
+		value = clamp(value, Number(this.min), Number(this.max));
 		if (!this.floats) {
 			value = Math.round(value);
 		}

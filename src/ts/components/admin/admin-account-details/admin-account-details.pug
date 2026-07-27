@@ -83,7 +83,6 @@ div(*ngIf="account")
 							div(style="margin-top: -20px;")
 								inventory-item-slot(
 									[index]="trashIndex"
-									(canceledMove)="scrollTouch($event, false)" 
 									(released)="onMove($event)"
 									)
 
@@ -451,12 +450,12 @@ div(*ngIf="account")
 					fa-icon([icon]="syncIcon" [fixedWidth]="true")
 
 			.mb-2
-				admin-account-list([account]="account" [list]="ignoredBy" [icon]="trashIcon" btnTitle="Remove ignore" (btnClick)="removeIgnore(a, account._id)")
+				admin-account-list([account]="account" [list]="ignoredBy" [icon]="trashIcon" btnTitle="Remove ignore" (btnClick)="removeIgnore($event, account._id)")
 			
 
 			h5 Ignores users #[span.text-muted ({{ignores ? ignores.length : '?'}})]
 			.mb-2
-				admin-account-list([account]="account" [list]="ignores" [icon]="trashIcon" btnTitle="Remove ignore" (btnClick)="removeIgnore(account._id, a)")
+				admin-account-list([account]="account" [list]="ignores" [icon]="trashIcon" btnTitle="Remove ignore" (btnClick)="removeIgnore(account._id, $event)")
 
 
 		.col-md-3
