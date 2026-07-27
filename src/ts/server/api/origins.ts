@@ -1,12 +1,11 @@
 import Bluebird from 'bluebird';
-import { compact, difference } from 'lodash';
 import { DAY } from '../../common/constants';
 import { fromNow } from '../../common/utils';
-import { OriginStats, ClearOrignsOptions } from '../../common/interfaces/adminInterfaces';
-import { Account as dbAccount, Origin as dbOrigin, dbCatch, iterateThrottle, updateAccount } from '../db';
+import { OriginStats, ClearOrignsOptions, BannedMuted } from '../../common/interfaces/adminInterfaces';
+import { Account as dbAccount, Origin as dbOrigin, iterateThrottle, updateAccount } from '../db';
 import { AdminService } from '../services/adminService';
-import { Account, OriginInfo, Origin, AccountOrigins } from '../../common/interfaces/dbInterfaces';
-import { Query } from 'mongoose';
+import { Account, OriginInfo, OriginInfoBase } from '../../common/interfaces/dbInterfaces';
+import { Query, Types } from 'mongoose';
 import { TimestampData } from '../../common/interfaces/interfaces';
 import { logServer } from '../logger';
 
@@ -72,7 +71,7 @@ export async function taskCollectOriginStats() {
 		}
 	};
 
-	logServer(`[task] updatePastSupporters (${Date.now() - start}ms)`);
+	logServer(`[task] collectOriginStats (${Date.now() - start}ms)`);
 	return cachedOriginStats;
 }
 
@@ -95,11 +94,14 @@ export function addOrigin(accountId: string, { ip, country }: OriginInfo) {
 }
 
 export async function clearOriginsForAccount(service: AdminService, accountId: string, options: ClearOrignsOptions) {
-	const account = await service.accounts.get(accountId);
+	const account = await dbAccount.findById(accountId, 'origins').lean().exec();
 
 	if (account) {
-		const { ips } = await getOriginsToRemove(account, options);
-		await removeOrigins(service, accountId, ips);
+		const ips = await getOriginsToRemove(account.origins || [], options);
+
+		if (ips.length) {
+			await removeOrigins(service, accountId, ips);
+		}
 	}
 }
 
@@ -114,60 +116,49 @@ export async function clearOrigins(
 		return;
 	}
 
-	const searchKey = `${andHigher ? '$gte' : '$eq'}`;
-	const originsToRemoveArr: AccountOrigins[] = [];
-	const limit = 512;
+	const searchKey = andHigher ? '$gte' : '$eq';
+	const accounts = await dbAccount.aggregate<{ _id: Types.ObjectId; }>([
+		{ $match: { $expr: { [searchKey]: [{ $size: { $ifNull: ['$origins', []] } }, count] } } },
+		{ $project: { _id: 1 } },
+	]).exec();
 
-	await iterateThrottle<Account>(() => dbAccount.aggregate([
-		{ $match: { $expr: { [searchKey]: [{ $size: '$origins' }, count] } }},
-		{ $project: { _id: 1 } }
-	]) as any, limit, async acc => {
-		const accountId = acc._id.toString();
-		const account = await service.accounts.get(accountId);
-		if (account) {
-			const originsToRemove = await getOriginsToRemove(account, options);
-			if (originsToRemove.ips.length) {
-				originsToRemoveArr.push(originsToRemove);
-				if (originsToRemoveArr.length >= limit) {
-					await Bluebird.map(originsToRemoveArr, o => removeOrigins(service, o.accountId, o.ips), { concurrency: 4 });
-					originsToRemoveArr.length = 0;
-				}
-			}
-		}
-	});
+	await clearOriginsForAccounts(service, accounts.map(a => a._id.toString()), options);
 }
 
-const isBanned = (origin: Origin) => origin.ban || origin.mute || origin.shadow;
+const isBanned = (origin: BannedMuted) => !!(origin.ban || origin.mute || origin.shadow);
 
-async function getOriginsToRemove(account: Account, { old, singles, trim, veryOld, country }: ClearOrignsOptions): Promise<AccountOrigins> {
-	const date = fromNow((veryOld ? -90 : -14) * DAY).getTime();
-	const origins = account.origins || [];
-	const originsWithAccount = compact(await Promise.all(origins.map(async originBaseInfo => {
-		try {
-			const origin = await dbOrigin.findOne({ id: originBaseInfo.ip });
-			if (!origin) return undefined;
-			const accounts = await dbAccount.find({ origins: { $elemMatch: originBaseInfo } });
-			return {origin, accounts};
-		} catch (error) {
-			dbCatch()(error);
-		}
-		return undefined;
-	})));
+async function isSingle(ip: string) {
+	const accounts = await dbAccount.find({ 'origins.ip': ip }, '_id').limit(2).lean().exec();
+	return accounts.length < 2;
+}
 
-
-	const filtered = country ?
-		originsWithAccount.filter(({origin}) => origin.country === country) :
-		originsWithAccount.filter(({ accounts, origin }) => {
-			return (!old || (!origin.last || origin.last.getTime() < date))
-				&& (!singles || accounts!.length === 1)
-				&& !isBanned(origin as unknown as Origin);
-		});
-
-	const ips = filtered.map(({ origin }) => origin.ip);
-
-	if (trim) {
-		ips.push(...difference(origins.map(({ ip }) => ip), ips).slice(10));
+async function getOriginsToRemove(origins: OriginInfoBase[], { old, singles, trim, veryOld, country }: ClearOrignsOptions) {
+	if (country) {
+		return origins.filter(o => o.country === country).map(o => o.ip);
 	}
 
-	return { accountId: account._id, ips };
+	const details = await dbOrigin.find({ ip: { $in: origins.map(o => o.ip) } }, 'ip ban mute shadow').lean().exec();
+	const bannedIps = new Set(details.filter(isBanned).map(o => o.ip));
+	const removable = origins.filter(o => !bannedIps.has(o.ip));
+	const threshold = fromNow((veryOld ? -90 : -14) * DAY).getTime();
+	const time = (origin: OriginInfoBase) => origin.last ? origin.last.getTime() : 0;
+	const ips = new Set<string>();
+
+	if (old || singles || !trim) {
+		for (const origin of removable) {
+			if ((!old || time(origin) < threshold) && (!singles || await isSingle(origin.ip))) {
+				ips.add(origin.ip);
+			}
+		}
+	}
+
+	if (trim) {
+		removable
+			.filter(o => !ips.has(o.ip))
+			.sort((a, b) => time(b) - time(a))
+			.slice(10)
+			.forEach(o => ips.add(o.ip));
+	}
+
+	return Array.from(ips);
 }
