@@ -25,17 +25,9 @@ import { Subscription } from '../../common/interfaces/interfaces';
 import { getAccountsByBrowserId } from '../api/admin-accounts';
 import { getAccountsFromOrigin } from '../db';
 
-function addAuthToAccount(account: Account, auth: Auth, log: string) {
-	if (account.auths) {
-		const existingAuth = account.auths!.find(a => a._id === auth._id);
-
-		if (existingAuth) { // TODO: remove
-			if (DEVELOPMENT) { // TOFIX: check what is up with this
-				console.log('duplicate auth', auth._id, 'to', account._id, log);
-			}
-		} else {
-			account.authsList!.pushOrdered(auth, compareAuths);
-		}
+function addAuthToAccount(account: Account, auth: Auth) {
+	if (account.authsList) {
+		account.authsList.upsertOrdered(auth, compareAuths, a => a._id === auth._id);
 	}
 }
 
@@ -113,12 +105,6 @@ export class AdminService {
 			onAdd: account => {
 				// account.ponies = [];
 
-				this.auths.fetch({account: account._id }).then(auths => {
-					for (const auth of auths) {
-						account.auths!.push(auth);
-					}
-				}).catch(db.dbCatch);
-
 				this.accountsForPotentialDuplicatesCheck.add(account._id);
 			},
 			onUncache: this.cleanAccountUpLocks,
@@ -146,11 +132,12 @@ export class AdminService {
 				newAccount.ponies = oldAccount.ponies;
 				newAccount.poniesList = oldAccount.poniesList;
 				newAccount.originsList = oldAccount.originsList;
+				newAccount.originsList?.replace(newAccount.origins);
 
 				this.accountsForPotentialDuplicatesCheck.add(oldAccount._id);
 			},
 			onAddedOrUpdated: () => {
-				this.assignItems(this.unassignedAuths, (account, auth) => addAuthToAccount(account, auth, 'onAddedOrUpdated'));
+				this.assignItems(this.unassignedAuths, (account, auth) => addAuthToAccount(account, auth));
 				this.assignItems(this.unassignedPonies, addPonyToAccount);
 			},
 			onDelete: account => {
@@ -176,13 +163,15 @@ export class AdminService {
 					for (const account of accounts) {
 						addOrignToAccount(account as unknown as Account, origin);
 					}
-				});
+					this.origins.trigger(origin.ip, origin);
+				}).catch(db.dbCatch());
 			},
-			onUpdate: (_origin, newOrigin) => {
-				newOrigin.accounts = [];
+			onUpdate: (oldOrigin, newOrigin) => {
+				newOrigin.accounts = oldOrigin.accounts || [];
 				getAccountsFromOrigin(newOrigin).then(acc => {
 					newOrigin.accounts = acc as unknown as Account[];
-				});
+					this.origins.trigger(newOrigin.ip, newOrigin);
+				}).catch(db.dbCatch());
 			},
 			onDelete: origin => {
 				if (origin.accounts) {
@@ -207,12 +196,12 @@ export class AdminService {
 			},
 			onAdd: auth => {
 				// FIX: duplicate
-				this.assignAccount(auth, this.unassignedAuths, account => addAuthToAccount(account, auth, 'onAdd'));
+				this.assignAccount(auth, this.unassignedAuths, account => addAuthToAccount(account, auth));
 			},
 			onUpdate: this.createUpdater<Auth>({
 				remove: (account, auth) => removeAuthFromAccount(account, auth) || removeItem(this.unassignedAuths, auth),
 				add: (account, auth) =>
-					account ? addAuthToAccount(account, auth, 'onUpdate') : pushUniq(this.unassignedAuths, auth),
+					account ? addAuthToAccount(account, auth) : pushUniq(this.unassignedAuths, auth),
 			}),
 			onDelete: auth => {
 				removeItem(this.unassignedAuths, auth);
@@ -330,15 +319,12 @@ export class AdminService {
 			console.warn(`Unhandled removedItem for type: ${type}`);
 		}
 	}
-	async removeOriginsFromAccount(accountId: string, ips?: string[]) {
-		const account = await this.accounts.get(accountId);
+	removeOriginsFromAccount(accountId: string, ips?: string[]) {
+		const account = this.accounts.getFromCache(accountId);
 
 		if (account) {
-			if (ips) {
-				remove(account.origins, o => includes(ips, o.ip));
-			} else if (account.origins.length) {
-				account.origins = [];
-			}
+			account.origins = ips ? account.origins.filter(o => !includes(ips, o.ip)) : [];
+			account.originsList?.replace(account.origins);
 		}
 	}
 	async subscribeToAccountAuths(accountId: string, listener: ListListener<string>) {
@@ -521,7 +507,13 @@ export class AdminService {
 					remove(oldAccount, oldItem);
 				}
 
-				add(newAccount, oldItem);
+				add(newAccount, newItem);
+			} else if (newAccountId) {
+				const account = this.accounts.getFromCache(newAccountId);
+
+				if (account) {
+					add(account, newItem);
+				}
 			}
 		};
 	}

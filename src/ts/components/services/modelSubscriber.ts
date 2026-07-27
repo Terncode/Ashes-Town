@@ -62,12 +62,15 @@ export class ModelSubscriber<T> {
 				callback(subscription.value);
 			}
 		} else {
-			this.socket.server.subscribe(this.type, id);
 			this.subscriptions.set(id, {
 				value: this.defaultValue,
 				timeout: 0,
 				callbacks: [callback],
 			});
+
+			if (this.socket.isConnected) {
+				this.socket.server.subscribe(this.type, id);
+			}
 		}
 
 		return {
@@ -83,8 +86,11 @@ export class ModelSubscriber<T> {
 			if (subscription.callbacks.length === 0) {
 				clearTimeout(subscription.timeout);
 				subscription.timeout = setTimeout(() => {
-					this.socket.server.unsubscribe(this.type, id);
 					this.subscriptions.delete(id);
+
+					if (this.socket.isConnected) {
+						this.socket.server.unsubscribe(this.type, id);
+					}
 				}, unsubscribeTimeout);
 			}
 		}

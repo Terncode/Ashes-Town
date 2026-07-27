@@ -95,7 +95,7 @@ export class LiveList<T extends CustomDocument> {
 		} else {
 			const found = await this.fetchNext(id, this.fieldsString);
 			if (found) {
-				this.onUpdate(found, false);
+				this.onUpdate(found, true);
 			}
 			return this.getFromCache(id);
 		}
@@ -207,7 +207,7 @@ export class LiveList<T extends CustomDocument> {
 		const items = await this.model.find(search, this.fieldsString).lean().exec();
 		for (const item of items) {
 			if (!this.getFromCache(item._id as string)) {
-				this.onUpdate(item, false);
+				this.onUpdate(item, true);
 			}
 		}
 		return items;

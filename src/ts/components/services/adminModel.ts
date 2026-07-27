@@ -106,6 +106,8 @@ export class AdminModel {
 	}
 	canSendNotifications = false;
 	accountPromise!: Promise<AccountData>;
+	private resolveState!: () => void;
+	readonly statePromise = new Promise<void>(resolve => this.resolveState = resolve);
 	accounts: ModelSubscriber<Account>;
 	origins: ModelSubscriber<Origin>;
 	auths: ModelSubscriber<Auth>;
@@ -334,6 +336,7 @@ export class AdminModel {
 	resetOffsets() {
 		this.liveCollectionTimeStamp = new Date(0).toISOString();
 		this.liveEvents.timestamp = this.liveCollectionTimeStamp;
+		this.liveModEvents.timestamp = this.liveCollectionTimeStamp;
 	}
 	get modEventsCount() {
 		return this.getCountsByType('Mod-Report') + this.getCountsByType('Mod-Other');
@@ -482,6 +485,7 @@ export class AdminModel {
 	stop() {
 		this.running = false;
 		this.liveEvents.stop();
+		this.liveModEvents.stop();
 	}
 	toggleNotifications(type: EventTypes) {
 		const notification = this.getNotifications(type);
@@ -491,7 +495,7 @@ export class AdminModel {
 	getCountsByType(type: 'Mod-Other' | 'Mod-Report' | 'events') {
 		const returnReal = this.tabCom.isDummy || this.liveCollectionTimeStamp !== this.theBeginningRef;
 		if (type === 'events') {
-			if (!this.liveEvents.finished || returnReal) {
+			if (this.liveEvents.finished || returnReal) {
 				return this.events.length;
 			} else {
 				return Math.max(this.events.length, this.counts.events.events);
@@ -890,8 +894,8 @@ export class AdminModel {
 
 	async getAuditLog(date?: string) {
 		const dateString = date || moment().toISOString();
-		const dataRaw = await this.server.getAuditLog(dateString);
-		const entries = Object.entries(dataRaw);
+		const dataRaw = await this.checkError(this.server.getAuditLog(dateString));
+		const entries = Object.entries(dataRaw || {});
 		const events: Partial<NMMEvent>[] = [];
 		let event: Partial<NMMEvent> = {};
 
@@ -941,11 +945,13 @@ export class AdminModel {
 	// state
 	updateSettings(settings: Partial<Settings>) {
 		return this.server.updateSettings(settings)
-			.then(() => this.updateState());
+			.then(() => this.updateState())
+			.catch(this.handleError);
 	}
 	updateGameServerSettings(serverId: string, settings: Partial<GameServerSettings>) {
 		return this.server.updateGameServerSettings(serverId, settings)
-			.then(() => this.updateState());
+			.then(() => this.updateState())
+			.catch(this.handleError);
 	}
 	report(accountId: string, reason: string) {
 		return this.checkError(this.server.report(accountId, reason));
@@ -958,7 +964,8 @@ export class AdminModel {
 	}
 	kickAll(serverId: string) {
 		return this.server.kickAll(serverId)
-			.then(() => this.updateState());
+			.then(() => this.updateState())
+			.catch(this.handleError);
 	}
 	getChat(search: ChatLogSearchQuery, caseInsensitive = false) {
 		search.date = search.date || (new Date()).toISOString();
@@ -1071,6 +1078,7 @@ export class AdminModel {
 	private readState(state: AdminState) {
 		merge(this.state, state);
 		this.initialized = true;
+		this.resolveState();
 		this.updateTitle();
 	}
 	private updateStateTimeout: any;
