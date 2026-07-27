@@ -489,12 +489,12 @@ export async function findHideIdsRev(accountId: ID) {
 
 export async function findHidesForMerge(accountId: ID): Promise<MergeHideData[]> {
 	const hideRequests = await HideRequest
-		.find({ source: accountId }, '_id name date')
+		.find({ source: accountId }, 'target name date')
 		.lean()
 		.exec() as IHideRequest[];
 
 	return hideRequests.map(f => ({
-		id: f._id.toString(),
+		id: f.target.toString(),
 		name: f.name,
 		date: f.date.toString(),
 	}));
