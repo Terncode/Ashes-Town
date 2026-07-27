@@ -144,7 +144,9 @@ export function createDuplicate(account: Account, base: Account): Duplicate {
 	const duplicateOrigins = base.origins && account.origins
 		&& account.origins.reduce((sum, o) => sum + (base.origins!.some(r => o.ip === r.ip) ? 1 : 0), 0);
 
-	const name = account.nameLower !== 'anonymous' && account.nameLower === base.nameLower;
+	const accountName = account.nameLower ?? (account.name || '').toLowerCase();
+	const baseName = base.nameLower ?? (base.name || '').toLowerCase();
+	const name = accountName !== 'anonymous' && accountName === baseName;
 
 	const note = (account.note && account.note.indexOf(base._id) !== -1)
 		|| (base.note && base.note.indexOf(account._id) !== -1);
@@ -167,7 +169,7 @@ export function createDuplicate(account: Account, base: Account): Duplicate {
 }
 
 export function createDuplicateResult(account: Account, base: Account): DuplicateResult {
-	return { ...createDuplicate(account, base), account: account._id };
+	return { ...createDuplicate(account, base), account: account._id.toString() };
 }
 
 export function pushOrdered<T>(items: T[], item: T, compare: (a: T, b: T) => number) {
@@ -368,7 +370,7 @@ export function deserializeNMMEvent(buffer: string): NMMEvent {
 	return {
 		_id: values[0],
 		updatedAt: new Date(values[1]),
-		createdAt:values[1] ? new Date(values[1]) : undefined,
+		createdAt: values[2] ? new Date(values[2]) : undefined,
 		type: values[3],
 		server: values[4],
 		message: values[5],
@@ -432,6 +434,7 @@ export function fetchSusMessage(id: string, subscriber: ModelSubscriber<Suspicio
 			}
 		});
 		timeout = setTimeout(() => {
+			subscription.unsubscribe();
 			r(undefined);
 		}, SECOND * 5);
 	});

@@ -1,13 +1,13 @@
 import { groupBy, uniq, compact } from 'lodash';
 import {
-	emailName, compareDuplicates, getIdsFromNote, createDuplicateResult
+	emailName, compareDuplicates, getIdsFromNote, createDuplicateResult, ADMIN_ACCOUNT_FIELDS
 } from '../../common/admin/adminUtils';
 import { DuplicatesInfo, DuplicateResult, DuplicateInfoEntry, DuplicateObjectEmail, DuplicateObject, DuplicateObjectAuth } from '../../common/interfaces/adminInterfaces';
 import { HOUR } from '../../common/constants';
-import { Account as DBAccount, Character, Auth, dbCatch, getAccountsFromOrigin } from '../db';
-import { removeItem, flatten, uniqById } from '../../common/utils';
+import { Account as DBAccount, Character, Auth, dbCatch } from '../db';
+import { flatten, uniqById } from '../../common/utils';
 import { AdminService } from '../services/adminService';
-import { Account, ICharacter, IAccount, OriginInfoBase } from '../../common/interfaces/dbInterfaces';
+import { Account, ICharacter, IAccount } from '../../common/interfaces/dbInterfaces';
 import { Types } from 'mongoose';
 import { globalReporter } from '../reporter';
 import { getAccountsByBrowserId, getAccountsByEmailName } from './admin-accounts';
@@ -15,6 +15,7 @@ import { getAccountsByBrowserId, getAccountsByEmailName } from './admin-accounts
 // get duplicate entries
 
 const DUPLICATE_TIMEOUT = 1 * HOUR;
+const ORIGIN_SEARCH_DEPTH = 2;
 
 let duplicateEntries: Promise<DuplicateObject> | DuplicateObject | undefined = undefined;
 let duplicateTimestamp = 0;
@@ -25,11 +26,10 @@ export async function getDuplicateEmails(): Promise<DuplicateObjectEmail> {
 		{
 			$group: {
 				_id: '$emails',
-				accounts: { $push: '$_id' },
-				count: { $sum: 1 }
+				accounts: { $addToSet: '$_id' }
 			}
 		},
-		{ $match: { count: { $gt: 1 }} },
+		{ $match: { 'accounts.1': { $exists: true } } },
 		{
 			$project: {
 				_id: 0,
@@ -50,14 +50,14 @@ export async function getDuplicateEmails(): Promise<DuplicateObjectEmail> {
 export async function getDuplicateAuths(): Promise<DuplicateObjectAuth> {
 
 	const result = await Auth.aggregate([
-		{ $match: { url: { $ne: null }}},
+		{ $match: { url: { $nin: [null, ''] }, account: { $ne: null } } },
 		{
 			$group: {
 				_id: '$url',
-				accounts: { $push: '$_id' },
-				count: { $sum: 1 }
+				accounts: { $addToSet: '$account' }
 			}
-		}, {$match: {count: { $gt: 1 }}},
+		},
+		{ $match: { 'accounts.1': { $exists: true } } },
 		{
 			$project: {
 				_id: 0,
@@ -82,25 +82,23 @@ export async function getDuplicateEntries(force: boolean) {
 		if (duplicateEntries instanceof Promise) {
 			return await duplicateEntries;
 		}
-		let duplicateEntriesClone = duplicateEntries;
-		const promise = new Promise<DuplicateObject>(r => {
-			Promise.all([
-				getDuplicateEmails(),
-				getDuplicateAuths()
-			]).then(result => {
-				duplicateTimestamp = Date.now();
-				duplicateEntries = {
-					date: new Date().toISOString(),
-					data: result,
-				};
-				r(duplicateEntries);
-			}).catch(error => {
-				duplicateEntries = duplicateEntriesClone;
-				globalReporter.error(error, 'Failed to get duplicate entries');
-			});
-		});
+		const previous = duplicateEntries;
+		duplicateEntries = Promise.all([
+			getDuplicateEmails(),
+			getDuplicateAuths()
+		]).then(data => {
+			duplicateTimestamp = Date.now();
+			return duplicateEntries = { date: new Date().toISOString(), data };
+		}).catch(error => {
+			duplicateEntries = previous;
+			globalReporter.error(error, 'Failed to get duplicate entries');
 
-		duplicateEntries = promise;
+			if (!previous) {
+				throw error;
+			}
+
+			return previous;
+		});
 	}
 
 	return duplicateEntries;
@@ -194,10 +192,25 @@ async function getAllDuplicates(service: AdminService, accountId: string): Promi
 }
 
 async function getDuplicatesOrigins(account: Account) {
-	const accounts: Account[] = [];
-	removeItem(accounts, account);
-	await collectDuplicatesOrigins(accounts, [], account, 3, new Map());
-	return accounts;
+	const found = new Map<string, Account>([[account._id.toString(), account]]);
+	const visited = new Set<string>();
+	let current = [account];
+
+	for (let level = 0; level < ORIGIN_SEARCH_DEPTH && current.length; level++) {
+		const ips = uniq(flatten(current.map(a => (a.origins || []).map(o => o.ip)))).filter(ip => !visited.has(ip));
+
+		if (!ips.length)
+			break;
+
+		ips.forEach(ip => visited.add(ip));
+
+		const accounts = await DBAccount.find({ 'origins.ip': { $in: ips } }, ADMIN_ACCOUNT_FIELDS.join(' '))
+			.lean().exec() as unknown as Account[];
+		current = accounts.filter(a => !found.has(a._id.toString()));
+		current.forEach(a => found.set(a._id.toString(), a));
+	}
+
+	return Array.from(found.values());
 }
 
 async function getDuplicatesByNote(account: Account) {
@@ -228,23 +241,6 @@ async function getDuplicatesByBrowserId(account: Account) {
 
 function uniqueOtherAccounts(accounts: Account[], exclude: Account) {
 	return uniq(accounts.filter(a => a !== exclude));
-}
-
-async function collectDuplicatesOrigins(accounts: Account[], origins: OriginInfoBase[], account: Account, level: number, map: Map<string, Account[]> ) {
-	if (level > 0 && !accounts.some(e => e._id.toString() === account._id.toString())) {
-		accounts.push(account);
-		for (const origin of (account.origins || [])) {
-			if (!origins.some(o => o.ip === origin.ip)) {
-				origins.push(origin);
-				let accountsOnOrigin = map.get(origin.ip);
-				if (!accountsOnOrigin) {
-					accountsOnOrigin = await getAccountsFromOrigin(origin) as unknown as Account[];
-					map.set(origin.ip, accountsOnOrigin);
-				}
-				accountsOnOrigin.forEach(a => collectDuplicatesOrigins(accounts, origins, a, level - 1, map));
-			}
-		}
-	}
 }
 
 // unused
