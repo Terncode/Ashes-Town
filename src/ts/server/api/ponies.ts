@@ -16,7 +16,7 @@ const CACHE_TIMEOUT = MINUTE * 2;
 const ponyCache = new SelfCleaningMap<string, DBQueryResults<Character>>(CACHE_TIMEOUT);
 
 export async function findPonies(query: SearchQuery): Promise<Pagination<string>> {
-	const key = `${query.search}:${query.page}`;
+	const key = `${query.search}:${query.sort || ''}:${query.page}`;
 	let queryResult = ponyCache.get(key);
 	if (!queryResult) {
 		const searcher = new CharacterSearcher('_id', {
@@ -43,6 +43,7 @@ export async function assignCharacter(characterId: string, accountId: string) {
 
 	await kickFromAllServersByCharacter(characterId);
 	await dbCharacter.updateOne({ _id: characterId }, { account: accountId }).exec();
+	ponyCache.clear();
 	await Promise.all([
 		updateCharacterCount(character.account),
 		updateCharacterCount(accountId),
@@ -60,6 +61,7 @@ export async function removeCharacter(service: AdminService, characterId: string
 	const account = character.account;
 	await kickFromAllServersByCharacter(characterId);
 	await character.deleteOne();
+	ponyCache.clear();
 	await updateCharacterCount(character.account);
 	logRemovedCharacter(character);
 	service.ponies.removed(characterId);
@@ -73,6 +75,7 @@ async function removeCharacters(character: ICharacter[], accountId: string, remo
 		logRemovedCharacter(c);
 	}, { concurrency: 4 });
 
+	ponyCache.clear();
 	await updateCharacterCount(accountId);
 }
 
@@ -93,5 +96,6 @@ export async function removeAllCharacters(removedDocument: RemovedDocument, acco
 
 export async function createCharacter(account: string, name: string, info: string) {
 	await dbCharacter.create({ account, name, info });
+	ponyCache.clear();
 	await updateCharacterCount(account);
 }
