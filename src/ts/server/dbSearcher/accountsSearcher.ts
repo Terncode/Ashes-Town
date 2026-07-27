@@ -1,7 +1,6 @@
 
-import { compact } from 'lodash';
 import { Auth as dbAuth, Account as dbAccount } from '../db';
-import { Account, Auth } from '../../common/interfaces/dbInterfaces';
+import { Account } from '../../common/interfaces/dbInterfaces';
 import { DBQueryResults, FindAccountQuery } from '../../common/interfaces/adminInterfaces';
 import { QueryFilter, Types } from 'mongoose';
 import { DAY } from '../../common/constants';
@@ -16,10 +15,6 @@ export class AccountsSearcher extends DBSearcher<Account> {
 
 	async find() {
 		const not = this.paramsEx.not;
-		const fromNow = (days: number) => {
-			const now = new Date();
-			return new Date(now.getTime() - days * DAY);
-		};
 		return await this.runWithPrefixRegex('name:', regex => {
 			return Promise.resolve(
 				this.performSearch(
@@ -37,10 +32,9 @@ export class AccountsSearcher extends DBSearcher<Account> {
 					{ emails: { $not: { $elemMatch: { $regex: regex } } } } :
 					{ emails: { $elemMatch: { $regex: regex } } })
 			);
-		}) /*|| await this.runWithPrefix('authurl:', url => {
-			return Promise.resolve(
-				this.performAuthSearch(not ? { url: { $exists: true, $ne: url } } : { url }));
-		}) */|| await this.runWithPrefix('role:', role => {
+		}) || await this.runWithPrefix('authurl:', url => {
+			return this.performAuthSearch({ url }, not);
+		}) || await this.runWithPrefix('role:', role => {
 			return Promise.resolve(
 				this.performSearch(not ? { roles: { $ne: role } } : { roles: role }));
 		}) || await this.runWithPrefix('exact:', name => {
@@ -61,49 +55,36 @@ export class AccountsSearcher extends DBSearcher<Account> {
 					}
 				}));
 		}) || await this.runWithPrefix('disabled:', () => {
-			return Promise.resolve(
-				this.performAuthSearch(not ? { disabled: { $ne: true } } : { disabled: true }));
+			return this.performAuthSearch({ disabled: true }, not);
 		}) || await this.runWithPrefix('banned:', () => {
-			return Promise.resolve(
-				this.performAuthSearch(
-					not ? { banned: { $ne: true } } : { banned: true })
-			);
+			return this.performAuthSearch({ banned: true }, not);
 		}) || await this.runWithNumber('ignores:', count => {
 			return Promise.resolve(
 				this.performSearch(
 					not ?
-					{ $expr: { $lt: [{ $size: '$ignores' }, count] } } :
-					{ $expr: { $gte: [{ $size: '$ignores' }, count] } }));
+					{ $expr: { $lt: [{ $size: { $ifNull: ['$ignores', []] } }, count] } } :
+					{ $expr: { $gte: [{ $size: { $ifNull: ['$ignores', []] } }, count] } }));
 		}) || await this.runWithNumber('ponies:', count => {
 			return Promise.resolve(
 				this.performSearch(not ? { characterCount: { $lt: count } } : { characterCount: { $gte: count } }));
-		}) || await this.runWithPrefixRegex('auth:', async regex => {
-			return Promise.resolve(this.searchByAuthNames(regex));
+		}) || await this.runWithPrefixRegex('auth:', regex => {
+			return this.performAuthSearch({ $or: [{ name: regex }, { url: regex }] }, not);
 		}) || await this.runWithNumber('auths:', async count => {
-			const result = await dbAuth.aggregate([
-				{ $group: { _id: '$account', ids: { $push: '$_id' }, count: { $sum: 1 } } },
-				{ $match: { count } },
-				{ $project: { _id: 0, account: '$_id', ids: 1 } }
-			])
-				.limit(this.itemsPerPage)
-				.sort(this.sort || 'createdAt')
-				.skip(this.page * this.itemsPerPage)
-				.exec() as Auth[];
-			const queryAccounts = { _id: { $in: result.map(a => a.account) } };
-			return Promise.resolve(this.performSearch(queryAccounts));
+			const result = await dbAuth.aggregate<{ _id: Types.ObjectId; }>([
+				{ $match: { account: { $ne: null } } },
+				{ $group: { _id: '$account', count: { $sum: 1 } } },
+				{ $match: { count: { $gte: count } } },
+				{ $project: { _id: 1 } },
+			]).exec();
+			return this.searchByIds(result.map(a => a._id), not);
 		}) || await this.runWithNumber('old:', days => {
-			const maxDate = fromNow(days * DAY).getTime();
-			return Promise.resolve(this.performSearch(not ? {
-				$nor: [
-					{ lastVisit: { $exists: false } },
-					{ lastVisit: { $lt: new Date(maxDate) } }
-				]
-			} : {
+			const query = {
 				$or: [
 					{ lastVisit: { $exists: false } },
-					{ lastVisit: { $lt: new Date(maxDate) } }
+					{ lastVisit: { $lt: new Date(Date.now() - days * DAY) } }
 				]
-			}));
+			};
+			return this.performSearch(not ? { $nor: [query] } : query);
 		}) || await this.runWithNumber('age:', age => {
 			const currentYear = new Date().getFullYear();
 			return Promise.resolve(this.performSearch(not ? {
@@ -144,118 +125,72 @@ export class AccountsSearcher extends DBSearcher<Account> {
 			);
 		}) || this.genericSearch(not);
 	}
-	protected override performSearch (query: QueryFilter<any>): Promise<DBQueryResults<Account>> {
+	protected override performSearch(query: QueryFilter<any>): Promise<DBQueryResults<Account>> {
+		const filter = this.getShowOnlyFilter();
+		return super.performSearch(filter ? { $and: [query, filter] } : query);
+	}
+
+	private getShowOnlyFilter(): QueryFilter<any> | undefined {
+		const now = Date.now();
+
 		switch (this.paramsEx.showOnly) {
-			case 'banned': {
-				const now = new Date();
-				return super.performSearch({
-					...query,
+			case 'banned':
+				return {
 					$or: [
-						{ ban: { $exists: true, $eq: -1 } },
-						{ ban: { $exists: true, $gt: now } },
-						{ mute: { $exists: true, $eq: -1 } },
-						{ mute: { $exists: true, $gt: now } },
-						{ shadow: { $exists: true, $eq: -1 } },
-						{ shadow: { $exists: true, $gt: now } },
+						{ ban: -1 }, { ban: { $gt: now } },
+						{ mute: -1 }, { mute: { $gt: now } },
+						{ shadow: -1 }, { shadow: { $gt: now } },
 					]
-				});
-			}
-			case 'timed out': {
-				const now = new Date();
-				return super.performSearch({
-					...query,
+				};
+			case 'timed out':
+				return { $or: [{ ban: { $gt: now } }, { mute: { $gt: now } }, { shadow: { $gt: now } }] };
+			case 'with flags':
+				return { flags: { $nin: [null, 0] } };
+			case 'notes':
+				return { note: { $nin: [null, ''] } };
+			case 'supporters':
+				return {
 					$or: [
-						{ mute: { $gt: now } },
-						{ shadow: { $gt: now } },
-						{ ban: { $gt: now } }
+						{ supporterLevel: { $ne: null } },
+						{ supporterFlags: { $nin: [null, 0] } },
+						{ supporterDeclinedSince: { $ne: null } },
 					]
-				});
-			}
-			case 'with flags': {
-				return super.performSearch({
-					...query,
-					flags: { $exists: true, $ne: null }
-				});
-			}
-			case 'notes': {
-				return super.performSearch({
-					...query,
-					note: { $exists: true, $ne: null }
-				});
-			}
-			case 'supporters': {
-				return super.performSearch({
-					...query,
-					$or: [
-						{ supporterLevel: { $exists: true, $ne: null } },
-						{ supporterFlags: { $exists: true, $ne: null } },
-						{ supporterDeclinedSince: { $exists: true, $ne: null } }
-					]
-				});
-			}
+				};
+			default:
+				return undefined;
 		}
-		return super.performSearch(query);
 	}
 
 	private async genericSearch(not: boolean): Promise<DBQueryResults<Account>> {
-		const isValidObjectId = Types.ObjectId.isValid(this.search) && /^[a-fA-F0-9]{24}$/.test(this.search);
-  		const searchById = isValidObjectId ? new Types.ObjectId(this.search) : this.search;
+		if (!this.search) {
+			return this.performSearch(empty);
+		}
 
-		let queryExtra: undefined | any[];
 		const regex = this.getRegexSearch();
-		if (this.search) {
-			queryExtra = [
+		const accountIds = await dbAuth.distinct('account', { $or: [{ name: regex }, { url: regex }] }).exec();
+		const ids = accountIds.filter(id => id);
+
+		if (/^[a-fA-F0-9]{24}$/.test(this.search)) {
+			ids.push(new Types.ObjectId(this.search));
+		}
+
+		return this.performSearch({
+			[not ? '$nor' : '$or']: [
+				{ _id: { $in: ids } },
 				{ name: { $regex: regex } },
 				{ note: { $regex: regex } },
 				{ roles: { $elemMatch: { $regex: regex } } },
 				{ emails: { $elemMatch: { $regex: regex } } },
-				{ merges: { $elemMatch: { id: regex } } }
-			];
-		} else {
-			queryExtra = [];
-		}
-		if (isValidObjectId || queryExtra.length) {
-			const query: QueryFilter<any> = {
-				[not ?  '$nor' : '$or']: compact([
-					isValidObjectId ? { _id: searchById } : null,
-					...queryExtra
-				])
-			};
-			return this.searchWithAuths(query);
-		}
-
-		return this.searchWithAuths(empty);
-	}
-	private async searchWithAuths(query: QueryFilter<any>) {
-		const accounts = await this.performSearch(query);
-		if (accounts.items.length < accounts.itemsPerPage) {
-			const count = accounts.items.length - accounts.itemsPerPage;
-			const accountsToMerge = await this.searchByAuthNames(this.getRegexSearch(), count);
-			for (let i = 0; i < accountsToMerge.items.length; i++) {
-				accounts.items.push(accountsToMerge.items[i]);
-			}
-		}
-		return accounts;
-	}
-
-	private async searchByAuthNames(regex: RegExp, itemsPerPage = this.itemsPerPage) {
-		return this.performAuthSearch({
-			$or: [
-				{ name: regex },
-				{ url: regex }
+				{ merges: { $elemMatch: { id: regex } } },
 			]
-		}, itemsPerPage);
+		});
 	}
 
-	private async performAuthSearch(query: QueryFilter<any>, itemsPerPage = this.itemsPerPage) {
-		const authItems = await dbAuth.find(query, 'account')
-			.limit(this.itemsPerPage)
-			.sort(this.sortStr)
-			.skip(this.page * itemsPerPage)
-			.lean<Auth[]>()
-			.exec();
+	private async performAuthSearch(query: QueryFilter<any>, not: boolean) {
+		return this.searchByIds(await dbAuth.distinct('account', query).exec(), not);
+	}
 
-		const queryAccounts = {_id : {$in : authItems.map(a => a.account)}};
-		return this.performSearch(queryAccounts);
+	private searchByIds(ids: any[], not: boolean) {
+		return this.performSearch({ _id: { [not ? '$nin' : '$in']: ids.filter(id => id) } });
 	}
 }
