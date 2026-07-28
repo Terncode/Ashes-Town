@@ -7,6 +7,6 @@ span.me-1
 			fa-icon.text-muted([icon]="assignIcon" [fixedWidth]="true")
 		.position-absolute
 			.dropdown-menu.dropdown-menu-end.position-sticky(*dropdownMenu)
-				button.dropdown-item(*ngFor="let d of duplicates" (click)="assignTo(p, d.account)")
+				button.dropdown-item(*ngFor="let d of duplicates" (click)="assignTo(ponyId, d.account)")
 					span.text-muted assign to
 					account-info-remote.ms-1([accountId]="d.account" [basic]="true")

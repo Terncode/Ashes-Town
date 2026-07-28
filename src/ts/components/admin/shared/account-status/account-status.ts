@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel, EntitiesMapping } from '../../../services/adminModel';
 import { AccountStatus as IAccountStatus } from '../../../../common/interfaces/adminInterfaces';
 import { faUserSecret } from '../../../../client/icons';
@@ -12,23 +12,28 @@ import { Account } from '../../../../common/interfaces/dbInterfaces';
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class AccountStatus implements OnInit, OnChanges {
+export class AccountStatus implements OnChanges {
 	readonly incognitoIcon = faUserSecret;
 	@Input() account!: Account;
 	@Input() verbose = false;
 	status: IAccountStatus[] | undefined = undefined;
 	private mapping?: EntitiesMapping;
 	constructor(private model: AdminModel) {}
-	ngOnInit() {
-		this.refresh();
-	}
-	ngOnChanges() {
-		this.status = undefined;
-		this.refresh();
+	ngOnChanges(changes: SimpleChanges) {
+		if (changes.account) {
+			if (changes.account.previousValue?._id !== this.account._id) {
+				this.status = undefined;
+			}
+			this.refresh();
+		}
 	}
 	refresh() {
-		this.model.getAccountStatus(this.account._id)
+		const id = this.account._id;
+		this.model.getAccountStatus(id)
 			.then(status => {
+				if (this.account._id !== id)
+					return;
+
 				this.status = status;
 				if (this.status && this.status.some(s => s.characterHold)) {
 					this.model.getEntityMapping().then(map => {

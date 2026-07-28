@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NMMEvent } from '../../../common/interfaces/dbInterfaces';
 import { AdminModel } from '../../services/adminModel';
@@ -9,7 +9,7 @@ import { AdminModel } from '../../services/adminModel';
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class AdminOriginDetails implements OnInit {
+export class AdminOriginDetails implements OnInit, OnDestroy {
 	events?: NMMEvent[];
 	accounts: string[] = [];
 	ip?: string;
@@ -24,18 +24,29 @@ export class AdminOriginDetails implements OnInit {
 	ngOnInit() {
 		this.route.params.forEach(p => {
 			this.ip = p['ip'];
-			this.update();
+			this.accounts = [];
+			this.updateEvents();
+			this.model.accountPromise.then(() => this.updateAccounts());
 		});
+		this.model.updated = () => this.updateEvents();
 	}
-	private update() {
-		this.accounts = [];
+	ngOnDestroy() {
+		this.model.updated = () => { };
+	}
+	private updateAccounts() {
+		const ip = this.ip;
 
-		if (this.model.connected && this.ip) {
-			this.model.getAccountsByOrigin(this.ip)
-				.then(accounts => this.accounts = accounts || []);
-			this.events = this.model.events
-				.filter(e => e.origin && e.origin.ip === this.ip)
-				.slice(0, 20);
+		if (ip) {
+			this.model.getAccountsByOrigin(ip).then(accounts => {
+				if (this.ip === ip) {
+					this.accounts = accounts || [];
+				}
+			});
 		}
+	}
+	private updateEvents() {
+		this.events = this.model.allEvents
+			.filter(e => e.origin && e.origin.ip === this.ip)
+			.slice(0, 20);
 	}
 }

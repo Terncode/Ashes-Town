@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, OnInit, TemplateRef, ViewChild, HostListener, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, TemplateRef, ViewChild, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { compact } from 'lodash';
 import { DAY, MINUTE, ALERT_EXPIRES } from '../../../../common/constants';
@@ -77,7 +77,7 @@ const predefinedAlerts = [
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class AccountInfo implements OnInit, OnChanges {
+export class AccountInfo implements OnChanges {
 	readonly counters = accountCounters;
 	readonly flags = accountFlags;
 	readonly supporterFlags = supporterFlags;
@@ -112,11 +112,11 @@ export class AccountInfo implements OnInit, OnChanges {
 	private _isNoteOpen = false;
 	constructor(private model: AdminModel, private modalService: BsModalService, private router: Router) {
 	}
-	ngOnInit() {
-		this.updateDuplicates();
-	}
 	ngOnChanges(changes: SimpleChanges) {
-		if (changes.account) {
+		if (changes.account || changes.showDuplicates) {
+			if (changes.account?.previousValue?._id !== this.account?._id) {
+				this.duplicates = undefined;
+			}
 			this.updateDuplicates();
 		}
 	}
@@ -234,7 +234,9 @@ export class AccountInfo implements OnInit, OnChanges {
 					.then(duplicates => {
 						if (duplicates) {
 							accountDuplicates.set(account._id, duplicates);
-							this.duplicates = duplicates;
+							if (this.account?._id === account._id) {
+								this.duplicates = duplicates;
+							}
 						}
 					});
 			}
@@ -251,7 +253,7 @@ export class AccountInfo implements OnInit, OnChanges {
 		return !!(!isNullUndefined(this.account.supporterLevel) || this.account.supporterFlags || this.account.supporterDeclinedSince);
 	}
 	get supporterClass() {
-		return supporterData(this.account) ? 'badge-success' : 'badge-warning';
+		return !isNullUndefined(supporterData(this.account)) ? 'badge-success' : 'badge-warning';
 	}
 	get supporterTitle() {
 		const supporter = this.account.supporterFlags!;

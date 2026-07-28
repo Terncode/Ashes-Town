@@ -17,6 +17,8 @@ let not = false;
 let loading = false;
 let totalItems = 0;
 let itemsOnPageIds: string[] = [];
+let lastSearch = '';
+let requestId = 0;
 
 
 @Component({
@@ -53,6 +55,7 @@ export class AdminAccounts {
 	set showOnly(value) {
 		if (showOnly !== value) {
 			showOnly = value;
+			currentPage = 1;
 			this.refresh();
 		}
 	}
@@ -62,6 +65,7 @@ export class AdminAccounts {
 	set not(value) {
 		if (not !== value) {
 			not = value;
+			currentPage = 1;
 			this.refresh();
 		}
 	}
@@ -113,22 +117,31 @@ export class AdminAccounts {
 		return loading;
 	}
 	refresh(force = false) {
-		if (loading) return;
+		const id = ++requestId;
+		const search = this.search.trim();
+
+		if (lastSearch !== search) {
+			lastSearch = search;
+			currentPage = 1;
+		}
+
 		loading = true;
 		this.model.findAccounts({
-			search: this.search.trim(),
+			search,
 			not: this.not,
 			showOnly: this.showOnly,
 			page: this.currentPage - 1,
 			itemsPerPage: this.itemsPerPage,
 			force,
 		}).then(result => {
-			if (result && result.page === (this.currentPage - 1)) {
+			if (result && id === requestId) {
 				totalItems = result.total;
 				itemsOnPageIds = result.items;
 			}
 		}).finally(() => {
-			loading = false;
+			if (id === requestId) {
+				loading = false;
+			}
 		});
 	}
 	async createAccount() {
@@ -136,7 +149,7 @@ export class AdminAccounts {
 
 		if (name) {
 			this.model.createAccount(name)
-				.then(id => this.router.navigate(['admin', 'accounts', id]));
+				.then(id => id && this.onAccount(id));
 		}
 	}
 	onAccount(account: string) {

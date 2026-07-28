@@ -62,7 +62,7 @@ table.table.table-fixed.table-striped.table-hover.table-sm
 				account-info-remote(#accountInfo [accountId]="ponyInfo.pony?.account" [showDuplicates]="true")
 			td
 			td(style="width: 80px;")
-				button.btn.btn-xs.btn-danger((click)="remove(i)" title="Remove pony")
+				button.btn.btn-xs.btn-danger((click)="remove(ponyInfo.pony)" title="Remove pony")
 					fa-icon([icon]="trashIcon" [fixedWidth]="true")
 				button.btn.btn-xs.btn-default.ms-1(
 					(click)="$event.shiftKey ? chatLog.add(accountInfo.account) : chatLog.show(accountInfo.account)" title="Show chat")

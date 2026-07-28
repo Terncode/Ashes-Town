@@ -21,9 +21,10 @@ ng-template(#searchTooltip)
 		div auths:&lt;count&gt; #[em - amount of auths (at least)]
 		div age:&lt;age&gt; #[em - list accounts with specified age]
 		div old:&lt;number_of_days&gt; #[em - days since last visit]
-		div disabled! #[em - list accounts with disabled auths]
-		div locked! #[em - list accounts with locked auths]
-		div spam/swering/timeouts/limits:&lt;number&gt;
+		div authurl:&lt;url&gt; #[em - exact auth url]
+		div disabled: #[em - list accounts with disabled auths]
+		div banned: #[em - list accounts with locked auths]
+		div spam/swearing/timeouts/limits:&lt;number&gt;
 
 .d-block.d-sm-flex
 	.d-block

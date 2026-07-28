@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { OriginStats, OtherStats } from '../../../common/interfaces/adminInterfaces';
+import { ClearOrignsOptions, OriginStats, OtherStats } from '../../../common/interfaces/adminInterfaces';
 import { faSync, faEraser, faClock, faUser, faChevronDown, faSpinner } from '../../../client/icons';
 import { AdminModel } from '../../services/adminModel';
 import { RequestStats } from '../../../common/interfaces/apisInterfaces';
@@ -36,21 +36,21 @@ export class AdminOrigins implements OnInit {
 		this.ready = true;
 	}
 	clear(count: number, andHigher = false) {
-		this.clearAll(count, andHigher, true, true, false);
+		this.clearAll(count, andHigher, { old: true, singles: true });
 	}
 	clearOld(count: number) {
-		this.clearAll(count, true, true, false, false);
+		this.clearAll(count, true, { old: true, veryOld: true });
 	}
 	clearSingles(count: number) {
-		this.clearAll(count, true, false, true, false);
+		this.clearAll(count, true, { singles: true });
 	}
 	clearTo10(count: number) {
-		this.clearAll(count, true, false, true, true);
+		this.clearAll(count, true, { trim: true });
 	}
-	clearAll(count: number, andHigher: boolean, old: boolean, singles: boolean, trim: boolean) {
+	clearAll(count: number, andHigher: boolean, options: ClearOrignsOptions) {
 		this.pending = true;
 
-		return this.model.clearOrigins(count, andHigher, { old, singles, trim })
+		return this.model.clearOrigins(count, andHigher, options)
 			.finally(() => {
 				this.pending = false;
 				this.update();

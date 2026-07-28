@@ -28,8 +28,8 @@ export class PonyListRemoteItem {
 			this.model.removePony(characterId);
 		}
 	}
-	async assignTo(pony: string, account: string) {
-		if (await customConfirm(this.modalService, 'Are you sure that you want to assign this pony to another account?')) {
+	async assignTo(pony: string | undefined, account: string) {
+		if (pony && await customConfirm(this.modalService, 'Are you sure that you want to assign this pony to another account?')) {
 			this.model.assignPony(pony, account);
 		}
 	}
