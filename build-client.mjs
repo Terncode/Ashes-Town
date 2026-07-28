@@ -520,7 +520,8 @@ async function runDev() {
 		}
 
 		await building;
-		const contents = files.get(url);
+		const name = url.replace('/assets-admin/', '/assets/').replace(/-[0-9a-f]{10}(\.\w+(\.map)?)$/, '$1');
+		const contents = files.get(url) || files.get(name);
 
 		if (contents) {
 			res.writeHead(200, { ...headers, 'Content-Type': types[path.extname(url)] || 'application/octet-stream' });
