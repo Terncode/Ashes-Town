@@ -55,13 +55,11 @@ const auditLogActions: AuditOptions[] = [
 	'Reset supporter' ,
 	'Supporter update',
 	'Flags' ,
-	'Mute' ,
 	'Unmute' ,
 	'Merge accounts' ,
 	'Unmerge accounts' ,
 	'Counter update' ,
 	'Set note' ,
-	'Set alert',
 	'Timeout account',
 	'Toy unlocks',
 	'Unhide',
@@ -82,6 +80,7 @@ export class AdminModsAuditLog extends BaseEventTable {
 	public action: AuditOptions = 'All';
 	public _searchAccount = '';
 	public _executerAccount = '';
+	private destroyed = false;
 	datePicker = moment().format('YYYY-MM-DD');
 	onInputChange = debounce(async () => {
 		this.updateItems();
@@ -94,7 +93,7 @@ export class AdminModsAuditLog extends BaseEventTable {
 		super(model);
 		this.eventType = 'audit-log';
 
-		this.filterItems = (items: NMMEvent[], search: string) => {
+		this.filterItems = (items: NMMEvent[]) => {
 			if (this.executerAccount) {
 				items = items.filter(e => e.sourceAccount === this.executerAccount);
 			}
@@ -106,12 +105,14 @@ export class AdminModsAuditLog extends BaseEventTable {
 				return items.filter(i => i.account && i.account === this.searchAccount);
 			}
 
-			return items.filter(i => i.message && i.message.toLowerCase() === search.toLowerCase());
+			return items.filter(i => i.message && i.message.toLowerCase() === this.action.toLowerCase());
 		};
 	}
 	ngOnInit() {
 		const TIME = SECOND * 10;
 		const init = () => {
+			if (this.destroyed)
+				return;
 			if (this.model.auditLog.lastLoaded && this.model.auditLog.lastLoaded.getTime() + TIME > Date.now())
 				return;
 			if (this.model.initialized) {
@@ -126,8 +127,16 @@ export class AdminModsAuditLog extends BaseEventTable {
 		super.ngOnInit();
 	}
 
+	ngOnDestroy() {
+		this.destroyed = true;
+		this.onInputChange.cancel();
+		this.onDateChange.cancel();
+		super.ngOnDestroy();
+	}
+
 	inputChange() {
-		this.search = this.action;
+		this.currentPage = 1;
+		this.onInputChange();
 	}
 	get showInput() {
 		return this.action === 'Account';

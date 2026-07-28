@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { AdminModel } from '../../services/adminModel';
 import { faBell, faClone, faComment, faFilter, faMagnifyingGlass, faSpinner, faSync, faTrash } from '../../../client/icons';
 import { NMMEvent, ChatEvent, SuspiciousMessage,
@@ -6,7 +6,6 @@ import { NMMEvent, ChatEvent, SuspiciousMessage,
 import { escapeRegExp } from 'lodash';
 import { Pagination, SERVER_LABELS } from '../../../common/interfaces/adminInterfaces';
 import { Subscription } from '../../../common/interfaces/interfaces';
-import { removeItem } from '../../../common/utils';
 import { fetchSusMessage } from '../../../common/admin/adminUtils';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { customConfirm } from '../../../client/popups/confirm';
@@ -23,7 +22,7 @@ let globalCurrentPage = 1;
 	standalone: false,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class AdminModsSuspicious implements OnDestroy {
+export class AdminModsSuspicious implements OnInit, OnDestroy {
 	@Output() addChatOut = new EventEmitter<ChatEvent<SuspiciousMessage>>();
 	@Output() showChat = new EventEmitter<ChatEvent<SuspiciousMessage>>();
 	@Output() addChat = new EventEmitter<ChatEvent<SuspiciousMessage>>();
@@ -49,10 +48,18 @@ export class AdminModsSuspicious implements OnDestroy {
 	};
 	suspiciousMessages: SuspiciousMessage[] = [];
 	private subscription?: Subscription;
+	private requestId = 0;
 	constructor(private model: AdminModel, private modalService: BsModalService) {}
+	ngOnInit() {
+		this.subscription = this.model.newSuspicious.subscribe('', this.onMessage);
+
+		if (!this.account) {
+			this.model.accountPromise.then(() => this.refresh(true));
+		}
+	}
 
 	onMessage = (message: SuspiciousMessage | undefined) => {
-		if (!message) return;
+		if (!message || this.suspiciousMessages.some(e => e._id === message._id)) return;
 		if (this.account) {
 			if (this._account?._id !== message.account) {
 				return;
@@ -88,25 +95,26 @@ export class AdminModsSuspicious implements OnDestroy {
 		if (canAdd) {
 			message.createdAt = new Date(message.createdAt!);
 			message.updatedAt = new Date(message.updatedAt!);
-			if (this.response.items.length <= this.itemsPerPage) {
-				const item = this.response.items.pop()!;
-				const msg = this.suspiciousMessages.find(e => e._id === item);
-				removeItem(this.suspiciousMessages, msg);
-			}
 			this.response.total++;
-			this.suspiciousMessages.unshift(message);
-			this.sort();
+
+			if (this.currentPage === 1) {
+				this.suspiciousMessages.unshift(message);
+				this.sort();
+				this.suspiciousMessages.length = Math.min(this.suspiciousMessages.length, this.itemsPerPage);
+			}
 		}
 	};
 	private sort() {
-		this.suspiciousMessages.sort((a,b) => a.createdAt! > b.createdAt! ? -1 : 1);
+		this.suspiciousMessages.sort((a, b) => b.createdAt!.getTime() - a.createdAt!.getTime());
 	}
 	@Input() set account(value) {
 		const theSame = this._account === value || (value && this._account && value._id === this._account._id);
 		this._account = value;
 
 		if (!theSame) {
-			this.refresh();
+			this._currentPage = 1;
+			this.suspiciousMessages = [];
+			this.refresh(true);
 		}
 	}
 	get account() {
@@ -124,7 +132,7 @@ export class AdminModsSuspicious implements OnDestroy {
 				await this.model.server.removeItem('suspicious', e._id);
 				this.refresh(true);
 			} catch (error) {
-				console.error();
+				console.error(error);
 			}
 		}
 	}
@@ -162,13 +170,29 @@ export class AdminModsSuspicious implements OnDestroy {
 		return this.model.getNotifications('sus-message');
 	}
 	get currentPage() {
-		return this.account ? this._currentPage - 1 : globalCurrentPage - 1;
+		return this.account ? this._currentPage : globalCurrentPage;
 	}
-
+	set currentPage(value: number) {
+		if (this.currentPage !== value) {
+			this.setPage(value);
+			this.refresh(true);
+		}
+	}
+	private setPage(value: number) {
+		if (this.account) {
+			this._currentPage = value;
+		} else {
+			globalCurrentPage = value;
+		}
+	}
 	refresh(force = false) {
-		if (!force && (this.loading || (this.response.page - 1 === this.currentPage && this.response.search === search))) {
+		if (!force && this.loading) {
 			return;
 		}
+		if (this.response.search !== search) {
+			this.setPage(1);
+		}
+		const id = ++this.requestId;
 		const actualSearch = search;
 		if (this._account) {
 			this._loading = true;
@@ -181,7 +205,7 @@ export class AdminModsSuspicious implements OnDestroy {
 		this.model.findSuspicious({
 			itemsPerPage: this.itemsPerPage,
 			account: accountId,
-			page: this.currentPage,
+			page: this.currentPage - 1,
 			search: actualSearch,
 		}).then(async e => {
 			// TODO: Maybe just give sus message as return instead of id since those are not updated
@@ -196,29 +220,23 @@ export class AdminModsSuspicious implements OnDestroy {
 					}));
 				}
 				await Promise.all(promises);
+
+				if (id !== this.requestId)
+					return;
+
 				this.response = {...e, search: actualSearch, account: accountId };
 				this.suspiciousMessages = messages;
 				this.sort();
 			}
 		}).finally(() => {
+			if (id !== this.requestId) {
+				return;
+			}
 			if (local) {
 				this._loading = false;
 			} else {
 				globalLoading = false;
 			}
 		});
-	}
-	set currentPage2(value: number) {
-		if (this.currentPage !== value) {
-			if (this.account) {
-				this._currentPage = value;
-			} else {
-				globalCurrentPage = value;
-			}
-			this.refresh();
-		}
-	}
-	get currentPage2() {
-		return this.currentPage;
 	}
 }

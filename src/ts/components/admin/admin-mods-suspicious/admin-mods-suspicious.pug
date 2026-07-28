@@ -33,7 +33,7 @@ ng-template(#searchTooltip)
 			| {{totalItems === 99999999 ? '' : totalItems}}
 	pagination(
 		[disabled]="loading"
-		[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage2"
+		[totalItems]="totalItems" [itemsPerPage]="itemsPerPage" [maxSize]="15" [(ngModel)]="currentPage"
 		[directionLinks]="true" [boundaryLinks]="false")
 
 table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
@@ -75,7 +75,7 @@ table.table.table-fixed.table-striped.table-hover.table-sm.table-ellipsis
 						fa-icon([icon]="commentIcon")
 					button.btn.btn-xs.btn-default.dropdown-toggle(dropdownToggle)
 					.dropdown-menu.dropdown-menu-end(*dropdownMenu)
-						a.dropdown-item((click)="onAddChat(e, accountInfo?.account)")
+						a.dropdown-item((click)="onAddChat(e, accountInfo.account)")
 							fa-icon.me-1([icon]="commentIcon" [fixedWidth]="true")
 							| Add to chat log
 
