@@ -61,6 +61,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 	server = '';
 	selectEntity = false;
 	entities: EntityMap[] = [];
+	private holdableEntities: EntityMap[] = [];
 	account?: Account;
 
 	constructor(public model: AdminModel, private route: ActivatedRoute, private modalService: BsModalService) {
@@ -91,9 +92,10 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 			item.type,
 		];
 		this.entities = data.entities;
-		this.filteredEntities = [...data.entities].filter(e => e.type &&
+		this.holdableEntities = data.entities.filter(e => e.type &&
 			!disallowed.includes(e.type) &&
 			createAnEntity(e.type, 0, 0, 0, empty, mockPaletteManager, mockWorldState).draw);
+		this.filteredEntities = this.holdableEntities;
 		for (const { name, type } of this.entities) {
 			this.entityMap.set(name, type);
 		}
@@ -180,6 +182,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 	}
 	async setCharacter(character: Character | undefined) {
 		this.character = character;
+		this.serversStates = [];
 
 		if (character) {
 			try {
@@ -216,10 +219,8 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 				}
 			}
 		}
-		const state = this.serversStates[0];
-		if (state) {
-			this.selectServer(state.server);
-		}
+		const state = this.serversStates.find(s => s.server === this.server) || this.serversStates[0];
+		this.selectServer(state ? state.server : '');
 	}
 
 	get extra() {
@@ -250,9 +251,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 				this.state.holding = heldEntity ? createAnEntity(heldEntity, 0, 0, 0, empty, mockPaletteManager, mockWorldState) : undefined;
 			}
 			if (state) {
-				if (state.toy !== undefined) {
-					this.options.toy = state.toy;
-				}
+				this.options.toy = state.toy ?? defaultDrawPonyOptions().toy;
 			}
 		}
 		this.redraw();
@@ -274,10 +273,11 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 
 			for (const change of updatesChanges) {
 				if (this.selectedState[change] !== this.selectedStateClone[change]) {
-					(update[change] as any) = this.selectedState[change];
+					(update[change] as any) = this.selectedState[change] ?? null;
 				}
 			}
 			this.model.updateCharacterState(this.character._id, this.account._id, update);
+			this.selectedStateClone = { ...this.selectedState };
 		}
 	}
 	exportPony() {
@@ -292,12 +292,12 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 			this.model.getAccountStatus(this.character.account)
 				.then(async status => {
 					const character = (status || []).some(s => s.characterId === this.character?._id);
-					if (character && await customConfirm(this.modalService, [
+					const message = character ? [
 						'Player is currently playing as this character!',
 						'Are you sure you want to change the state this character?'
-					].join('\n'))) {
-						this.updateOnServer();
-					} else if (await customConfirm(this.modalService,  'Are you sure you want to change the state this character')) {
+					].join('\n') : 'Are you sure you want to change the state this character';
+
+					if (await customConfirm(this.modalService, message)) {
 						this.updateOnServer();
 					}
 				});
@@ -346,7 +346,7 @@ export class AdminCharacterEditor implements OnInit, OnDestroy {
 	}
 	updateFilter = debounce(() => {
 		const low = this._value.toLowerCase();
-		this.filteredEntities = this.entities.filter(e => e.name.includes(low));
+		this.filteredEntities = this.holdableEntities.filter(e => e.name.toLowerCase().includes(low));
 	}, 500);
 
 }
