@@ -69,7 +69,7 @@ export class AdminApp {
 	@HostListener('window:keyup', ['$event'])
 	changeSettings(ev: KeyboardEvent) {
 		if (ev.key === 'F4') {
-			this.storage.setBoolean('animated-counters', !this.storage.getBoolean('animated-counters'));
+			this.storage.setBoolean(AdminUserSettingsEnum.AnimatedCounters, !this.animatedCounter);
 		}
 	}
 
@@ -126,7 +126,7 @@ export class AdminApp {
 	}
 	@HostListener('window:go-to-account', ['$event'])
 	goToAccount({ detail }: CustomEvent) {
-		this.router.navigate(['/accounts', detail]);
+		this.router.navigate([this.renderModUI ? '/mods' : '/admin', 'accounts', detail]);
 	}
 	signOut() {
 		window.location.href = '/';

@@ -52,7 +52,7 @@ export class AdminOther implements OnInit, OnDestroy {
 	constructor(public model: AdminModel) {
 	}
 	ngOnInit() {
-		this.model.accountPromise.then(() => {
+		this.model.statePromise.then(() => {
 			this.resetFields();
 			this.resetSuspiciousPonies();
 		});

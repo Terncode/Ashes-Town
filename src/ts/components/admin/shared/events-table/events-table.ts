@@ -3,7 +3,7 @@ import { SERVER_LABELS } from '../../../../common/interfaces/adminInterfaces';
 import { AdminModel } from '../../../services/adminModel';
 import { faLanguage, faTrash, faComment, faClipboard } from '../../../../client/icons';
 import { getTranslationUrl } from '../../../../common/admin/adminUtils';
-import { Router } from '@angular/router';
+import { AdminUserSettingsEnum } from '../../admin-user-settings/admin-user-settings';
 import { StorageService } from '../../../services/storageService';
 import { NMMEvent, ChatEvent, Account } from '../../../../common/interfaces/dbInterfaces';
 
@@ -27,7 +27,7 @@ export class EventsTable {
 	@Output() addChat = new EventEmitter<ChatEvent<NMMEvent>>();
 	@Output() removedEvent = new EventEmitter<NMMEvent>();
 	@Output() clickDate = new EventEmitter<{created: boolean, date: Date | undefined }>();
-	constructor(private model: AdminModel, private router: Router, private storage: StorageService) {
+	constructor(private model: AdminModel, private storage: StorageService) {
 	}
 	serverLabel(e: NMMEvent) {
 		return SERVER_LABELS[e.server] || 'badge-none';
@@ -37,8 +37,8 @@ export class EventsTable {
 		this.removedEvent.emit(e);
 	}
 	removeAll(e: NMMEvent) {
-		this.model.events
-			.filter(x => x.message === e.message)
+		this.model.allEvents
+			.filter(x => x.type === e.type && x.message === e.message)
 			.forEach(x => this.model.removeEvent(x._id));
 	}
 	copyToNotes(e: NMMEvent, account: Account | undefined) {
@@ -62,17 +62,11 @@ export class EventsTable {
 	onAddChat(event: NMMEvent, account: Account | undefined) {
 		this.addChat.emit({ event, account });
 	}
-	goToAccount(event: MouseEvent, id: string) {
-		event.preventDefault();
-		if (id) {
-			this.router.navigate(['/accounts', id]);
-		}
-	}
 	get showSourceAccount() {
 		return !!this.events.find(e => e.sourceAccount);
 	}
 	get animatedCounters() {
-		return !this.storage.getBoolean('animated-counters');
+		return !!this.storage.getBoolean(AdminUserSettingsEnum.AnimatedCounters);
 	}
 	dateClick(created: boolean, event: NMMEvent) {
 		const date = created ? event.createdAt : event.updatedAt;

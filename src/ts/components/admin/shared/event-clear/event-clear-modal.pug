@@ -5,18 +5,18 @@
 	.modal-body.modal-checkboxes
 		.form-group
 			label Event type
-			.btn-group.ms-2.custom-scroll(btnRadioGroup [(ngModel)]="eventType")
-				button.btn.btn-sm.btn-default(*ngFor="let e of eventTypes" [btnRadio]="e" [btnHighlight]="eventType === e" (click)="updateEventFilter()")
+			.btn-group.ms-2.custom-scroll(btnRadioGroup [(ngModel)]="eventType" (ngModelChange)="updateEventFilter()")
+				button.btn.btn-sm.btn-default(*ngFor="let e of eventTypes" [btnRadio]="e" [btnHighlight]="eventType === e")
 					| {{ e }}
 		.form-group
 			label Server
-			.btn-group.ms-2.custom-scroll(btnRadioGroup [(ngModel)]="selectedServer")
-				button.btn.btn-sm.btn-default(*ngFor="let e of servers" [btnRadio]="e" [btnHighlight]="server === e" (click)="updateEventFilter()")
+			.btn-group.ms-2.custom-scroll(btnRadioGroup [(ngModel)]="selectedServer" (ngModelChange)="updateEventFilter()")
+				button.btn.btn-sm.btn-default(*ngFor="let e of servers" [btnRadio]="e" [btnHighlight]="selectedServer === e")
 					| {{ e }}
 		.form-group
 			label Delete all older than
-			.btn-group.ms-2.custom-scroll(btnRadioGroup [(ngModel)]="selectedClearTime")
-				button.btn.btn-sm.btn-default(*ngFor="let e of clearTimes" [btnRadio]="e" [btnHighlight]="selectedClearTime === e" (click)="updateEventFilter()")
+			.btn-group.ms-2.custom-scroll(btnRadioGroup [(ngModel)]="selectedClearTime" (ngModelChange)="updateEventFilter()")
+				button.btn.btn-sm.btn-default(*ngFor="let e of clearTimes" [btnRadio]="e" [btnHighlight]="selectedClearTime === e")
 					| {{ e.name }}
 		.form-group
 			h3 Event Count ({{events.length}})

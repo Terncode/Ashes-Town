@@ -54,8 +54,7 @@ export class EventClearModal implements OnInit {
 	@Output() notify = new EventEmitter();
 	constructor(private model: AdminModel, public modalService: BsModalService) {}
 	ngOnInit() {
-		for (let i = 0; i < this.model.events.length; i++) {
-			const event = this.model.events[i];
+		for (const event of this.model.allEvents) {
 			if (!event.deleted && event.server) {
 				pushUniq(this.servers, event.server);
 			}
@@ -74,7 +73,7 @@ export class EventClearModal implements OnInit {
 		}
 
 		this.events = [];
-		const events = this.eventType === 'all' ? this.model.events : this.model.getEvent(this.eventType).events;
+		const events = this.eventType === 'all' ? this.model.allEvents : this.model.getEvent(this.eventType).events;
 		for (let i = 0; i < events.length; i++) {
 			const event = events[i];
 			const date = fromNow(-this.selectedClearTime.time);
