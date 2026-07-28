@@ -4,10 +4,9 @@ import { AdminModel } from '../../../services/adminModel';
 import { ChatDate, createChatDate, isAccountId } from '../../../../common/admin/adminUtils';
 import { faSearch, faSpinner, faSync, faFileAlt, faTimes, faChevronLeft, faChevronRight, faPlus } from '../../../../client/icons';
 import { removeAllNodes, appendAllNodes, showTextInNewTab } from '../../../../client/htmlUtils';
-import { includes, pushUniq, removeItem, times } from '../../../../common/utils';
+import { pushUniq, removeItem, times } from '../../../../common/utils';
 import { debounce } from 'lodash';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { DAY} from '../../../../common/constants';
 import Bluebird from 'bluebird';
 import { replaceSwears } from '../../../../client/adminHtmlUtils';
 import { saveAs } from '../../../../client/saveAs';
@@ -46,7 +45,6 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	accounts: Account[] = [];
 	search?: string;
 	open = false;
-	today: ChatDate = createChatDate(moment());
 	date?: ChatDate = createChatDate(moment());
 	datePicker = moment().format('YYYY-MM-DD');
 	exportTotal = 0;
@@ -62,6 +60,7 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	selectedMaps: MapId[] = [];
 
 	private refreshInterval?: any;
+	private requestId = 0;
 	constructor(private model: AdminModel, private element: ElementRef, private modalService: BsModalService) {}
 	ngOnInit(): void {
 		if (this.account) {
@@ -79,6 +78,9 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	}
 	get account() {
 		return this._account;
+	}
+	get today(): ChatDate {
+		return createChatDate(moment());
 	}
 	get autoRefresh() {
 		return !!this.refreshInterval;
@@ -116,6 +118,7 @@ export class AdminChatLog implements OnDestroy, OnInit {
 		this.refresh();
 	}
 	ngOnDestroy() {
+		this.onDateChange.cancel();
 		this.close();
 	}
 	show(account?: Account, date?: ChatDate) {
@@ -129,15 +132,15 @@ export class AdminChatLog implements OnDestroy, OnInit {
 		this.refresh();
 	}
 	add(account: Account) {
-		if (!includes(this.accounts, account)) {
+		if (account && !this.accounts.some(a => a._id === account._id)) {
 			this.date = this.date || this.today;
 			this.accounts.push(account);
-			this.show();
+			this.open = true;
 			this.refresh();
 		}
 	}
 	removeAccount(index: number) {
-		if (this.accounts[index] === this.account) {
+		if (this.account && this.accounts[index]._id === this.account._id) {
 			return;
 		}
 		this.accounts.splice(index, 1);
@@ -154,10 +157,12 @@ export class AdminChatLog implements OnDestroy, OnInit {
 		this.switchDate(1);
 	}
 	all() {
-		this.date = createChatDate(moment());
+		this.date = { value: 'all', label: 'all' };
 		this.refresh();
 	}
 	close() {
+		this.requestId++;
+		this.loading = false;
 		this.date = undefined;
 		this.open = false;
 		this.setChatlogElements([]);
@@ -169,8 +174,15 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	}
 	refresh() {
 		const result = this.getChat(this.date && this.date.value);
-		if (result)
+
+		if (result) {
 			this.handleChat(result);
+		} else {
+			this.requestId++;
+			this.loading = false;
+			this.chatRaw = undefined;
+			this.setChatlogElements([]);
+		}
 	}
 	getChat(date?: string) {
 		const searchQuery: ChatLogSearchQuery = {
@@ -200,44 +212,39 @@ export class AdminChatLog implements OnDestroy, OnInit {
 	}
 	async exportMultiple() {
 		const DATE_FORMAT = 'YYYY-MM-DD';
-		const from = moment(this.datePickerFrom, DATE_FORMAT).toDate();
-		const to = moment(this.datePicker, DATE_FORMAT).toDate();
-		if (from.getTime() >= to.getTime()) {
+		const from = moment(this.datePickerFrom, DATE_FORMAT);
+		const to = moment(this.datePicker, DATE_FORMAT);
+		this.exportError = undefined;
+		if (!from.isValid() || !to.isValid() || from.isAfter(to)) {
 			this.exportError = 'Malformed dates';
 			return;
 		}
-		const fDay = from.getTime() / DAY;
-		const tDay = to.getTime() / DAY;
-		const totalDays = Math.ceil(tDay - fDay + 1);
+		const totalDays = Math.round(to.diff(from, 'days', true)) + 1;
 		const cap = 364;
 		if (totalDays > cap) {
 			this.exportError = `Cannot export more than ${cap} days`;
 			return;
 		}
-		const buffer = times(totalDays, (i) => {
-			const date = from.getTime() + (DAY * i);
-			return {
-				date,
-				log: '',
-			};
-		});
+		const buffer = times(totalDays, i => ({ date: moment(from).add(i, 'days'), log: '' }));
 		this.exportTotal = totalDays;
 		this.exported = 0;
 		fetchingLog = true;
-		await Bluebird.map(buffer, async item => {
-			const date = new Date(item.date);
-			const isoDate = moment(date).toISOString();
-			let result: {
-				raw: string;
-				html: HTMLElement[];
-			} | undefined = await this.getChat(isoDate);
-			if (result) {
-				item.log = `${date.toDateString()}\n${result.raw ? result.raw : 'No messages'}`;
-			}
-			this.exported++;
-		}, { concurrency: 16 });
-		fetchingLog = false;
-		this.exportTotal = 0;
+		try {
+			await Bluebird.map(buffer, async item => {
+				const result = await this.getChat(item.date.format(DATE_FORMAT));
+				if (result) {
+					item.log = `${item.date.toDate().toDateString()}\n${result.raw ? result.raw : 'No messages'}`;
+				}
+				this.exported++;
+			}, { concurrency: 16 });
+		} catch (error) {
+			console.error(error);
+			this.exportError = 'Failed to export chat log';
+			return;
+		} finally {
+			fetchingLog = false;
+			this.exportTotal = 0;
+		}
 		this.exportedData = buffer.map(i => i.log.trim()).reverse().join('\n\n');
 	}
 	exportData(type:'console' | 'tab' | 'download') {
@@ -298,14 +305,22 @@ export class AdminChatLog implements OnDestroy, OnInit {
 		}
 	}
 	private handleChat(promise: Promise<{ raw: string; html: HTMLElement[]; }>) {
+		const id = ++this.requestId;
 		this.loading = true;
 
 		promise
 			.then(({ raw, html }) => {
+				if (id !== this.requestId)
+					return;
+
 				this.chatRaw = raw;
 				this.setChatlogElements(html);
 			})
-			.finally(() => this.loading = false);
+			.finally(() => {
+				if (id === this.requestId) {
+					this.loading = false;
+				}
+			});
 	}
 	private switchDate(days: number) {
 		const validDate = this.date && this.date.value !== 'all';
