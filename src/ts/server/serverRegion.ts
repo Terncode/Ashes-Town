@@ -193,11 +193,11 @@ export function replaceEntityInRegion(region: ServerRegion, oldEntity: ServerEnt
 
 
 	if (canCollideWith(oldEntity)) {
-		removeItem(region.colliders, oldEntity);
+		region.colliders.push(oldEntity);
 		invalidateColliders = true;
 	}
 	if (hasWalkableFlag(oldEntity)) {
-		removeItem(region.walkableMaps, oldEntity);
+		region.walkableMaps.push(oldEntity);
 		invalidateWalkable = true;
 	}
 
