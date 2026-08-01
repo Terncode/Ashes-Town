@@ -3,7 +3,7 @@ import { KeyboardController } from './keyboard';
 import { MouseController } from './mouse';
 import { TouchController } from './touch';
 import { GamePadController } from './gamepad';
-import { InputController, UserInput } from './input';
+import { InputController, KeyString, UserInput } from './input';
 import { pushUniq, removeItem } from '../../common/utils';
 import { KeyMapper } from './keyMapper';
 import { StorageService } from '../../components/services/storageService';
@@ -160,6 +160,9 @@ export class InputManager {
 			return this.keybindHandler(key, value);
 		} else {
 			const inputs = this.keyMapper.getUserInput(key, !!value);
+			if (key === KeyString.ESCAPE || key === KeyString.GAMEPAD_BUTTON_BACK) {
+				pushUniq(inputs, UserInput.ESCAPE);
+			}
 			let returnValue = false;
 			for (const input of inputs) {
 				if (invalid) {

@@ -52,6 +52,10 @@ export class MouseController implements InputController {
 			const rect = this.element.getBoundingClientRect();
 			this.manager.setValue(UserInput.MOUSE_X, Math.floor(e.clientX - rect.left));
 			this.manager.setValue(UserInput.MOUSE_Y, Math.floor(e.clientY - rect.top));
+
+			if (!(e.buttons & 1) && this.manager.isPressed(UserInput.MOUSE_BUTTON_1)) {
+				this.manager.setValue(UserInput.MOUSE_BUTTON_1, 0);
+			}
 		}
 	};
 	private mousedown = (e: MouseEvent) => {

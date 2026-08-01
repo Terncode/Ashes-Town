@@ -18,7 +18,7 @@ function getTouch(e: TouchEvent, id: number) {
 	return undefined;
 }
 
-const TOUCH_DEADZONE = 15;
+export const TOUCH_DEADZONE = 15;
 const TOUCH_MAX = 100;
 
 export class TouchController implements InputController {
@@ -255,6 +255,10 @@ export class TouchController implements InputController {
 	};
 	private setLongTouch = () => {
 		this.clearLongTouch();
+
+		if (this.manager.isDisableWalking)
+			return;
+
 		this.manager.setValue(UserInput.TOUCH_LONG_TAP, 1);
 		this.resetTouch();
 	};
