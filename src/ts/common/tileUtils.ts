@@ -1,6 +1,6 @@
 import {
 	PaletteManager, TileSets, Region, TileType, Camera, PaletteSpriteBatch, DrawOptions, WorldMap, IMap,
-	Sprite, TileSprites, Entity, PathColliderNode
+	Sprite, TileSprites, Entity, PathColliderNode, Rect
 } from './interfaces/interfaces';
 import * as sprites from '../generated/sprites';
 import { getRegionTile, getRegionElevation, getRegionTileIndex, getRegionGlobal, getPathFinderNodeIndex } from './region';
@@ -754,6 +754,45 @@ function getTileIndex(region: Region, index: number, x: number, y: number, map: 
 	const tileCount = type !== TileType.None ? TILE_COUNT_MAP[baseTileIndex] : 1;
 	const tileIndex = TILE_MAP_MAP[baseTileIndex] + (tileCount > 1 ? region.randoms[index] % tileCount : 0);
 	return (tileType << 8) | tileIndex;
+}
+
+export function drawTilePreview(
+	batch: PaletteSpriteBatch, tileSets: TileSets, map: IMap<Region | undefined>, camera: Camera, area: Rect, type: TileType
+) {
+	const tileSet = tileSets[tileTypeNumber(type)];
+
+	if (!tileSet || type === TileType.None)
+		return;
+
+	const isDirt = type === TileType.Dirt || type === TileType.ElevatedDirt;
+	const base = normalizeTileBase(type);
+	const isSame = (x: number, y: number) => {
+		const mapX = clamp(x, 0, map.width - 1);
+		const mapY = clamp(y, 0, map.height - 1);
+		return (mapX >= area.x && mapY >= area.y && mapX < area.x + area.w && mapY < area.y + area.h) ||
+			normalizeTile(getTile(map, mapX, mapY), type) === base;
+	};
+
+	const minX = Math.max(area.x, 0, Math.floor(camera.x / tileWidth));
+	const minY = Math.max(area.y, 0, Math.floor(camera.actualY / tileHeight));
+	const maxX = Math.min(area.x + area.w, map.width, Math.ceil((camera.x + camera.w) / tileWidth));
+	const maxY = Math.min(area.y + area.h, map.height, Math.ceil((camera.actualY + camera.h) / tileHeight));
+
+	for (let y = minY; y < maxY; y++) {
+		for (let x = minX; x < maxX; x++) {
+			const index = 0
+				| (isSame(x - 1, y - 1) ? 1 : 0)
+				| (isSame(x, y - 1) ? 2 : 0)
+				| (isSame(x + 1, y - 1) ? 4 : 0)
+				| (isSame(x - 1, y) ? 8 : 0)
+				| (isSame(x + 1, y) ? 16 : 0)
+				| (isSame(x - 1, y + 1) ? 32 : 0)
+				| (isSame(x, y + 1) ? 64 : 0)
+				| (isSame(x + 1, y + 1) ? 128 : 0);
+			const sprite = tileSet.sprites[TILE_MAP_MAP[isDirt ? 47 : TILE_MAP[index]]];
+			sprite && batch.drawSprite(sprite, WHITE, tileSet.palette, x * tileWidth, y * tileHeight);
+		}
+	}
 }
 
 const tileIndices = [
