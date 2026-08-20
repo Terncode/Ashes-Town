@@ -534,6 +534,17 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 		return holding;
 	};
 
+	const switchMapTool = (tool: number, action: Action, reverse: boolean) => {
+		if (isHoldingInv())
+			return;
+
+		if (game.__player!.hold !== tool) {
+			game.send(s => s.action(action));
+		} else {
+			game.mapTools.nextItem(reverse);
+		}
+	};
+
 	if (action) {
 		switch (action.type) {
 			case 'expression':
@@ -561,22 +572,18 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 								game.send(s => s.action(Action.SwitchTool));
 							break;
 						}
-						case 'next-object': {
-							if (!isHoldingInv()) {
-								if (game.__player && game.__player.hold !== placeEntitiesTool.type) {
-									game.send(s => s.action(Action.SwitchToPlaceTool));
-								}
-							}
+						case 'undo':
+							game.mapTools.undoRedo(false);
 							break;
-						}
-						case 'previous-object': {
-							if (!isHoldingInv()) {
-								if (game.__player && game.__player.hold !== placeEntitiesTool.type) {
-									game.send(s => s.action(Action.SwitchToPlaceTool));
-								}
-							}
+						case 'redo':
+							game.mapTools.undoRedo(true);
 							break;
-						}
+						case 'next-object':
+							switchMapTool(placeEntitiesTool.type, Action.SwitchToPlaceTool, false);
+							break;
+						case 'previous-object':
+							switchMapTool(placeEntitiesTool.type, Action.SwitchToPlaceTool, true);
+							break;
 						case 'paint-object': {
 							if (!isHoldingInv())
 								game.send(s => s.action(Action.SwitchToColorEntitiesTool));
@@ -597,36 +604,18 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 								game.send(s => s.action(Action.SwitchToRemoveEntitiesTool));
 							break;
 						}
-						case 'next-tile': {
-							if (!isHoldingInv()) {
-								if (game.__player && game.__player.hold !== changeTileTool.type) {
-									game.send(s => s.action(Action.SwitchToTileTool));
-								}
-								// set tile
-							}
+						case 'next-tile':
+							switchMapTool(changeTileTool.type, Action.SwitchToTileTool, false);
 							break;
-						}
-						case 'previous-tile': {
-							if (game.__player && game.__player.hold !== changeTileTool.type && !isHoldingInv()) {
-								game.send(s => s.action(Action.SwitchToTileTool));
-							}
-							// set tile
+						case 'previous-tile':
+							switchMapTool(changeTileTool.type, Action.SwitchToTileTool, true);
 							break;
-						}
-						case 'next-wall': {
-							if (game.__player && game.__player.hold !== changeWallsTool.type && !isHoldingInv()) {
-								game.send(s => s.action(Action.SwitchToChangeWallsTool));
-							}
-							// set wall
+						case 'next-wall':
+							switchMapTool(changeWallsTool.type, Action.SwitchToChangeWallsTool, false);
 							break;
-						}
-						case 'previous-wall': {
-							if (game.__player && game.__player.hold !== changeWallsTool.type && !isHoldingInv()) {
-								game.send(s => s.action(Action.SwitchToChangeWallsTool));
-							}
-							// set wall
+						case 'previous-wall':
+							switchMapTool(changeWallsTool.type, Action.SwitchToChangeWallsTool, true);
 							break;
-						}
 						case 'change-wall': {
 							if (!isHoldingInv())
 								game.send(s => s.action(Action.ToggleTallWalls));

@@ -8,7 +8,7 @@ import {
 	FakeEntity, SelectFlags, WorldMap, MapFlags, GraphicsQuality, WeatherDetails,
 	Point, Action, RoleState, InventoryObject, LeftToggleSubscription,
 	IntractableInterface,
-	DeathScreen} from '../common/interfaces/interfaces';
+	DeathScreen, Camera} from '../common/interfaces/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor,
 	attachDebugMethod, isErrorAlike, animateVariable,
@@ -44,12 +44,12 @@ import { UserInput } from './input/input';
 import { version, isUsingTouch, failsafeMode } from './data';
 import { Game } from './gameLoop';
 import { getPixelRatio } from '../common/canvasUtils';
-import { colorToFloatArray, parseColor, colorToExistingFloatArray, makeTransparent,
+import { colorToFloatArray, parseColor, colorToExistingFloatArray,
 	colorToHSVA, colorFromHSVA
 } from '../common/color';
 import { InputManager } from './input/inputManager';
 import {
-	roundPositionX, roundPositionY, toScreenX, toScreenY, toScreenYWithZ, toWorldX, toWorldY
+	roundPositionX, roundPositionY, toScreenX, toScreenYWithZ, toWorldX, toWorldY
 } from '../common/positionUtils';
 import { StorageService } from '../components/services/storageService';
 import { SettingsService } from '../components/services/settingsService';
@@ -101,6 +101,8 @@ import { DrunkInput } from './input/drunkInput';
 import { DebugArray } from '../common/utilClasses';
 import { loadAndInitSpriteSheets } from './loadSprites';
 import { WorldEditor } from './worldEditor';
+import { MapTools } from './mapTools/mapTools';
+import { PointerTracker } from './mapTools/pointerTracker';
 import { Season, Holiday, MapType } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
 import { AudioEngine } from './audio/audioEngine';
@@ -210,6 +212,8 @@ export class PonyTownGame implements Game {
 	showMinimap = false;
 	minimap: Minimap | undefined = undefined;
 	editor: WorldEditor;
+	mapTools: MapTools;
+	private pointer: PointerTracker;
 	incompleteSays: IncompleteSay[] = [];
 	lastShoot = 0;
 	onDeath = new Subject<DeathScreen | undefined>();
@@ -312,6 +316,7 @@ export class PonyTownGame implements Game {
 	hover = point(0, 0);
 	private viewMatrix = createMat4();
 	private fboMatrix = createMat4();
+	private previewMatrix = createMat4();
 	private initialized = false;
 	private changedZoom = false;
 	private baseTime = 0;
@@ -343,9 +348,6 @@ export class PonyTownGame implements Game {
 	cameraShiftTarget = 0;
 	private lastIsKeyboardOpen = false;
 	private element?: HTMLElement;
-	private showWallPlaceholder = false;
-	placeEntity = 0;
-	placeTile = 0;
 	audioEngine?: AudioEngine | undefined | null;
 	constructor(
 		private readonly storage: StorageService,
@@ -361,8 +363,9 @@ export class PonyTownGame implements Game {
 		this.weaponHandler = new WeaponHandler(this);
 		this.input = new InputManager(storage, () => !this.settings.browser.disableAdvancedMobileHud);
 		this.drunkInput = new DrunkInput(this.input);
-		// this.input.addWalkDisabler(this.mapEditing.isMovementLocked());
+		this.pointer = new PointerTracker(this.input);
 		this.editor = new WorldEditor(this);
+		this.mapTools = new MapTools(this);
 		if (settings.browser.lowGraphicsMode !== undefined) {
 			settings.browser.graphicsQuality = (settings.browser.lowGraphicsMode === true ? GraphicsQuality.Low : GraphicsQuality.High);
 			settings.browser.lowGraphicsMode = undefined;
@@ -578,32 +581,24 @@ export class PonyTownGame implements Game {
 
 			this.input.onPressed(UserInput.OPEN_MAP, () => this.onMap.next());
 			this.input.onPressed(UserInput.OPEN_CHAT, () => this.onChat.next());
-			this.input.onPressed(UserInput.ESCAPE, () => this.escape());
+			this.input.onPressed(UserInput.ESCAPE, () => {
+				if (!this.mapTools.cancel()) {
+					this.escape();
+				}
+			});
 			this.input.onPressed(UserInput.TOGGLE_CHAT, () => this.onToggleOverrideChatLog.next(undefined));
 			// this.input.onPressed(Key.BACKSPACE, () => this.backspace());
 			this.input.onPressed(UserInput.TURN_HEAD, () => turnHeadAction(this));
 			this.input.onPressed(UserInput.COMMAND, () => this.onCommand.next());
 			this.input.onPressed(UserInput.BOOP, () => boopAction(this));
-			//	forbids booping on gamepad and mobiles when holding hammer
 			this.input.onPressed(UserInput.TOUCH_SECOND_CLICK, () => {
-				if (!(this.__player && this.__player.hold === placeEntitiesTool.type)) {
+				if (!this.mapTools.isActive) {
 					boopAction(this);
 				}
 			});
 			this.input.onPressed(UserInput.INTERACT, () => {
-				if (!this.attack()) {
-					const holdingPlaceTool = this.__player && this.__player.hold === placeEntitiesTool.type && this.canEditMap;
-					const holdingToggleWallsTool = this.__player && this.__player.hold === changeWallsTool.type && this.canEditMap;
-					const holdingTileChangeTool = this.__player && this.__player.hold === changeTileTool.type && this.canEditMap;
-					if (holdingPlaceTool) {
-						// set entity
-					} else if (holdingToggleWallsTool) {
-						// set wall
-					} else if (holdingTileChangeTool) {
-						// set tile
-					} else {
-						interact(this, this.input.shift);
-					}
+				if (!this.attack() && !this.mapTools.confirm()) {
+					interact(this, this.input.shift);
 				}
 			});
 			this.input.onPressed(UserInput.ACTION_DOWN, () => downAction(this));
@@ -1072,23 +1067,20 @@ export class PonyTownGame implements Game {
 				this.hover = hover;
 			}
 
-			if (this.fullyLoaded) {
-				/*
-				if (hasFlag(this.map.flags, MapFlags.EditableEntitiesFire)) {
-					if (player.hold === removeEntitiesTool.type) {
-						this.highlightEntity = pickEntities(this.map, hover, true, false, true)[0];
-					} else if (player.hold === placeCampfireTool.type) {
-						if (!isOutsideMap(hover.x, hover.y, this.map) && !isOnPlaceableGround(hover.x, hover.y, this.map)) {
-							const { type } = placeableMapEntities[this.placeEntity];
-							let { x, y } = hover;
+			this.pointer.update();
 
-							this.highlightEntity = createAnEntity(type, 0, x, y, {}, this.paletteManager, this);
-						}
-					}
+			if (this.fullyLoaded && !player.dead) {
+				const { x, y } = this.pointer.position;
+				const position = screenToWorld(this.camera.animator, point(x / scale, y / scale));
+
+				if (this.editor.update(this.pointer, position)) {
+					this.mapTools.cancel();
+				} else {
+					this.mapTools.update(this.pointer, position);
 				}
-				*/
+			}
 
-
+			if (this.fullyLoaded) {
 				const isHeadTurned = hasFlag(player.state, EntityState.HeadTurned);
 				const isHeadFacingRight = right ? !isHeadTurned : isHeadTurned;
 
@@ -1513,6 +1505,8 @@ export class PonyTownGame implements Game {
 		gl.blendEquation(gl.FUNC_ADD);
 		gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
+		this.drawMapEditing(this.webgl, camera, buffWidthZoom, buffHeightZoom);
+
 		TIMING && timeStart('drawNames+drawChat');
 		gl.useProgram(paletteShader.program);
 		gl.uniformMatrix4fv(paletteShader.uniforms.transform, false, this.fboMatrix);
@@ -1570,33 +1564,6 @@ export class PonyTownGame implements Game {
 					console.warn(error.message);
 				} else {
 					console.error(error);
-				}
-			}
-		}
-
-		if (this.showWallPlaceholder) {
-			const x = this.hover.x | 0;
-			const y = this.hover.y | 0;
-			const dx = this.hover.x - x;
-			const dy = this.hover.y - y;
-			const palette = this.webgl.palettes.defaultPalette;
-			const color = makeTransparent(WHITE, 0.6);
-			const screenX = toScreenX(x) - camera.x;
-			const screenY = toScreenY(y) - camera.actualY;
-
-			if (x >= 0 && y >= 0 && x < this.__map.width && y < this.__map.height) {
-				if (dx > dy) {
-					if ((dx + dy) < 1) {
-						paletteBatch.drawSprite(sprites.wall_h_placeholder.color, color, palette, screenX, screenY - 15);
-					} else {
-						paletteBatch.drawSprite(sprites.wall_v_placeholder.color, color, palette, screenX + tileWidth - 4, screenY - 12);
-					}
-				} else {
-					if ((dx + dy) < 1) {
-						paletteBatch.drawSprite(sprites.wall_v_placeholder.color, color, palette, screenX - 4, screenY - 12);
-					} else {
-						paletteBatch.drawSprite(sprites.wall_h_placeholder.color, color, palette, screenX, screenY + tileHeight - 15);
-					}
 				}
 			}
 		}
@@ -1787,20 +1754,35 @@ export class PonyTownGame implements Game {
 				(this.weatherHandler as any).rainHandler.drawDebug(paletteBatch, this.__map, camera);
 			}
 			paletteBatch.end();
-
-			// if (this.highlightEntity && this.highlightEntity.draw) {
-			// 	if (this.highlightEntity.unavailable) {
-			// 		gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColorUnavailable);
-			// 	} else {
-			// 		gl.uniform4fv(mapPaletteShader.uniforms.lighting, highlightColor);
-			// 	}
-			// 	paletteBatch.begin();
-			// 	this.highlightEntity.draw(paletteBatch, this.drawOptions);
-			// 	paletteBatch.end();
-			// }
 		}
 		this.clearCanvas = false;
 		TIMING && timeEnd();
+	}
+
+	private drawMapEditing({ gl, paletteBatch, paletteShader }: WebGL, camera: Camera, scaleX: number, scaleY: number) {
+		if (!this.mapTools.isActive && !this.editor.hasPreview)
+			return;
+
+		const setTint = (tint: Float32Array) => {
+			paletteBatch.end();
+			gl.uniform4fv(paletteShader.uniforms.lighting, tint);
+			paletteBatch.begin();
+		};
+
+		ortho(
+			this.previewMatrix, camera.x, camera.x + gl.drawingBufferWidth / scaleX,
+			camera.actualY + gl.drawingBufferHeight / scaleY, camera.actualY, 0, 1000, false);
+		gl.useProgram(paletteShader.program);
+		gl.uniformMatrix4fv(paletteShader.uniforms.transform, false, this.previewMatrix);
+		gl.uniform4fv(paletteShader.uniforms.lighting, white);
+		gl.uniform3f(paletteShader.uniforms.pixelSize_scale, this.paletteManager.pixelSize, 1.0, 1.0);
+		gl.uniform1f(paletteShader.uniforms.textureSize, 1.0 / sprites.paletteSpriteSheet.texture!.width);
+		bindTexture(gl, 0, paletteSpriteSheet.texture);
+		bindTexture(gl, 1, this.paletteManager.texture);
+		paletteBatch.begin();
+		this.mapTools.draw(paletteBatch, camera, this.__drawOptions, setTint);
+		this.editor.draw(paletteBatch, camera);
+		paletteBatch.end();
 	}
 
 	private updateCameraShift() {
@@ -1890,23 +1872,6 @@ export class PonyTownGame implements Game {
 	}
 	announce(announcement: string) {
 		this.announcements.next(announcement);
-	}
-	changePlaceEntity(_reverse: boolean) {
-
-	}
-	//	changeCampfireEntity(reverse: boolean) {
-	//		if (reverse) {
-	//			this.placeEntity = this.placeEntity === 0 ? (placeableMapEntities.length - 1) : (this.placeEntity - 1);
-	//		} else {
-	//			this.placeEntity = (this.placeEntity + 1) % placeableMapEntities.length;
-	//		}
-
-	//		const { name } = placeableMapEntities[this.placeEntity];
-	//		const total = getSaysTime(name);
-	//		addChatBubble(this.map, this.player!, { message: name, type: MessageType.System, total, timer: total, created: Date.now() });
-	//	}
-	changePlaceTile(_reverse: boolean) {
-
 	}
 	saveDebug() {
 		this.storage.setJSON('debug', this.__debug);
