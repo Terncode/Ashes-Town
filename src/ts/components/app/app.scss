@@ -135,6 +135,15 @@ $chat-pad: 5px;
 	z-index: 3;
 }
 
+#map-tools-box {
+	position: fixed;
+	top: 50px;
+	left: 0;
+	right: 0;
+	z-index: 2;
+	pointer-events: none;
+}
+
 #settings-box {
 	position: fixed;
 	top: 5px;

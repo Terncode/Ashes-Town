@@ -1,0 +1,46 @@
+.map-tools(*ngIf="state as state" [class.is-touch]="state.isTouch")
+	.map-tools-bar
+		button.btn.btn-default(*ngIf="state.hasItems" (click)="nextItem(true)" [title]="getLang(lang.lPrevious)" [attr.aria-label]="getLang(lang.lPrevious)")
+			fa-icon([icon]="previousIcon" [fixedWidth]="true")
+		button.btn.btn-default.map-tools-item(
+			(click)="toggleList()" [class.active]="isOpen" [disabled]="!state.hasItems"
+			[title]="state.hasItems ? getLang(lang.lShowAll) : ''" [attr.aria-expanded]="isOpen")
+			entity-box.map-tools-icon(*ngIf="state.item?.entityType" [type]="state.item.entityType" [size]="32")
+			.map-tools-icon.map-tools-tile(*ngIf="state.item?.tileType" [ngStyle]="getTileStyle(state.item)")
+			span.map-tools-name {{name}}
+		button.btn.btn-default(*ngIf="state.hasItems" (click)="nextItem(false)" [title]="getLang(lang.lNext)" [attr.aria-label]="getLang(lang.lNext)")
+			fa-icon([icon]="nextIcon" [fixedWidth]="true")
+
+	.map-tools-bar
+		button.btn.btn-default(*ngIf="state.hasVariants" (click)="nextVariant()" [title]="getLang(lang.lVariant)" [attr.aria-label]="getLang(lang.lVariant)")
+			fa-icon([icon]="variantIcon" [fixedWidth]="true")
+		ng-container(*ngIf="state.hasHistory")
+			button.btn.btn-default((click)="undoRedo(false)" [title]="getLang(lang.lUndo)" [attr.aria-label]="getLang(lang.lUndo)")
+				fa-icon.map-tools-undo([icon]="historyIcon" [fixedWidth]="true")
+			button.btn.btn-default((click)="undoRedo(true)" [title]="getLang(lang.lRedo)" [attr.aria-label]="getLang(lang.lRedo)")
+				fa-icon([icon]="historyIcon" [fixedWidth]="true")
+		ng-container(*ngIf="state.isTouch")
+			button.btn(
+				[btnHighlight]="state.isMovementLocked" (click)="toggleMovementLock()" [attr.aria-pressed]="state.isMovementLocked"
+				[title]="getLang(state.isMovementLocked ? lang.lUnlockMovement : lang.lLockMovement)"
+				[attr.aria-label]="getLang(state.isMovementLocked ? lang.lUnlockMovement : lang.lLockMovement)")
+				fa-icon([icon]="state.isMovementLocked ? lockIcon : unlockIcon" [fixedWidth]="true")
+			button.btn.btn-danger((click)="cancel()" [disabled]="!state.canCancel" [title]="getLang(lang.lCancel)" [attr.aria-label]="getLang(lang.lCancel)")
+				fa-icon([icon]="cancelIcon" [fixedWidth]="true")
+			button.btn.btn-success((click)="confirm()" [disabled]="!state.canConfirm" [title]="getLang(lang.lConfirm)" [attr.aria-label]="getLang(lang.lConfirm)")
+				fa-icon([icon]="confirmIcon" [fixedWidth]="true")
+
+	.map-tools-list(*ngIf="isOpen")
+		.map-tools-grid
+			button.btn.btn-default.map-tools-entry(
+				*ngFor="let item of pageItems; let i = index" (click)="select(firstIndex + i)"
+				[class.active]="firstIndex + i === selectedIndex" [title]="item.name")
+				entity-box(*ngIf="item.entityType" [type]="item.entityType" [size]="48")
+				.map-tools-swatch(*ngIf="item.tileType" [ngStyle]="getTileStyle(item)")
+				span.map-tools-label {{item.name}}
+		.map-tools-pages(*ngIf="pages > 1")
+			button.btn.btn-default((click)="showPage(page - 1)" [title]="getLang(lang.lPrevious)" [attr.aria-label]="getLang(lang.lPrevious)")
+				fa-icon([icon]="previousIcon" [fixedWidth]="true")
+			span {{page + 1}} / {{pages}}
+			button.btn.btn-default((click)="showPage(page + 1)" [title]="getLang(lang.lNext)" [attr.aria-label]="getLang(lang.lNext)")
+				fa-icon([icon]="nextIcon" [fixedWidth]="true")
