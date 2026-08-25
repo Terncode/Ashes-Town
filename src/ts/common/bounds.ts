@@ -1,6 +1,6 @@
 import { PONY_TYPE, tileHeight, tileWidth } from './constants';
-import { isHidden } from './entities/entityUtils';
-import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod, EntityBounds } from './interfaces/interfaces';
+import { isHidden, isPony } from './entities/entityUtils';
+import { Entity, Point, EntityFlags, EntityState, Rect, WorldMap, CreateEntityMethod, EntityBounds, Pony } from './interfaces/interfaces';
 import { rectToScreen, toScreenY, toWorldX, toWorldY } from './positionUtils';
 import { rect } from './rect';
 import { contains, hasFlag, boundsIntersect, isEmptyBounds } from './utils';
@@ -111,6 +111,11 @@ export function pickAnyEntities(map: WorldMap, point: Point) {
 
 export function pickEntities(map: WorldMap, point: Point, ignorePonies: boolean, pickHidden: boolean, pickEditable = false, flag: EntityFlags | undefined = undefined) {
 	return map.__entities.filter(e => pickEntity(e, point, ignorePonies, pickHidden, pickEditable, flag)).reverse();
+}
+
+export function pickPony(map: WorldMap, point: Point, pickHidden: boolean): Pony | undefined {
+	const ponies = pickEntities(map, point, false, pickHidden).filter(isPony);
+	return ponies.length ? ponies.reduce((a, b) => b.y > a.y ? b : a) : undefined;
 }
 
 export function pickEntitiesByRect(map: WorldMap, rect: Rect, ignorePonies: boolean, pickHidden: boolean) {

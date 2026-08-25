@@ -100,6 +100,7 @@ import { ScreenEffects } from './screenEffects';
 import { DrunkInput } from './input/drunkInput';
 import { DebugArray } from '../common/utilClasses';
 import { loadAndInitSpriteSheets } from './loadSprites';
+import { pickPony } from '../common/bounds';
 import { WorldEditor } from './worldEditor';
 import { MapTools } from './mapTools/mapTools';
 import { PointerTracker } from './mapTools/pointerTracker';
@@ -1077,6 +1078,10 @@ export class PonyTownGame implements Game {
 					this.mapTools.cancel();
 				} else {
 					this.mapTools.update(this.pointer, position);
+
+					if (!this.mapTools.isActive && (input.usingTouch ? input.wasPressed(UserInput.TOUCH_CLICK) : this.pointer.isPressed)) {
+						this.select(pickPony(this.__map, position, !!this.__mod));
+					}
 				}
 			}
 
