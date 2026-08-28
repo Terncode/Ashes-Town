@@ -133,10 +133,15 @@ export class GamePadController implements InputController {
 	}
 	emitRaw(key: string, value: number) {
 		const lastValue = this.lastState.get(key);
-		if (lastValue !== value) {
-			this.manager.emitRawKey(key, value);
-		}
 		this.lastState.set(key, value);
+		if (lastValue !== value) {
+			if (value) {
+				this.manager.useGamepad();
+			}
+			if (this.manager.activeKeyMapper || !this.manager.gamepadHandler?.(key, value)) {
+				this.manager.emitRawKey(key, value);
+			}
+		}
 	}
 
 	clear() {
@@ -175,6 +180,7 @@ function readAxis(manager: InputManager, keyX: UserInput, keyY: UserInput, axisX
 	const dist = Math.sqrt(axisX * axisX + axisY * axisY);
 
 	if (dist > JOYSTICK_THRESHHOLD) {
+		manager.useGamepad();
 		const scaledDist = Math.min((dist - JOYSTICK_THRESHHOLD) / (1 - JOYSTICK_THRESHHOLD), 1);
 		const theta = Math.atan2(axisY, axisX);
 		manager.setValue(keyX, Math.cos(theta) * scaledDist);

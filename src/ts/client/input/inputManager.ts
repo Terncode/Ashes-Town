@@ -23,6 +23,8 @@ export class InputManager {
 	disabledGamepad = false;
 	disabledKeyboard = false;
 	usingTouch = false;
+	usingGamepad = false;
+	gamepadHandler?: (key: string, value: number) => boolean;
 	private state = new Map<UserInput, number>();
 	private prevState  = new Map<UserInput, number>();
 	private actions =  new Map<UserInput, Handler[]>();
@@ -152,6 +154,10 @@ export class InputManager {
 			this.keybindHandler = handler;
 
 		}
+	}
+	useGamepad() {
+		this.usingGamepad = true;
+		this.usingTouch = false;
 	}
 	emitRawKey(key: string, value: number): boolean {
 		const invalid = value === -1;

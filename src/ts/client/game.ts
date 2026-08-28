@@ -104,6 +104,7 @@ import { pickPony } from '../common/bounds';
 import { WorldEditor } from './worldEditor';
 import { MapTools } from './mapTools/mapTools';
 import { PointerTracker } from './mapTools/pointerTracker';
+import { GamepadCursor } from './mapTools/gamepadCursor';
 import { Season, Holiday, MapType } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
 import { AudioEngine } from './audio/audioEngine';
@@ -215,6 +216,7 @@ export class PonyTownGame implements Game {
 	editor: WorldEditor;
 	mapTools: MapTools;
 	private pointer: PointerTracker;
+	private gamepadCursor: GamepadCursor;
 	incompleteSays: IncompleteSay[] = [];
 	lastShoot = 0;
 	onDeath = new Subject<DeathScreen | undefined>();
@@ -367,6 +369,7 @@ export class PonyTownGame implements Game {
 		this.pointer = new PointerTracker(this.input);
 		this.editor = new WorldEditor(this);
 		this.mapTools = new MapTools(this);
+		this.gamepadCursor = new GamepadCursor(this, this.pointer);
 		if (settings.browser.lowGraphicsMode !== undefined) {
 			settings.browser.graphicsQuality = (settings.browser.lowGraphicsMode === true ? GraphicsQuality.Low : GraphicsQuality.High);
 			settings.browser.lowGraphicsMode = undefined;
@@ -897,7 +900,7 @@ export class PonyTownGame implements Game {
 			this.positions.length = 0;
 		}
 	}
-	private getPixelScale() {
+	getPixelScale() {
 		return this.zoom * (integerPixelRatio() / pixelRatio());
 	}
 	update(delta: number, now: number, last: number) {
@@ -1054,6 +1057,7 @@ export class PonyTownGame implements Game {
 			updateCamera(camera, player, this.__map);
 
 			const scale = this.getPixelScale();
+			this.gamepadCursor.update(delta);
 			const clicked = screenToWorld(this.camera.animator, point(input.pointerX / scale, input.pointerY / scale));
 			let hover: Point | undefined = clicked;
 
@@ -1085,7 +1089,7 @@ export class PonyTownGame implements Game {
 				}
 			}
 
-			if (this.fullyLoaded) {
+			if (this.fullyLoaded && !this.gamepadCursor.isActive) {
 				const isHeadTurned = hasFlag(player.state, EntityState.HeadTurned);
 				const isHeadFacingRight = right ? !isHeadTurned : isHeadTurned;
 
@@ -1787,6 +1791,7 @@ export class PonyTownGame implements Game {
 		paletteBatch.begin();
 		this.mapTools.draw(paletteBatch, camera, this.__drawOptions, setTint);
 		this.editor.draw(paletteBatch, camera);
+		this.gamepadCursor.draw(paletteBatch, camera);
 		paletteBatch.end();
 	}
 

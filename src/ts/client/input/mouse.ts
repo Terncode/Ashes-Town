@@ -49,6 +49,7 @@ export class MouseController implements InputController {
 	}
 	private mousemove = (e: MouseEvent) => {
 		if (this.element) {
+			this.manager.usingGamepad = false;
 			const rect = this.element.getBoundingClientRect();
 			this.manager.setValue(UserInput.MOUSE_X, Math.floor(e.clientX - rect.left));
 			this.manager.setValue(UserInput.MOUSE_Y, Math.floor(e.clientY - rect.top));
@@ -63,6 +64,7 @@ export class MouseController implements InputController {
 		e.stopPropagation();
 
 		this.manager.usingTouch = false;
+		this.manager.usingGamepad = false;
 
 		const button = MOUSE_BUTTONS[e.button];
 

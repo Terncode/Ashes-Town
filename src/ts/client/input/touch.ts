@@ -188,6 +188,7 @@ export class TouchController implements InputController {
 		e.stopPropagation();
 
 		this.manager.usingTouch = true;
+		this.manager.usingGamepad = false;
 
 		if (this.touchId === -1) {
 			const touch = e.changedTouches.item(0);
