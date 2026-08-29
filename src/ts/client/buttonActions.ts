@@ -548,7 +548,9 @@ export function useAction(game: PonyTownGame, action: ButtonAction | undefined) 
 	if (action) {
 		switch (action.type) {
 			case 'expression':
-				game.send(server => server.expression(encodeExpression(action.expression)));
+				if (game.send(server => server.expression(encodeExpression(action.expression)) as any)) {
+					game.lookController.reset();
+				}
 				break;
 			case 'action':
 				if (action.sendAction) {

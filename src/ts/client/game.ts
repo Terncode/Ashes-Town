@@ -100,11 +100,12 @@ import { ScreenEffects } from './screenEffects';
 import { DrunkInput } from './input/drunkInput';
 import { DebugArray } from '../common/utilClasses';
 import { loadAndInitSpriteSheets } from './loadSprites';
-import { pickPony } from '../common/bounds';
+import { pickEntities, pickPony } from '../common/bounds';
 import { WorldEditor } from './worldEditor';
 import { MapTools } from './mapTools/mapTools';
 import { PointerTracker } from './mapTools/pointerTracker';
 import { GamepadCursor } from './mapTools/gamepadCursor';
+import { LookController, LookDirection } from './lookController';
 import { Season, Holiday, MapType } from '../common/interfaces/commonInterfaces';
 import { mockPaletteManager } from '../common/paletteManager';
 import { AudioEngine } from './audio/audioEngine';
@@ -215,6 +216,7 @@ export class PonyTownGame implements Game {
 	minimap: Minimap | undefined = undefined;
 	editor: WorldEditor;
 	mapTools: MapTools;
+	lookController: LookController;
 	private pointer: PointerTracker;
 	private gamepadCursor: GamepadCursor;
 	incompleteSays: IncompleteSay[] = [];
@@ -370,6 +372,7 @@ export class PonyTownGame implements Game {
 		this.editor = new WorldEditor(this);
 		this.mapTools = new MapTools(this);
 		this.gamepadCursor = new GamepadCursor(this, this.pointer);
+		this.lookController = new LookController(this);
 		if (settings.browser.lowGraphicsMode !== undefined) {
 			settings.browser.graphicsQuality = (settings.browser.lowGraphicsMode === true ? GraphicsQuality.Low : GraphicsQuality.High);
 			settings.browser.lowGraphicsMode = undefined;
@@ -701,15 +704,15 @@ export class PonyTownGame implements Game {
 				}
 			});
 
-			this.input.onPressed(UserInput.LOOK_DOWN_LEFT, () => {});
-			this.input.onPressed(UserInput.LOOK_DOWN, () => {});
-			this.input.onPressed(UserInput.LOOK_DOWN_RIGHT, () => {});
-			this.input.onPressed(UserInput.LOOK_LEFT, () => {});
-			this.input.onPressed(UserInput.LOOK_MIDDLE, () => {});
-			this.input.onPressed(UserInput.LOOK_RIGHT, () => {});
-			this.input.onPressed(UserInput.LOOK_UP_LEFT, () => {});
-			this.input.onPressed(UserInput.LOOK_UP, () => {});
-			this.input.onPressed(UserInput.LOOK_UP_RIGHT, () => {});
+			this.input.onPressed(UserInput.LOOK_DOWN_LEFT, () => this.lookController.look(LookDirection.DownLeft));
+			this.input.onPressed(UserInput.LOOK_DOWN, () => this.lookController.look(LookDirection.Down));
+			this.input.onPressed(UserInput.LOOK_DOWN_RIGHT, () => this.lookController.look(LookDirection.DownRight));
+			this.input.onPressed(UserInput.LOOK_LEFT, () => this.lookController.look(LookDirection.Left));
+			this.input.onPressed(UserInput.LOOK_MIDDLE, () => this.lookController.look(LookDirection.Forward));
+			this.input.onPressed(UserInput.LOOK_RIGHT, () => this.lookController.look(LookDirection.Right));
+			this.input.onPressed(UserInput.LOOK_UP_LEFT, () => this.lookController.look(LookDirection.UpLeft));
+			this.input.onPressed(UserInput.LOOK_UP, () => this.lookController.look(LookDirection.Up));
+			this.input.onPressed(UserInput.LOOK_UP_RIGHT, () => this.lookController.look(LookDirection.UpRight));
 
 			this.input.onPressed(UserInput.CRY, () => {});
 			this.input.onPressed(UserInput.TEARS, () => {});
@@ -852,6 +855,8 @@ export class PonyTownGame implements Game {
 		this.__player = undefined;
 		this.__selected = undefined;
 		this.__party = undefined;
+		this.lookController.reset();
+		this.lookController.cancelTap();
 		this.headTurnedOverride = undefined;
 		this.stateOverride = undefined;
 		this.notifications = [];
@@ -1080,14 +1085,26 @@ export class PonyTownGame implements Game {
 
 				if (this.editor.update(this.pointer, position)) {
 					this.mapTools.cancel();
+					this.lookController.cancelTap();
 				} else {
 					this.mapTools.update(this.pointer, position);
 
-					if (!this.mapTools.isActive && (input.usingTouch ? input.wasPressed(UserInput.TOUCH_CLICK) : this.pointer.isPressed)) {
-						this.select(pickPony(this.__map, position, !!this.__mod));
+					if (this.mapTools.isActive) {
+						this.lookController.cancelTap();
+					} else if (input.usingTouch ? input.wasPressed(UserInput.TOUCH_CLICK) : this.pointer.isPressed) {
+						const pony = pickPony(this.__map, position, !!this.__mod);
+						this.select(pony);
+
+						if (pony || pickEntities(this.__map, position, true, false).length) {
+							this.lookController.cancelTap();
+						} else {
+							this.lookController.tap(this.pointer.position, position);
+						}
 					}
 				}
 			}
+
+			this.lookController.update();
 
 			if (this.fullyLoaded && !this.gamepadCursor.isActive) {
 				const isHeadTurned = hasFlag(player.state, EntityState.HeadTurned);

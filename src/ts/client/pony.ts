@@ -7,10 +7,10 @@ import {
 	WorldMap, SwimType, HealthBar, WeaponDescriptionMelee, PalettePonyInfo, EntityBounds,
 	WalkableState, EntityEffectLifetime,
 	EntityEffect,
-	MuzzleFlash,
+	MuzzleFlash, Point,
 } from '../common/interfaces/interfaces';
 import {
-	clamp, cloneDeep, hasFlag, includes, pushUniq,  sample, setFlag, timeoutArrRemove
+	clamp, cloneDeep, hasFlag, includes, point, pushUniq,  sample, setFlag, timeoutArrRemove
 } from '../common/utils';
 import { blinkFps, MAX_HEALTH, PONY_SPEED_TROT, PONY_TYPE, SECOND } from '../common/constants';
 import { createAnEntity, boopSplashRight, boopSplashLeft, boopSplashSewerRight,
@@ -76,6 +76,8 @@ const lightBoundsFly = makeLightBounds(boundsFly);
 const interactBounds = rect(-20, -50, 40, 50);
 const interactBoundsFly = rect(interactBounds.x, interactBounds.y - flyY, interactBounds.w, interactBounds.h);
 const defaultExpr = encodeExpression(undefined);
+const EYES_X = 33;
+const EYES_Y = 36.5;
 
 export function createPony(
 	id: number, state: EntityState, info: string | Uint8Array | undefined, defaultPalette: Palette,
@@ -287,6 +289,15 @@ export function doPonyAction(pony: Pony, action: DoAction) {
 
 export function setPonyExpression(pony: Pony, expr: number) {
 	pony.expr = expr;
+}
+
+export function getPonyEyesPosition(pony: Pony): Point {
+	const { x, y } = getPonyHeadPosition(pony.ponyState, 0, 0);
+	const transform = createHeadTransform(undefined, x, y, pony.ponyState);
+	const size = pony.size || 1;
+	const eyesX = (transform[0] * EYES_X + transform[2] * EYES_Y + transform[4]) * size;
+	const eyesY = (transform[1] * EYES_X + transform[3] * EYES_Y + transform[5]) * size;
+	return point(toScreenX(pony.x) + (isFacingRight(pony) ? -eyesX : eyesX), toScreenYWithZ(pony.y, pony.z) + eyesY);
 }
 
 export function hasExtendedInfo(pony: Pony) {
