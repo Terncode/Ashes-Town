@@ -193,6 +193,11 @@ ng-template(#keybindingModal)
 						[(checked)]="browser.disableFKeys"
 						help="Useful if you're using function keys in a way that conflicts with game controls")
 						| Disable function keys (F1-F12)
+				.form-group
+					custom-checkbox(
+						[(checked)]="browser.disableTapToLook"
+						[help]="getLang(lang.lDisableDoubleClickToLookHelp)")
+						| {{getLang(lang.lDisableDoubleClickToLook)}} #[kbd-key-mapped.ms-2([inputEvent]="eventDisableTapToLook" single="0")]
 
 .modal-footer.d-flex
 	button.btn.btn-wide.btn-outline-secondary.d-none.d-sm-block((click)="reset()")

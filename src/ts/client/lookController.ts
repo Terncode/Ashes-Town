@@ -146,6 +146,11 @@ export class LookController {
 	}
 
 	tap({ x, y }: Point, position: Point) {
+		if (this.game.settings.browser.disableTapToLook) {
+			this.cancelTap();
+			return;
+		}
+
 		const time = performance.now();
 		const last = this.lastTap;
 		const maxDistance = this.game.input.usingTouch ? TOUCH_TAP_DISTANCE : MOUSE_TAP_DISTANCE;

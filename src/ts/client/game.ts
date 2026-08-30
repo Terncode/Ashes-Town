@@ -631,7 +631,15 @@ export class PonyTownGame implements Game {
 				this.enableDisableUI();
 			});
 
-			this.input.onPressed(UserInput.DISABLE_TAP_TO_LOOK, () => {});
+			this.input.onPressed(UserInput.DISABLE_TAP_TO_LOOK, () => {
+				const { browser } = this.settings;
+
+				if (this.__player && !browser.disableFKeys) {
+					const isDisabled = !browser.disableTapToLook;
+					this.settings.saveBrowserSettings({ ...browser, disableTapToLook: isDisabled });
+					this.sysMsg(definedLocalization.get(isDisabled ? lang.lDisabled3 : lang.lEnabled3) + definedLocalization.get(lang.lDoubleLook));
+				}
+			});
 			this.input.onPressed(UserInput.BRIGHT_NIGHT, () => {});
 			// building tools
 			this.input.onReleased(UserInput.TOOL_TILE, () => {

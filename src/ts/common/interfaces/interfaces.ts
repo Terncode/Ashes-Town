@@ -965,6 +965,7 @@ export interface BrowserSettings {
 	ambientVolume?: number;
 	disableGamepad?: boolean;
 	disableFKeys?: boolean;
+	disableTapToLook?: boolean;
 	showStats?: boolean;
 	showFps?: boolean;
 	hideHud?: boolean;
