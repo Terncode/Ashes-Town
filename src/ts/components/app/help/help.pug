@@ -373,9 +373,9 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 							li.
 								#[b redo map edit] - #[kbd-key-mapped([inputEvent]="eventRedo")]
 							li.
-								#[b toggle floor (shovel) tool] - #[kbd-key-mapped([inputEvent]="eventPlaceEntities")]
+								#[b toggle floor (shovel) tool] - #[kbd-key-mapped([inputEvent]="eventToolTile")]
 							li.
-								#[b toggle place (hammer) tool] - #[kbd-key-mapped([inputEvent]="eventToolTile")]
+								#[b toggle place (hammer) tool] - #[kbd-key-mapped([inputEvent]="eventPlaceEntities")]
 								#[.ps-2.mb-1 Hold #[kbd-key(title="Shift") shift] to clone objects]
 								#[.ps-2.mb-1 Hold #[kbd-key(title="Crtl") ctrl] to move objects]
 							li.
@@ -395,7 +395,7 @@ h1(focusTitle) {{getLang(lang.lHelpTitleMain)}}
 								#[kbd-key-mapped([inputEvent]="eventSeeThroughObject")]
 							li.
 								#[b hide in game-ui] -
-								#[kbd-key-mapped([inputEvent]="eventSeeThroughObject")]
+								#[kbd-key-mapped([inputEvent]="eventDisableUI")]
 							li.
 								#[b enable/disable double click/tap to look] -
 								#[kbd-key-mapped([inputEvent]="eventDisableTapToLook")]
