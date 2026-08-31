@@ -632,15 +632,17 @@ export class PonyTownGame implements Game {
 			});
 
 			this.input.onPressed(UserInput.DISABLE_TAP_TO_LOOK, () => {
-				const { browser } = this.settings;
-
-				if (this.__player && !browser.disableFKeys) {
-					const isDisabled = !browser.disableTapToLook;
-					this.settings.saveBrowserSettings({ ...browser, disableTapToLook: isDisabled });
-					this.sysMsg(definedLocalization.get(isDisabled ? lang.lDisabled3 : lang.lEnabled3) + definedLocalization.get(lang.lDoubleLook));
+				if (this.toggleBrowserSetting('disableTapToLook')) {
+					const status = this.settings.browser.disableTapToLook ? lang.lDisabled3 : lang.lEnabled3;
+					this.sysMsg(definedLocalization.get(status) + definedLocalization.get(lang.lDoubleLook));
 				}
 			});
-			this.input.onPressed(UserInput.BRIGHT_NIGHT, () => {});
+			this.input.onPressed(UserInput.BRIGHT_NIGHT, () => {
+				if (this.toggleBrowserSetting('brightNight')) {
+					const status = this.settings.browser.brightNight ? lang.lEnabled2 : lang.lDisabled2;
+					this.sysMsg(definedLocalization.get(status) + definedLocalization.get(lang.lBrightDarkness));
+				}
+			});
 			// building tools
 			this.input.onReleased(UserInput.TOOL_TILE, () => {
 				if (holdableMap.has(this.__player!.hold) || this.settings.browser.disableHouseToolsShortcuts)
@@ -2043,6 +2045,15 @@ export class PonyTownGame implements Game {
 			}).catch((err: any) => console.log(err))
 				.finally(() => resolve());
 		});
+	}
+	private toggleBrowserSetting(key: 'brightNight' | 'disableTapToLook') {
+		const { browser } = this.settings;
+
+		if (!this.__player || browser.disableFKeys)
+			return false;
+
+		this.settings.saveBrowserSettings({ ...browser, [key]: !browser[key] });
+		return true;
 	}
 	sysMsg(message: string) {
 		if (!this.__player?.dead) {
