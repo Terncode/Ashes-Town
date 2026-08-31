@@ -8,7 +8,7 @@ import {
 	FakeEntity, SelectFlags, WorldMap, MapFlags, GraphicsQuality, WeatherDetails,
 	Point, Action, RoleState, InventoryObject, LeftToggleSubscription,
 	IntractableInterface,
-	DeathScreen, Camera} from '../common/interfaces/interfaces';
+	DeathScreen, Camera, ExpressionExtra} from '../common/interfaces/interfaces';
 import {
 	clamp, lengthOfXY, setFlag, hasFlag, point, toInt, lerpColor,
 	attachDebugMethod, isErrorAlike, animateVariable,
@@ -722,11 +722,11 @@ export class PonyTownGame implements Game {
 			this.input.onPressed(UserInput.LOOK_UP, () => this.lookController.look(LookDirection.Up));
 			this.input.onPressed(UserInput.LOOK_UP_RIGHT, () => this.lookController.look(LookDirection.UpRight));
 
-			this.input.onPressed(UserInput.CRY, () => {});
-			this.input.onPressed(UserInput.TEARS, () => {});
-			this.input.onPressed(UserInput.HEARTS, () => {});
-			this.input.onPressed(UserInput.BLUSH, () => {});
-			this.input.onPressed(UserInput.SLEEP, () => {});
+			this.input.onPressed(UserInput.CRY, () => this.lookController.toggleExtra(ExpressionExtra.Cry));
+			this.input.onPressed(UserInput.TEARS, () => this.lookController.toggleExtra(ExpressionExtra.Tears));
+			this.input.onPressed(UserInput.HEARTS, () => this.lookController.toggleExtra(ExpressionExtra.Hearts));
+			this.input.onPressed(UserInput.BLUSH, () => this.lookController.toggleExtra(ExpressionExtra.Blush));
+			this.input.onPressed(UserInput.SLEEP, () => this.lookController.toggleExtra(ExpressionExtra.Zzz));
 
 			[
 				UserInput.ACTION_0,

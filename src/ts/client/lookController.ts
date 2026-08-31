@@ -2,7 +2,7 @@ import { SECOND } from '../common/constants';
 import { decodeExpression, encodeExpression } from '../common/encoders/expressionEncoder';
 import { Expression, ExpressionExtra, Eye, Iris, Point, Pony } from '../common/interfaces/interfaces';
 import { toScreenX, toScreenY } from '../common/positionUtils';
-import { distanceXY, hasFlag, pushUniq } from '../common/utils';
+import { distanceXY, hasFlag, pushUniq, setFlag } from '../common/utils';
 import { PonyTownGame } from './game';
 import { getPonyEyesPosition } from './pony';
 import { defaultExpression } from './ponyUtils';
@@ -171,8 +171,7 @@ export class LookController {
 		if (!player || player.dead || !this.game.fullyLoaded)
 			return;
 
-		const now = performance.now();
-		const current = this.sent !== undefined && (now - this.sentTime) < SECOND ? this.sent : player.expr;
+		const current = this.getCurrent(player);
 		const base = this.getBase(player);
 		const baseExpression = decodeExpression(base);
 		const expr = !baseExpression && direction === LookDirection.Forward ?
@@ -188,11 +187,42 @@ export class LookController {
 			}
 
 			pushUniq(this.looks, expr);
-			this.sent = expr;
-			this.sentTime = now;
+			this.setSent(expr);
 		} else {
 			this.pending = direction;
 		}
+	}
+
+	toggleExtra(flag: ExpressionExtra) {
+		const player = this.game.__player;
+
+		if (!player || player.dead || !this.game.fullyLoaded)
+			return;
+
+		const current = this.getCurrent(player);
+		const { extra } = decodeExpression(current) || defaultExpression;
+		const withExtra = (expr: number) => {
+			const face = getDefaultExpression(player);
+			const changed = encodeExpression({ ...(decodeExpression(expr) || face), extra: setFlag(extra, flag, !hasFlag(extra, flag)) });
+			return changed === encodeExpression(face) ? encodeExpression(undefined) : changed;
+		};
+		const base = withExtra(this.getBase(player));
+		const expr = withExtra(current);
+
+		if (this.game.send(server => server.expression(expr) as any)) {
+			this.base = base;
+			this.looks = [player.expr, current, expr];
+			this.setSent(expr);
+		}
+	}
+
+	private getCurrent(player: Pony) {
+		return this.sent !== undefined && (performance.now() - this.sentTime) < SECOND ? this.sent : player.expr;
+	}
+
+	private setSent(expr: number) {
+		this.sent = expr;
+		this.sentTime = performance.now();
 	}
 
 	private lookAt(position: Point) {
