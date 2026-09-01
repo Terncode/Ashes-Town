@@ -31,7 +31,7 @@ import {
 	sparseRegionUpdate, addToRegion, removeFromRegion,
 	unsubscribeFromOutOfRangeRegions,
 	subscribeToRegionsInRange, unsubscribeFromAllRegions,
-	commitRegionUpdates, updateRegions, setupTiming,
+	commitRegionUpdates, updateRegion, updateRegions, setupTiming,
 	clearTiming, resetEncodeUpdate
 } from './regionUtils';
 import { roundPosition,
@@ -281,14 +281,15 @@ export class World {
 	}
 	replaceEntity(oldEntity: ServerEntity, newEntity: ServerEntity, map: ServerMap) {
 		removeLightFromLightController(map, oldEntity);
-		const region = getRegionGlobal(map, oldEntity.x, oldEntity.y);
+		const region = oldEntity.region || getRegionGlobal(map, oldEntity.x, oldEntity.y);
 		replaceEntityInRegion(region, oldEntity, newEntity, map);
 		addLightToLightController(map, oldEntity);
 
 		pushUpdateEntity({
 			entity: oldEntity,
-			flags:  UpdateFlags.Type
+			flags:  UpdateFlags.Type | UpdateFlags.State
 		});
+		updateRegion(oldEntity, map);
 	}
 	removeEntityFromSomeMap(entity: ServerEntity) {
 		const map = this.maps.find(m => m.__regions.some(r => includes(r.entities, entity)));

@@ -273,7 +273,7 @@ export function handleUpdateEntity(game: PonyTownGame, update: DecodedUpdate) {
 
 			const newEntity = createAnEntity(type, id, entity.x, entity.y, {}, game.paletteManager, game);
 
-			newEntity.state |= entity.state & EntityState.Editable;
+			newEntity.state = state !== undefined ? state : (newEntity.state | (entity.state & EntityState.Editable));
 
 			const updateWalkable = hasWalkableFlag(entity) || hasWalkableFlag(newEntity);
 			const oldColliders = canCollideWith(entity);

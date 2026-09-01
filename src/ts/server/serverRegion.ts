@@ -12,6 +12,8 @@ import { invalidateRegionsCollider, getRegionTile, invalidateRegionsWalkable, se
 import { hasWalkableFlag } from '../common/walkable';
 import { isKillable } from './entityUtils';
 import { PONY_TYPE } from '../common/constants';
+import { createAnEntity } from '../common/entities';
+import { mockPaletteManager } from '../common/paletteManager';
 
 const subscribeBoundsBottomPad = 3;
 
@@ -176,9 +178,6 @@ export function replaceEntityInRegion(region: ServerRegion, oldEntity: ServerEnt
 	if (isKillable(oldEntity)) {
 		removeItem(region.killables, oldEntity);
 	}
-	if (isKillable(newEntity)) {
-		removeItem(region.killables, newEntity);
-	}
 	if (canCollideWith(oldEntity)) {
 		removeItem(region.colliders, oldEntity);
 		invalidateColliders = true;
@@ -187,10 +186,24 @@ export function replaceEntityInRegion(region: ServerRegion, oldEntity: ServerEnt
 		removeItem(region.walkableMaps, oldEntity);
 		invalidateWalkable = true;
 	}
+	removeItem(region.movables, oldEntity);
+
 	const { vx, vy, x, y, z, id} = oldEntity;
+	const originalKeys = Object.keys(createAnEntity(oldEntity.type, 0, x, y, {}, mockPaletteManager, map.world));
+	for (const key of originalKeys) {
+		if (!(key in newEntity)) {
+			delete (oldEntity as any)[key];
+		}
+	}
 	Object.assign(oldEntity, newEntity);
 	Object.assign(oldEntity, { vx, vy, x, y, z, id});
 
+	if (isKillable(oldEntity)) {
+		region.killables.push(oldEntity);
+	}
+	if (hasFlag(oldEntity.flags, EntityFlags.Movable)) {
+		region.movables.push(oldEntity);
+	}
 
 	if (canCollideWith(oldEntity)) {
 		region.colliders.push(oldEntity);
