@@ -107,7 +107,7 @@ export function start(world: World, server: ServerConfig) {
 		world.maps.push(house);
 
 		const house2 = createHouse2Map(world, false);
-		house.id = 'public-house2';
+		house2.id = 'public-house2';
 		world.maps.push(house2);
 	}
 
