@@ -676,6 +676,11 @@ export function setWallsToHistory(serverMap: ServerMap, history: WallsHistory[])
 	return undefined;
 }
 
+export function getWallType(serverMap: ServerMap, x: number, y: number, isXAxis: boolean): WallType {
+	const wallController = serverMap.controllers.find(c => c instanceof WallController) as (WallController | undefined);
+	return wallController ? wallController.getWallTypeAt(x, y, isXAxis) : WallType.None;
+}
+
 export function getWallsCount(serverMap: ServerMap) {
 	const wallController = serverMap.controllers.find(c => c instanceof WallController) as (WallController | undefined);
 	if (wallController) return wallController.count;
@@ -685,7 +690,7 @@ export function getWallsCount(serverMap: ServerMap) {
 const clientCoolDown = new Map<IClient, number>();
 
 export function addMapEditCooldown(client: IClient, cont: number, now: number) {
-	clientCoolDown.set(client, cont + now);
+	clientCoolDown.set(client, Math.max(clientCoolDown.get(client) || 0, cont + now));
 }
 
 export function isMapEditCooled(client: IClient, now: number) {

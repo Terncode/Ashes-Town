@@ -287,10 +287,10 @@ export function createMapUndoRedo() {
 	const undoHistory: HistoryAction[] = [];
 	const redoHistory: HistoryAction[] = [];
 
-	const redo = (): boolean => {
+	const redo = (client: IClient): boolean => {
 		if (redoHistory.length) {
 			const redo = redoHistory.pop()!;
-			const result = redo.undoRedo(false);
+			const result = redo.undoRedo(false, client);
 			if (result === HistoryActionResult.Success) {
 				undoHistory.push(redo);
 			} else if (result === HistoryActionResult.Cooled) {
@@ -302,10 +302,10 @@ export function createMapUndoRedo() {
 		return false;
 	};
 
-	const undo = (): boolean => {
+	const undo = (client: IClient): boolean => {
 		if (undoHistory.length) {
 			const undo = undoHistory.pop()!;
-			const result = undo.undoRedo(true);
+			const result = undo.undoRedo(true, client);
 			if (result === HistoryActionResult.Success) {
 				redoHistory.push(undo);
 			} else if (result === HistoryActionResult.Cooled) {

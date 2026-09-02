@@ -195,7 +195,7 @@ export interface ServerMap extends IMap<ServerRegion> {
 }
 
 export interface HistoryAction {
-	undoRedo: (isUndo: boolean) => HistoryActionResult;
+	undoRedo: (isUndo: boolean, client: IClient) => HistoryActionResult;
 }
 
 

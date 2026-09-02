@@ -53,6 +53,9 @@ import { warpInteraction } from '../common/warp';
 import { pickableInteraction } from './pickableIntractable';
 import { trade } from './trade';
 import { banMessage } from '../common/admin/adminUtils';
+import {
+	changeTiles, changeWall, changeWalls, holdTool, moveObject, placeObject, removeObject, replaceObject, shouldEditTiles, undoRedo
+} from './mapEditing';
 
 const modActionNames = ['None', 'Report', 'Mute', 'Shadow', 'Kick', 'Ban'];
 const playerActionNames = [
@@ -379,11 +382,11 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 				}
 
-				this.mapEditingStub();
+				this.removeEntity(param);
 				break;
 			}
 			case Action.PlaceEntity: {
-				this.mapEditingStub();
+				this.placeEntity(param);
 				break;
 			}
 			case Action.PlaceFireEntity: {
@@ -481,17 +484,16 @@ export class ServerActions implements IServerActions, SocketServer {
 
 		switch (action) {
 			case Action.RemoveEntity: {
-				this.mapEditingStub();
+				this.removeEntity(param);
 				break;
 			}
 			case Action.PlaceEntity: {
-				this.mapEditingStub();
+				this.placeEntity(param);
 				break;
 			}
 			case Action.MoveEntity: {
-				validateNumber(param.entityId, 'entityId');
-				validateNumber(param.x, 'x');
-				validateNumber(param.y, 'y');
+				if (!areNumbers(param?.entityId, param?.x, param?.y))
+					return this.client.reporter.danger('Invalid parameters in Action.MoveEntity');
 
 				if (!this.client.isSwitchingMap && this.map.flags & MapFlags.EditableEntitiesFire) {
 					const entity = this.world.getEntityById(param.entityId | 0);
@@ -501,11 +503,11 @@ export class ServerActions implements IServerActions, SocketServer {
 					return;
 				}
 
-				this.mapEditingStub();
+				moveObject(this.client, param.entityId, param.x, param.y);
 				break;
 			}
 			case Action.HoldTool: {
-				this.mapEditingStub();
+				holdTool(this.client, param);
 				break;
 			}
 			default:
@@ -513,13 +515,19 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 	}
 	@Method({ rateLimit: '6/s', serverRateLimit: '15/s', binary: [Bin.Bool] })
-	undoRedo(_isRedo: boolean) {
-		this.mapEditingStub();
+	undoRedo(isRedo: boolean) {
+		validateBoolean(isRedo, 'isRedo');
+		this.updateLastAction();
+		undoRedo(this.client, isRedo);
 	}
 	@Method({ rateLimit: '10/s', serverRateLimit: '20/s',
 		binary: [Bin.U32, Bin.U16, Bin.U32] })
-	replaceEntity(_entityId: number, _type: number, _flags: ServerFlags) {
-		this.mapEditingStub();
+	replaceEntity(entityId: number, type: number, flags: ServerFlags) {
+		validateNumber(entityId, 'entityId');
+		validateNumber(type, 'type');
+		validateNumber(flags, 'flags');
+		this.updateLastAction();
+		replaceObject(this.client, entityId, type, flags);
 	}
 	@Method({ rateLimit: debugRate || '5/s',
 		serverRateLimit: debugRate || '10/s', binary: [Bin.U16, Bin.U16, Bin.U8] })
@@ -532,8 +540,8 @@ export class ServerActions implements IServerActions, SocketServer {
 		if (this.client.isSwitchingMap)
 			return;
 
-		if (this.map.flags & MapFlags.EditableTiles) {
-			this.mapEditingStub();
+		if (shouldEditTiles(this.client)) {
+			changeTiles(this.client, x, y, 1, 1, type);
 		} else if (isValidTile(type) && distanceXY(x, y, this.pony.x, this.pony.y) < this.map.tileChangeRange) {
 			const tile = getTile(this.map, x, y);
 
@@ -1177,12 +1185,23 @@ export class ServerActions implements IServerActions, SocketServer {
 		}
 	}
 	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s', binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
-	changeTileRegion(_startX: number, _startY: number, _numX: number, _numY: number, _type: TileType) {
-		this.mapEditingStub();
+	changeTileRegion(startX: number, startY: number, numX: number, numY: number, type: TileType) {
+		validateNumber(startX, 'startX');
+		validateNumber(startY, 'startY');
+		validateNumber(numX, 'numX');
+		validateNumber(numY, 'numY');
+		validateNumber(type, 'type');
+		this.updateLastAction();
+		changeTiles(this.client, startX, startY, numX, numY, type);
 	}
 	@Method({ rateLimit: debugRate || '5/s', serverRateLimit: debugRate || '10/s', binary: [Bin.U16, Bin.U16, Bin.Bool, Bin.U8] })
-	setWall(_x: number, _y: number, _isXAxis: boolean, _type: WallType) {
-		this.mapEditingStub();
+	setWall(x: number, y: number, isXAxis: boolean, type: WallType) {
+		validateNumber(x, 'x');
+		validateNumber(y, 'y');
+		validateBoolean(isXAxis, 'isXAxis');
+		validateNumber(type, 'type');
+		this.updateLastAction();
+		changeWall(this.client, x, y, isXAxis, type);
 	}
 	@Method({serverRateLimit: '1/s', binary: [], promise: true})
 	async respawn() {
@@ -1226,8 +1245,14 @@ export class ServerActions implements IServerActions, SocketServer {
 	}
 
 	@Method({ rateLimit: debugRate || '3/s', serverRateLimit: debugRate || '6/s',	binary: [Bin.U16, Bin.U16, Bin.U16, Bin.U16, Bin.U8] })
-	setWalls(_startX: number, _startY: number, _endX: number, _endY: number, _type: WallType) {
-		this.mapEditingStub();
+	setWalls(startX: number, startY: number, endX: number, endY: number, type: WallType) {
+		validateNumber(startX, 'startX');
+		validateNumber(startY, 'startY');
+		validateNumber(endX, 'endX');
+		validateNumber(endY, 'endY');
+		validateNumber(type, 'type');
+		this.updateLastAction();
+		changeWalls(this.client, startX, startY, endX, endY, type);
 	}
 	@Method({ promise: true, binary: [Bin.I32] })
 	async getEditorEntityData<T>(id: number): Promise<T | undefined> {
@@ -1297,13 +1322,29 @@ export class ServerActions implements IServerActions, SocketServer {
 	private getClientByEntityId(entityId: number) {
 		return this.world.getClientByEntityId(entityId) || this.findClientByEntityId(this.client, entityId);
 	}
-	private mapEditingStub() {
+	private placeEntity(param: any) {
 		this.updateLastAction();
-		saySystem(this.client, 'Map editing is not available');
+
+		if (!areNumbers(param?.x, param?.y, param?.type))
+			return this.client.reporter.danger('Invalid parameters in Action.PlaceEntity');
+
+		placeObject(this.client, param.x, param.y, param.type, areNumbers(param.flags) ? param.flags : ServerFlags.None);
+	}
+	private removeEntity(entityId: any) {
+		this.updateLastAction();
+
+		if (!areNumbers(entityId))
+			return this.client.reporter.danger('Invalid parameters in Action.RemoveEntity');
+
+		removeObject(this.client, entityId);
 	}
 	private updateLastAction() {
 		this.client.lastPacket = Date.now();
 	}
+}
+
+function areNumbers(...values: any[]) {
+	return values.every(Number.isFinite);
 }
 
 function validateNumber(value: number, fieldName: string, allowNull = false): value is number {

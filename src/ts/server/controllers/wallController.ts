@@ -139,6 +139,10 @@ export class WallController extends Controller {
 		}
 	}
 
+	getWallTypeAt(x: number, y: number, isXAxis: boolean): WallType {
+		return isXAxis ? this.getHorizontalWallTypeAt(x, y) : this.getVerticalWallTypeAt(x, y);
+	}
+
 	lockWall(x: number, y: number, type: WallType | '*' | 'xAxis' | 'yAxis') {
 		this.lockedTiles.add(`${x},${y}:${type}`);
 	}
