@@ -335,6 +335,10 @@ function syncLockedBasePonyInfo<T>(
 	}
 
 	syncLockedSpriteSet<T>(info.primaryTorsoRegion, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.anteriorLocomotorAppendages, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.posteriorLocomotorAppendages, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.frontLegRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
+	syncLockedSpriteSet<T>(info.backLegRight, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.head, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	syncLockedSpriteSet<T>(info.extraFaceMarkings, customOutlines, fillToOutline, info.coatFill, info.coatOutline);
 	transparentinize(info.extraFaceMarkings, makeTransparent, fillToOutline, getAlpha, defaultColor);
