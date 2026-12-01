@@ -2,7 +2,23 @@
 ![Demo](./assets/preview.gif)
 
 
-A [Pony Town](https://pony.town) custom server
+A [Pony Town](https://pony.town) custom server set in a post apocalyptic world
+
+## Open Source & Licensing
+
+ashes.town is now open source!
+
+The whole codebase is licensed under the **GNU Affero General Public License v3.0** (`LICENSE`).
+
+See the `LICENSE` file for the full terms.
+
+Some parts have their own notices:
+
+- ashes.town is based on the original Pony Town code, which was released into the public domain (`LICENSE_CODE.txt`). That notice covers only the original Pony Town code, not the code written by the ashes.town contributors.
+- Art assets are licensed separately under CC BY-NC 4.0 (`LICENSE_ART.txt`).
+- Music assets are licensed separately under CC BY-NC 4.0 (`LICENSE_MUSIC.txt`).
+
+Art and music can not be used commercially, even though the code can.
 
 ## Prerequisites
 
@@ -312,7 +328,7 @@ Tools are accessible at `<base_url>/tools/` (only available in dev mode or when 
 - `changelog.md` - your public updates
 - `assets/images` - logos and team avatars
 - `public/images` - additional logos
-- `public` - privacy policy and terms of service
+- `public` - privacy policy and terms of service (retained for archival purposes; these files are no longer in effect)
 - `favicons` - icons
 - `src/ts/common/constants.ts` - global settings
 - `src/ts/server/maps/*` - maps configuration and setup

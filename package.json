@@ -2,6 +2,7 @@
   "name": "ashes-town",
   "version": "1.28.4-alpha",
   "description": "A custom Pony Town server set in a post apocalyptic world!",
+  "license": "AGPL-3.0-only",
   "main": "pony-town.js",
   "scripts": {
     "start": "node pony-town.js --login --admin --game",
