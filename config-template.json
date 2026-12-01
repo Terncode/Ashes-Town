@@ -16,7 +16,6 @@
 	"secret": "<some_random_string_here>",
 	"token": "<some_other_random_string_here>",
 	"db": "mongodb://<username>:<password>@localhost:27017/<database_name>",
-	"supporterAccessOnly": 2,
 	"nochangelog": false,
 	"oauth": {
 		"google": {
@@ -26,7 +25,7 @@
 		}
 	},
 	"assetsPath": "assets-source",
-	"season": "spring",
+	"season": "summer",
 	"holiday": "none",
 	"servers": [
 		{
@@ -35,7 +34,7 @@
 			"path": "/s00/ws",
 			"local": "localhost:8090",
 			"name": "Test server",
-			"season": "spring",
+			"season": "summer",
 			"holiday": "none",
 			"desc": "Testing server",
 			"flags": {
